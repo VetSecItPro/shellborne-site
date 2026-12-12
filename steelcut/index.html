@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SteelCut build journal · shellborne.dev</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/">shellborne.dev</a><a href="/steelcut/">SteelCut</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<main>
+<h1>SteelCut build journal</h1>
+<p class="dim">A podcast and video studio for one Mac, built in the open. By Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>.</p>
+
+<h2>Why it exists</h2>
+<ul>
+<li>I host a show recorded over Zoom, and I wanted the editing, clips, captions and graphics done in one app on my own Mac.</li>
+<li>SteelCut takes a recording and hands back the finished episode, its clips and captions, rendered on my own Mac, with nothing uploaded on the way.</li>
+<li>One rule runs through it: the AI proposes, the host decides. Every proposed cut and clip waits for the host to accept it.</li>
+</ul>
+
+<h2>December 10: a separate track for every voice</h2>
+<ul>
+<li>The repository started, and a real test call went through Zoom with a separate audio track for each person.</li>
+<li>Separate tracks are what make editing by text possible: every word knows who said it and when.</li>
+</ul>
+
+<h2>December 11: every step a command first</h2>
+<ul>
+<li>Import, transcription on the Mac's Neural Engine, audio cleanup, cut proposals, a 4K render, a quality check, clips and a guest kit each became a tested command before any screen existed.</li>
+<li>Then the app around them: one stage per step, from the source tracks to delivery, with keyboard keys for the decisions a host makes most.</li>
+</ul>
+
+<h2>December 12: trying to break it</h2>
+<ul>
+<li>Three separate AI reviews of the whole app: one for security holes, one for bugs no test covered, one for code to cut. Every fix shipped with a test shown failing without it.</li>
+<li>The assistant built into the app reads words other people wrote, so it now runs in a sandbox: no network for its commands, no writes outside the library, raw recordings untouchable. Each of those was measured, not assumed.</li>
+<li>One reviewer's suggested fix would have switched a protection off. Measuring it is what caught that.</li>
+</ul>
+
+<p class="dim">New entries as the work ships. Screenshots will come from a demo episode, never from a guest's recording.</p>
+</main>
+<footer>shellborne.dev · personal development tools, not a commercial service.</footer>
+</body></html>
