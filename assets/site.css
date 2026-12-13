@@ -161,3 +161,4 @@ main.legal h2{font-size:clamp(24px,2.6vw,32px);margin:28px 0 8px}
 .flow b{display:block;color:var(--bone)}
 .path{margin:16px 0}
 .path .chip{cursor:default;display:inline-flex;align-items:center}
+.shots+p{margin:22px 0 0;font-size:15px}
