@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novel Studio · shellborne</title>
+<meta name="description" content="Novel Studio: my Mac app for writing novels with Claude Code, with an iPhone and iPad reader.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="Novel Studio · shellborne">
+<meta property="og:description" content="Novel Studio: my Mac app for writing novels with Claude Code, with an iPhone and iPad reader.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/novel-studio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-app="novel-studio">
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/lyric-studio/">Lyric Studio</a><a href="/novel-studio/" aria-current="page">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a><a href="/brand/">Brand</a></nav></header>
+<main>
+<section class="band">
+  <div class="apphead"><div><p class="stage">novel studio, in daily use</p><h1>novel <span class="r">studio</span></h1></div>
+  <div><p class="lead">Novel Studio is my own Mac app for writing novels with Claude Code. Every book, its chapters, its Claude Code terminal and its publishing pipeline live in one window, with an iPhone and iPad reader beside it.</p>
+  <p class="dim">Started December 1, 2026. Mac app plus an iPhone and iPad reader on internal TestFlight builds. Not on the App Store.</p></div></div>
+</section>
+<section class="band"><div class="grid">
+  <div><h2>What it does</h2><ul>
+    <li><strong>One Studio window.</strong> A tab strip holds the library and every open book, each as a reader or a workbench, with a dot while its Claude session is working.</li>
+    <li><strong>A terminal per book.</strong> Each book gets its own interactive Claude Code session, and past sessions can be searched and resumed where they left off.</li>
+    <li><strong>Safe editing.</strong> Chapters stay HTML; every edit goes through a codec that round-trips all 1,443 chapters, a paragraph-count guard and the book's own gate check.</li>
+    <li><strong>Names.</strong> Every character and place in a book or a whole series, where it appears, and a strip of where it falls across the books.</li>
+    <li><strong>Build, verify and publish.</strong> Proofs, pre-releases, the build and a KDP checklist, run step by step from the app, with nothing committed behind my back.</li>
+    <li><strong>Your Move.</strong> Every item across the books and the app that is waiting on me, in one list.</li>
+  </ul></div>
+  <div><h2>The reader</h2><ul>
+    <li>An iPhone and iPad reader with the real covers, series shelves and each book in its own typography.</li>
+    <li>The reading place and bookmarks travel between the Mac and the phone through iCloud, and Handoff opens the same paragraph on the other device.</li>
+  </ul>
+  <h2>Audiobooks</h2><ul>
+    <li>A recording harness rents a GPU, narrates the book line by line with a pinned text-to-speech model, checks every line against the script with speech recognition, retakes the failures, and shuts the machine down.</li>
+    <li>Each series keeps one approved, frozen set of voices, reused for every book.</li>
+  </ul></div>
+</div></section>
+<section class="band">
+  <h2>How it is built</h2>
+  <ul>
+    <li>A native SwiftUI app, dark only, with the terminal built on SwiftTerm.</li>
+    <li>The books live in their own repository; the app and the books talk through versioned JSON, so neither breaks the other.</li>
+    <li>Its own CI runs on a Mac runner, and the main branch accepts only squash-merged changes that pass its gate check.</li>
+  </ul>
+</section>
+</main>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script src="/assets/site.js"></script>
+</body></html>

@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lyric Studio · shellborne</title>
-<meta name="description" content="Lyric Studio times lyrics to the audio and renders lyric videos for my own music.">
+<meta name="description" content="Lyric Studio turns a song and its lyric sheet into a word-synced lyric video and publishes it. 346 songs rendered across 22 albums.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#110D0C">
 <link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/mark/icon-180.png">
 <meta property="og:title" content="Lyric Studio · shellborne">
-<meta property="og:description" content="Lyric Studio times lyrics to the audio and renders lyric videos for my own music.">
+<meta property="og:description" content="Lyric Studio turns a song and its lyric sheet into a word-synced lyric video and publishes it. 346 songs rendered across 22 albums.">
 <meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
 <meta property="og:url" content="https://shellborne.dev/lyric-studio/">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,20 +17,46 @@
 </head>
 <body>
 <header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
-<nav aria-label="Site"><a href="/">Home</a><a href="/lyric-studio/" aria-current="page">Lyric Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a><a href="/brand/">Brand</a></nav></header>
+<nav aria-label="Site"><a href="/">Home</a><a href="/lyric-studio/" aria-current="page">Lyric Studio</a><a href="/novel-studio/">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a><a href="/brand/">Brand</a></nav></header>
 <main>
 <section class="band">
-  <div class="apphead"><div><p class="stage">lyric studio, in use</p><h1>lyric <span class="r">studio</span></h1></div>
-  <p class="lead">Lyric Studio times my song lyrics to the audio and renders the lyric videos for my own music, on my own Mac.</p></div>
+  <div class="apphead"><div><p class="stage">lyric studio, in daily use</p><h1>lyric <span class="r">studio</span></h1></div>
+  <div><p class="lead">Lyric Studio turns a finished song and its lyric sheet into a lyric video where every word lights up as it is sung, then helps me publish it. It runs on my own Mac.</p>
+  <p class="dim">Started September 6, 2026. As of December 12: 22 albums, 346 songs rendered, the first three albums public on YouTube.</p></div></div>
 </section>
 <section class="band">
-  <h2>What it does</h2>
-  <ul>
-    <li>Times each line of the lyrics to the track and renders the lyric video.</li>
-    <li>Prepares the album artwork and the song pages.</li>
-    <li>With my permission, manages the videos on my own YouTube channel through the YouTube Data API: titles, descriptions, thumbnails, playlists and visibility.</li>
-  </ul>
+  <figure class="shot"><img src="/lyric-studio/lyric-studio-editor.jpg" alt="The Lyric Studio editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000" loading="lazy">
+    <figcaption>The editor. The waveform and every word the singer actually sang sit under the video; lines the machine was unsure of are flagged for me to fix by hand. <em>Keep the Fire</em>, from <em>Rise &amp; Break</em> by Iron Pulse.</figcaption></figure>
 </section>
+<section class="band"><div class="grid">
+  <div><h2>What it does</h2><ul>
+    <li>Starts an album from a folder of song files and one lyric document.</li>
+    <li>Separates the vocal, transcribes what was actually sung, and times every line and word of the lyric sheet against it.</li>
+    <li>Shows me the lines it is unsure of, and keeps every correction I make; a later run never overwrites them.</li>
+    <li>Renders each video with a karaoke wipe that follows the voice, and makes vertical versions for Instagram.</li>
+    <li>With my permission, publishes to my own YouTube channel through the YouTube Data API: titles, descriptions, thumbnails, playlists and the public day.</li>
+  </ul></div>
+  <div><h2>The one idea</h2>
+    <p>Most tools hand the lyrics to an aligner, which has to place every line somewhere. When a song opens with an ad-lib, the aligner anchors on it and crams the verse into a few seconds.</p>
+    <p>Lyric Studio asks the recording first. It transcribes the separated vocal, then maps the written lines onto what was sung, so a line that was never performed simply fails to match instead of stealing time from one that was. The recording supplies the timing; the lyric sheet supplies the words and where each line breaks.</p></div>
+</div></section>
+<section class="band">
+  <figure class="shot"><img src="/lyric-studio/lyric-studio-player.jpg" alt="The Lyric Studio player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." width="1600" height="1000" loading="lazy">
+    <figcaption>The player. Every song is watched end to end, with its lyrics beside it, before it is approved for release.</figcaption></figure>
+</section>
+<section class="band"><div class="grid">
+  <div><h2>How it is built</h2><ul>
+    <li>A small Python server and plain HTML, CSS and JavaScript pages, read from disk on every request. Nothing is compiled.</li>
+    <li>Vocals separated with Demucs; videos rendered with ffmpeg and libass, measuring each line's real width so it always fits.</li>
+    <li>Artwork briefs are written by a Claude Code session and the images are made with Codex; I approve every one.</li>
+    <li>Everything needed to rebuild any video lives in the repository: the code, the words and my timing decisions.</li>
+    <li>1,586 tests. The server answers only its own page on this Mac.</li>
+  </ul></div>
+  <div><h2>Listen</h2>
+    <p><em>Rise &amp; Break</em> by Iron Pulse, the first album made with Lyric Studio:</p>
+    <ul><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXGCtBDlCyHfLqJPxwV3mZCi">Lyric videos on YouTube</a></li>
+    <li><a href="https://open.spotify.com/album/5lIw6K2ZEqPnCqGDpZGNWq">The album on Spotify</a></li></ul></div>
+</div></section>
 </main>
 <footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
 <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>

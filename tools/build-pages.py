@@ -8,7 +8,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAV = [("/", "Home"), ("/lyric-studio/", "Lyric Studio"), ("/steelcut/", "SteelCut"), ("/lab/", "Lab"), ("/brand/", "Brand")]
+NAV = [("/", "Home"), ("/lyric-studio/", "Lyric Studio"), ("/novel-studio/", "Novel Studio"), ("/steelcut/", "SteelCut"), ("/lab/", "Lab"), ("/brand/", "Brand")]
 
 
 def head(title, desc, path):
@@ -65,7 +65,7 @@ HOME = f"""<section class="band">
   <h1 class="dim" style="font:400 18px var(--sans);margin-bottom:6px">shellborne.dev</h1>
   {seam("home-seam", "shellborne")}
   <div class="grid">
-    <p class="lead"><strong>I build my own tools with AI coding agents, and this is where they live.</strong> Lyric Studio is in use, SteelCut has a dated build journal of what broke and what changed, and the lab holds small experiments.</p>
+    <p class="lead"><strong>I build my own tools with AI coding agents, and this is where they live.</strong> Lyric Studio and Novel Studio are in daily use, SteelCut has a dated build journal of what broke and what changed, and the lab holds small experiments.</p>
     <div class="needs-js"><p class="dim" style="font-size:15px">Drag the word to compare two cuts of the same typeface, or focus the handle and use the arrow keys.</p>
       <div class="chips"><button class="chip" data-seam="home-seam" data-x="100">all raw</button><button class="chip" data-seam="home-seam" data-x="50">half way</button><button class="chip" data-seam="home-seam" data-x="0">all finished</button></div></div>
   </div>
@@ -75,7 +75,9 @@ HOME = f"""<section class="band">
   <p class="lead">I use each of them myself, on my own computer and my own accounts. None is offered to the public.</p>
   <div class="apps">
     <a class="app" href="/lyric-studio/" style="--c:#E07A8E"><span class="stage">in use</span><h3>Lyric Studio</h3>
-      <p>Times song lyrics to the audio and renders lyric videos for my own music, prepares the artwork and song pages, and manages the videos on my own YouTube channel.</p><span class="go">Read more</span></a>
+      <p>Turns a finished song and its lyric sheet into a lyric video where every word lights up as it is sung, then publishes it. 346 songs rendered across 22 albums.</p><span class="go">Read more</span></a>
+    <a class="app" href="/novel-studio/" style="--c:#EBDDB5"><span class="stage">in use</span><h3>Novel Studio</h3>
+      <p>My Mac app for writing novels with Claude Code: every book, its chapters, its terminal and its publishing pipeline in one window, with an iPhone and iPad reader beside it.</p><span class="go">Read more</span></a>
     <a class="app" href="/steelcut/#separate-tracks" style="--c:#D8B26A"><span class="stage">in development</span><h3>SteelCut</h3>
       <p>A podcast and video studio for one Mac: editing, captions, clips and graphics for my own show, rendered on my own computer, with nothing uploaded on the way.</p><span class="go">Dec 10: a separate track for every voice</span></a>
     <a class="app" href="/lab/" style="--c:#CFE3D6"><span class="stage">ongoing</span><h3>Lab</h3>
@@ -84,15 +86,73 @@ HOME = f"""<section class="band">
 </section>"""
 
 LYRIC = """<section class="band">
-  <div class="apphead"><div><p class="stage">lyric studio, in use</p><h1>lyric <span class="r">studio</span></h1></div>
-  <p class="lead">Lyric Studio times my song lyrics to the audio and renders the lyric videos for my own music, on my own Mac.</p></div>
+  <div class="apphead"><div><p class="stage">lyric studio, in daily use</p><h1>lyric <span class="r">studio</span></h1></div>
+  <div><p class="lead">Lyric Studio turns a finished song and its lyric sheet into a lyric video where every word lights up as it is sung, then helps me publish it. It runs on my own Mac.</p>
+  <p class="dim">Started September 6, 2026. As of December 12: 22 albums, 346 songs rendered, the first three albums public on YouTube.</p></div></div>
 </section>
 <section class="band">
-  <h2>What it does</h2>
+  <figure class="shot"><img src="/lyric-studio/lyric-studio-editor.jpg" alt="The Lyric Studio editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000" loading="lazy">
+    <figcaption>The editor. The waveform and every word the singer actually sang sit under the video; lines the machine was unsure of are flagged for me to fix by hand. <em>Keep the Fire</em>, from <em>Rise &amp; Break</em> by Iron Pulse.</figcaption></figure>
+</section>
+<section class="band"><div class="grid">
+  <div><h2>What it does</h2><ul>
+    <li>Starts an album from a folder of song files and one lyric document.</li>
+    <li>Separates the vocal, transcribes what was actually sung, and times every line and word of the lyric sheet against it.</li>
+    <li>Shows me the lines it is unsure of, and keeps every correction I make; a later run never overwrites them.</li>
+    <li>Renders each video with a karaoke wipe that follows the voice, and makes vertical versions for Instagram.</li>
+    <li>With my permission, publishes to my own YouTube channel through the YouTube Data API: titles, descriptions, thumbnails, playlists and the public day.</li>
+  </ul></div>
+  <div><h2>The one idea</h2>
+    <p>Most tools hand the lyrics to an aligner, which has to place every line somewhere. When a song opens with an ad-lib, the aligner anchors on it and crams the verse into a few seconds.</p>
+    <p>Lyric Studio asks the recording first. It transcribes the separated vocal, then maps the written lines onto what was sung, so a line that was never performed simply fails to match instead of stealing time from one that was. The recording supplies the timing; the lyric sheet supplies the words and where each line breaks.</p></div>
+</div></section>
+<section class="band">
+  <figure class="shot"><img src="/lyric-studio/lyric-studio-player.jpg" alt="The Lyric Studio player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." width="1600" height="1000" loading="lazy">
+    <figcaption>The player. Every song is watched end to end, with its lyrics beside it, before it is approved for release.</figcaption></figure>
+</section>
+<section class="band"><div class="grid">
+  <div><h2>How it is built</h2><ul>
+    <li>A small Python server and plain HTML, CSS and JavaScript pages, read from disk on every request. Nothing is compiled.</li>
+    <li>Vocals separated with Demucs; videos rendered with ffmpeg and libass, measuring each line's real width so it always fits.</li>
+    <li>Artwork briefs are written by a Claude Code session and the images are made with Codex; I approve every one.</li>
+    <li>Everything needed to rebuild any video lives in the repository: the code, the words and my timing decisions.</li>
+    <li>1,586 tests. The server answers only its own page on this Mac.</li>
+  </ul></div>
+  <div><h2>Listen</h2>
+    <p><em>Rise &amp; Break</em> by Iron Pulse, the first album made with Lyric Studio:</p>
+    <ul><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXGCtBDlCyHfLqJPxwV3mZCi">Lyric videos on YouTube</a></li>
+    <li><a href="https://open.spotify.com/album/5lIw6K2ZEqPnCqGDpZGNWq">The album on Spotify</a></li></ul></div>
+</div></section>"""
+
+NOVEL = """<section class="band">
+  <div class="apphead"><div><p class="stage">novel studio, in daily use</p><h1>novel <span class="r">studio</span></h1></div>
+  <div><p class="lead">Novel Studio is my own Mac app for writing novels with Claude Code. Every book, its chapters, its Claude Code terminal and its publishing pipeline live in one window, with an iPhone and iPad reader beside it.</p>
+  <p class="dim">Started December 1, 2026. Mac app plus an iPhone and iPad reader on internal TestFlight builds. Not on the App Store.</p></div></div>
+</section>
+<section class="band"><div class="grid">
+  <div><h2>What it does</h2><ul>
+    <li><strong>One Studio window.</strong> A tab strip holds the library and every open book, each as a reader or a workbench, with a dot while its Claude session is working.</li>
+    <li><strong>A terminal per book.</strong> Each book gets its own interactive Claude Code session, and past sessions can be searched and resumed where they left off.</li>
+    <li><strong>Safe editing.</strong> Chapters stay HTML; every edit goes through a codec that round-trips all 1,443 chapters, a paragraph-count guard and the book's own gate check.</li>
+    <li><strong>Names.</strong> Every character and place in a book or a whole series, where it appears, and a strip of where it falls across the books.</li>
+    <li><strong>Build, verify and publish.</strong> Proofs, pre-releases, the build and a KDP checklist, run step by step from the app, with nothing committed behind my back.</li>
+    <li><strong>Your Move.</strong> Every item across the books and the app that is waiting on me, in one list.</li>
+  </ul></div>
+  <div><h2>The reader</h2><ul>
+    <li>An iPhone and iPad reader with the real covers, series shelves and each book in its own typography.</li>
+    <li>The reading place and bookmarks travel between the Mac and the phone through iCloud, and Handoff opens the same paragraph on the other device.</li>
+  </ul>
+  <h2>Audiobooks</h2><ul>
+    <li>A recording harness rents a GPU, narrates the book line by line with a pinned text-to-speech model, checks every line against the script with speech recognition, retakes the failures, and shuts the machine down.</li>
+    <li>Each series keeps one approved, frozen set of voices, reused for every book.</li>
+  </ul></div>
+</div></section>
+<section class="band">
+  <h2>How it is built</h2>
   <ul>
-    <li>Times each line of the lyrics to the track and renders the lyric video.</li>
-    <li>Prepares the album artwork and the song pages.</li>
-    <li>With my permission, manages the videos on my own YouTube channel through the YouTube Data API: titles, descriptions, thumbnails, playlists and visibility.</li>
+    <li>A native SwiftUI app, dark only, with the terminal built on SwiftTerm.</li>
+    <li>The books live in their own repository; the app and the books talk through versioned JSON, so neither breaks the other.</li>
+    <li>Its own CI runs on a Mac runner, and the main branch accepts only squash-merged changes that pass its gate check.</li>
   </ul>
 </section>"""
 
@@ -196,7 +256,8 @@ def brand():
 def main():
     pages = {
         "index.html": page("/", "shellborne", "Tools I build with AI coding agents: Lyric Studio, the SteelCut build journal and small experiments.", HOME),
-        "lyric-studio/index.html": page("/lyric-studio/", "Lyric Studio", "Lyric Studio times lyrics to the audio and renders lyric videos for my own music.", LYRIC),
+        "lyric-studio/index.html": page("/lyric-studio/", "Lyric Studio", "Lyric Studio turns a song and its lyric sheet into a word-synced lyric video and publishes it. 346 songs rendered across 22 albums.", LYRIC),
+        "novel-studio/index.html": page("/novel-studio/", "Novel Studio", "Novel Studio: my Mac app for writing novels with Claude Code, with an iPhone and iPad reader.", NOVEL, app="novel-studio"),
         "steelcut/index.html": page("/steelcut/", "SteelCut", "SteelCut build journal: a podcast and video studio for one Mac.", STEEL, app="steelcut"),
         "lab/index.html": page("/lab/", "Lab", "Small live experiments on shellborne.dev, each with its question.", LAB, app="lab"),
         "privacy/index.html": legal("/privacy/", "Privacy policy"),

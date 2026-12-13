@@ -19,6 +19,7 @@
   --gut:max(4vw,16px)}
 [data-app=steelcut]{--accent:var(--brass)}
 [data-app=lab]{--accent:var(--celadon)}
+[data-app=novel-studio]{--accent:var(--champagne)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--shell);color:var(--bone);font:17px/1.6 var(--sans);overflow-x:clip}
@@ -65,7 +66,7 @@ html:not(.js) .seam .grip,html:not(.js) .needs-js{display:none}
 .chip:hover{color:var(--bone);border-color:var(--ash)}
 
 /* app cards */
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:20px}
 .app{display:grid;gap:8px;align-content:start;padding:22px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));
   background:color-mix(in srgb,var(--c) 6%,var(--hull));color:var(--bone);text-decoration:none;transition:transform 180ms cubic-bezier(.2,.75,.25,1),box-shadow 180ms cubic-bezier(.2,.75,.25,1)}
 .app:hover,.app:focus-visible{transform:translateY(-3px);box-shadow:0 3px 0 var(--c)}
@@ -88,6 +89,10 @@ html:not(.js) .seam .grip,html:not(.js) .needs-js{display:none}
 .entry.s50 h3{font-family:var(--r50)}.entry.s100 h3{font-family:var(--raw)}.entry.s20 h3{font-family:var(--r20)}
 .entry ul{margin:0}
 
+/* screenshots */
+.shot{margin:0;display:grid;gap:12px}
+.shot img{display:block;width:100%;border-radius:14px;border:1px solid var(--line)}
+.shot figcaption{color:var(--ash);font-size:15px;max-width:80ch}
 /* lab */
 .exp{border:1px solid var(--line);border-radius:14px;background:var(--hull);padding:clamp(18px,3vw,32px);display:grid;gap:14px;align-content:start}
 .exp .ladder div{grid-template-columns:minmax(0,1fr);gap:2px}
