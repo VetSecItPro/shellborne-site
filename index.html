@@ -21,7 +21,7 @@
 <header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
 <nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/lyric-studio/">Lyric Studio</a><a href="/novel-studio/">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a></nav></header>
 <main>
-<section class="band h-hero" aria-labelledby="hero-word">
+<section class="band h-hero" aria-labelledby="hero-heading">
   <div class="h-ruler" aria-hidden="true">
     <div class="h-ruler-scale">
       <span>00</span><span>25</span><span>50</span><span>75</span><span>100</span>
@@ -32,7 +32,7 @@
   </div>
 
   <div class="h-seam" id="hero-seam">
-    <h1 class="h-word" id="hero-word"><span class="a">shell</span><span class="b">borne</span></h1>
+    <div class="h-word" id="hero-word" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div>
     <div class="h-word h-word-raw" aria-hidden="true">
       <div class="h-guides">
         <span class="h-guide h-g-cap"><i>R100</i></span>
@@ -52,17 +52,12 @@
 
   <div class="h-hero-foot">
     <div class="h-thesis">
-      <p class="h-lead"><strong>I build my own tools with AI coding agents, and this is where they live.</strong> Lyric Studio and Novel Studio are in daily use, SteelCut has a dated build journal of what broke and what changed, and the lab holds small experiments.</p>
-      <dl class="h-ledger" aria-label="Current counts from the site">
-        <div><dt>Lyric Studio</dt><dd>346 songs, 22 albums</dd></div>
-        <div><dt>Novel Studio</dt><dd>29 books, Mac + iOS</dd></div>
-        <div><dt>SteelCut</dt><dd>3 journal entries</dd></div>
-        <div><dt>Lab</dt><dd>3 open questions</dd></div>
-      </dl>
+      <h1 id="hero-heading">Born in the shell,<br> finished by hand.</h1>
+      <p class="h-lead">I build my own tools with AI coding agents. Pull the seam to see how they were built and what shipped.</p>
     </div>
-    <div class="h-controls needs-js">
-      <p class="dim h-hint">Drag the seam across the word, or focus the handle and use the arrow keys.</p>
-      <div class="chips h-presets" role="group" aria-label="Hero seam positions">
+    <div class="h-controls">
+      <p class="dim h-hint needs-js">Drag the seam across the word, or focus the handle and use the arrow keys.</p>
+      <div class="chips h-presets needs-js" role="group" aria-label="Hero seam positions">
         <button type="button" class="chip" data-hseam="hero-seam" data-pos="100">all raw</button>
         <button type="button" class="chip is-active" data-hseam="hero-seam" data-pos="gap">at the gap</button>
         <button type="button" class="chip" data-hseam="hero-seam" data-pos="0">all finished</button>
@@ -73,63 +68,26 @@
       </div>
     </div>
   </div>
+  <dl class="h-ledger" aria-label="Project counts">
+    <div style="--c:var(--rose)"><dt>Songs rendered across 22 albums</dt><dd><span data-count="346" aria-hidden="true">346</span><span class="h-sr-only">346</span></dd></div>
+    <div style="--c:var(--champagne)"><dt>Books in Novel Studio</dt><dd><span data-count="29" aria-hidden="true">29</span><span class="h-sr-only">29</span></dd></div>
+    <div style="--c:var(--brass)"><dt>SteelCut journal entries</dt><dd><span data-count="3" aria-hidden="true">3</span><span class="h-sr-only">3</span></dd></div>
+    <div style="--c:var(--celadon)"><dt>Open questions in the Lab</dt><dd><span data-count="3" aria-hidden="true">3</span><span class="h-sr-only">3</span></dd></div>
+  </dl>
 </section>
 
 <section class="band h-bench-band" id="workbench" aria-labelledby="tools-heading">
   <div class="h-section-head">
     <h2 id="tools-heading">The tools</h2>
-    <p class="h-sub">I use each of them myself, on my own computer and my own accounts. None is offered to the public. Pull the seam on any tool to compare the finished surface with how it is built.</p>
+    <p class="h-sub">Choose a tool, then pull the seam to compare the build sheet with the finished view.</p>
   </div>
 
   <div class="h-bench" id="specimen-bench" data-active="lyric-studio">
-    <div class="h-rail" role="tablist" aria-label="Tools built on shellborne.dev">
-      <div class="h-tool-item is-active" data-tool="lyric-studio" style="--c:#E07A8E">
-        <button type="button" class="h-tool-btn" role="tab" id="tab-lyric" aria-selected="true" aria-controls="panel-stage" data-select="lyric-studio">
-          <span class="h-tool-top">
-            <span class="h-tool-name">Lyric Studio</span>
-            <span class="h-tool-stage">in use</span>
-          </span>
-          <span class="h-tool-desc">Turns a finished song and its lyric sheet into a word-synced lyric video, then publishes it.</span>
-          <span class="h-tool-meta"><span>346 songs, 22 albums</span><span>2026-09-06</span></span>
-        </button>
-        <a class="h-tool-open" href="/lyric-studio/" aria-label="Open Lyric Studio page">Read Lyric Studio</a>
-      </div>
-
-      <div class="h-tool-item" data-tool="novel-studio" style="--c:#EBDDB5">
-        <button type="button" class="h-tool-btn" role="tab" id="tab-novel" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="novel-studio">
-          <span class="h-tool-top">
-            <span class="h-tool-name">Novel Studio</span>
-            <span class="h-tool-stage">in use</span>
-          </span>
-          <span class="h-tool-desc">My Mac app for writing novels with Claude Code, with an iPhone and iPad reader beside it.</span>
-          <span class="h-tool-meta"><span>29 books, SwiftUI</span><span>2026-12-01</span></span>
-        </button>
-        <a class="h-tool-open" href="/novel-studio/" aria-label="Open Novel Studio page">Read Novel Studio</a>
-      </div>
-
-      <div class="h-tool-item" data-tool="steelcut" style="--c:#D8B26A">
-        <button type="button" class="h-tool-btn" role="tab" id="tab-steelcut" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="steelcut">
-          <span class="h-tool-top">
-            <span class="h-tool-name h-cut-50">SteelCut</span>
-            <span class="h-tool-stage">in development</span>
-          </span>
-          <span class="h-tool-desc">A podcast and video studio for one Mac: editing, captions, clips and graphics with nothing uploaded on the way.</span>
-          <span class="h-tool-meta"><span>3 journal entries</span><span>2026-12-10</span></span>
-        </button>
-        <a class="h-tool-open" href="/steelcut/#separate-tracks" aria-label="Open SteelCut build journal">Read SteelCut journal</a>
-      </div>
-
-      <div class="h-tool-item" data-tool="lab" style="--c:#CFE3D6">
-        <button type="button" class="h-tool-btn" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="lab">
-          <span class="h-tool-top">
-            <span class="h-tool-name h-cut-100">Lab</span>
-            <span class="h-tool-stage">ongoing</span>
-          </span>
-          <span class="h-tool-desc">Small live experiments on this site: the seam, type that resolves, and pearl that follows your pointer.</span>
-          <span class="h-tool-meta"><span>3 open questions</span><span>2026-12-12</span></span>
-        </button>
-        <a class="h-tool-open" href="/lab/" aria-label="Open the Lab page">Open the lab</a>
-      </div>
+    <div class="h-rail needs-js" role="tablist" aria-label="Tools built on shellborne.dev">
+      <button type="button" class="h-tool-btn" role="tab" id="tab-lyric" aria-selected="true" aria-controls="panel-stage" data-select="lyric-studio" style="--c:var(--rose)">Lyric Studio</button>
+      <button type="button" class="h-tool-btn" role="tab" id="tab-novel" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="novel-studio" style="--c:var(--champagne)">Novel Studio</button>
+      <button type="button" class="h-tool-btn h-cut-50" role="tab" id="tab-steelcut" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="steelcut" style="--c:var(--brass)">SteelCut</button>
+      <button type="button" class="h-tool-btn h-cut-100" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="lab" style="--c:var(--celadon)">Lab</button>
     </div>
 
     <div class="h-stage-wrap" id="panel-stage" role="tabpanel" aria-labelledby="tab-lyric" style="--c:#E07A8E">
@@ -138,13 +96,13 @@
           <strong id="stage-title">Lyric Studio</strong>
           <span class="mono" id="stage-meta">started 2026-09-06 · 1,586 tests</span>
         </div>
-        <div class="h-view-tabs needs-js" id="stage-views" aria-label="App screenshots">
-          <button type="button" class="h-vtab is-active" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-editor.jpg" data-alt="The Lyric Studio editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." data-cap="The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.">Editor</button>
-          <button type="button" class="h-vtab" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-player.jpg" data-alt="The Lyric Studio player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." data-cap="The player: every song is watched end to end, with its timed lyrics beside it, before release.">Player</button>
-          <button type="button" class="h-vtab" data-tool="novel-studio" data-src="/novel-studio/novel-studio-library.jpg" data-alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." data-cap="The library: 29 books on their series shelves, with Your Move, Names and Sessions one click away." hidden>Library</button>
-          <button type="button" class="h-vtab" data-tool="novel-studio" data-src="/novel-studio/novel-studio-workbench.jpg" data-alt="A book open in the Workbench: 61 chapters with word counts on the left, and the chapter opening set in the book's typography." data-cap="The Workbench: 61 chapters with word counts, and the page set as the reader will see it." hidden>Workbench</button>
-          <button type="button" class="h-vtab" data-tool="novel-studio" data-src="/novel-studio/novel-studio-names.jpg" data-alt="The Names index over the library: characters ranked by use with a strip of where each falls across the series." data-cap="Names: every character in a series, how often and where they appear, chapter by chapter." hidden>Names</button>
-          <button type="button" class="h-vtab" data-tool="novel-studio" data-src="/novel-studio/novel-studio-audiobook.jpg" data-alt="The Audiobook panel: 40 of 40 chapters recorded, with failed transcript lines waiting for a listen and a Use take button." data-cap="Audiobook panel: 40 of 40 chapters recorded; lines that missed the script wait for a listen." hidden>Audiobook</button>
+        <div class="h-view-tabs needs-js" id="stage-views" role="group" aria-label="App screenshots">
+          <button type="button" class="h-vtab is-active" aria-pressed="true" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-editor.jpg" data-alt="The Lyric Studio editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." data-cap="The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.">Editor</button>
+          <button type="button" class="h-vtab" aria-pressed="false" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-player.jpg" data-alt="The Lyric Studio player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." data-cap="The player: every song is watched end to end, with its timed lyrics beside it, before release.">Player</button>
+          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-library.jpg" data-alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." data-cap="The library: 29 books on their series shelves, with Your Move, Names and Sessions one click away." hidden>Library</button>
+          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-workbench.jpg" data-alt="A book open in the Workbench: 61 chapters with word counts on the left, and the chapter opening set in the book's typography." data-cap="The Workbench: 61 chapters with word counts, and the page set as the reader will see it." hidden>Workbench</button>
+          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-names.jpg" data-alt="The Names index over the library: characters ranked by use with a strip of where each falls across the series." data-cap="Names: every character in a series, how often and where they appear, chapter by chapter." hidden>Names</button>
+          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-audiobook.jpg" data-alt="The Audiobook panel: 40 of 40 chapters recorded, with failed transcript lines waiting for a listen and a Use take button." data-cap="Audiobook panel: 40 of 40 chapters recorded; lines that missed the script wait for a listen." hidden>Audiobook</button>
         </div>
       </div>
 
@@ -200,80 +158,42 @@
           </div>
         </div>
 
-        <div class="h-spec-layer h-spec-raw" aria-label="How the selected tool is built">
+        <div class="h-spec-layer h-spec-raw" role="group" aria-label="How the selected tool is built">
           <div class="h-raw-sheet is-visible" data-raw="lyric-studio">
-            <div class="h-raw-head">
-              <span class="h-raw-title">How Lyric Studio is built</span>
-              <span class="mono">Python · Demucs · ffmpeg · libass</span>
-            </div>
-            <p class="h-raw-idea"><strong>The one idea:</strong> ask the recording first. Transcribe the separated vocal, then map written lines onto what was sung so an opening ad-lib never crams the verse.</p>
+            <h3 class="h-raw-title">Build sheet</h3>
+            <p class="h-raw-idea">Ask the recording first.</p>
             <ol class="h-raw-steps">
-              <li><span>01</span>Folder of song files and one lyric document</li>
-              <li><span>02</span>Demucs splits vocals; sung words transcribed and timed</li>
-              <li><span>03</span>Unsure lines flagged; manual fixes never overwritten</li>
-              <li><span>04</span>ffmpeg + libass karaoke wipe and Instagram vertical render</li>
-              <li><span>05</span>YouTube Data API publish with owner permission</li>
+              <li><span aria-hidden="true">01</span>Split the vocal with Demucs.</li>
+              <li><span aria-hidden="true">02</span>Transcribe what was sung.</li>
+              <li><span aria-hidden="true">03</span>Map the lyrics and keep manual fixes.</li>
+              <li><span aria-hidden="true">04</span>Render with ffmpeg and libass.</li>
             </ol>
-            <div class="h-raw-foot mono">
-              <span>plain HTML, CSS, JS on disk</span>
-              <span>nothing compiled</span>
-              <span>1,586 tests</span>
-            </div>
           </div>
-
           <div class="h-raw-sheet" data-raw="novel-studio">
-            <div class="h-raw-head">
-              <span class="h-raw-title">How Novel Studio keeps edits safe</span>
-              <span class="mono">SwiftUI · SwiftTerm · versioned JSON</span>
-            </div>
-            <p class="h-raw-idea"><strong>One Studio window:</strong> each book gets its own Claude Code session, and nothing Claude changes is final until approved.</p>
+            <h3 class="h-raw-title">Edit safety</h3>
+            <p class="h-raw-idea">Every book gets its own Claude Code session.</p>
             <ol class="h-raw-steps">
-              <li><span>01</span>Copy first to History before every Claude command or save</li>
-              <li><span>02</span>Claude edits in the book's own terminal; page follows</li>
-              <li><span>03</span>Changes view shows each paragraph with Keep and Revert</li>
-              <li><span>04</span>Written back through a codec with a paragraph-count guard</li>
-              <li><span>05</span>Book gate check and Mac runner CI verify before merge</li>
+              <li><span aria-hidden="true">01</span>Copy the chapter to History.</li>
+              <li><span aria-hidden="true">02</span>Review each paragraph with Keep or Revert.</li>
+              <li><span aria-hidden="true">03</span>Check paragraph count on writeback.</li>
             </ol>
-            <div class="h-raw-foot mono">
-              <span>draft to KDP + audiobook</span>
-              <span>iCloud + Handoff</span>
-              <span>internal TestFlight</span>
-            </div>
           </div>
-
           <div class="h-raw-sheet" data-raw="steelcut">
-            <div class="h-raw-head">
-              <span class="h-raw-title">SteelCut build log and sandbox</span>
-              <span class="mono">one Mac · Neural Engine · sandboxed</span>
-            </div>
-            <p class="h-raw-idea"><strong>Measured, not assumed:</strong> three separate AI reviews checked security holes, untested bugs and code to cut. Every fix shipped with a failing test first.</p>
+            <h3 class="h-raw-title">Build log</h3>
+            <p class="h-raw-idea">One stage per tested command.</p>
             <ol class="h-raw-steps">
-              <li><span>2026-12-10</span>Real Zoom test call with a separate audio track per voice</li>
-              <li><span>2026-12-11</span>Every stage built as a tested command before any screen</li>
-              <li><span>2026-12-12</span>Assistant sandbox: no network, no writes outside library</li>
-              <li><span>2026-12-12</span>Raw recordings kept untouchable; protections measured</li>
+              <li><span aria-hidden="true">01</span>Dec 10: Record each voice separately.</li>
+              <li><span aria-hidden="true">02</span>Dec 11: Test commands before screens.</li>
+              <li><span aria-hidden="true">03</span>Dec 12: Measure sandbox protections.</li>
             </ol>
-            <div class="h-raw-foot mono">
-              <span>nothing uploaded on the way</span>
-              <span>host decides every cut</span>
-            </div>
           </div>
-
           <div class="h-raw-sheet" data-raw="lab">
-            <div class="h-raw-head">
-              <span class="h-raw-title">Three questions running on this site</span>
-              <span class="mono">each states what counts as an answer</span>
-            </div>
+            <h3 class="h-raw-title">Lab questions</h3>
             <ol class="h-raw-steps">
-              <li><span>Q1</span>Can one gesture show both the finished work and how it was made? Answer: people pull it without being told.</li>
-              <li><span>Q2</span>Can type say how finished something is? Answer: the Redaction ladder maps 100 raw to finished shipped.</li>
-              <li><span>Q3</span>Can a color behave like a material? Answer: the pearl shift reads on a 2 px seam line without being pointed out.</li>
+              <li><span aria-hidden="true">01</span>Will people pull the seam unprompted?</li>
+              <li><span aria-hidden="true">02</span>Can type show the stage of work?</li>
+              <li><span aria-hidden="true">03</span>Will pearl read as a material on a thin edge?</li>
             </ol>
-            <div class="h-raw-foot mono">
-              <span>no frameworks</span>
-              <span>self-hosted fonts</span>
-              <span>dark mode only</span>
-            </div>
           </div>
         </div>
 
@@ -301,7 +221,7 @@
 <section class="band h-notes-band" id="field-notes" aria-labelledby="notes-heading">
   <div class="h-section-head">
     <h2 id="notes-heading">Field notes</h2>
-    <p class="h-sub">Dated entries from the build journal and real bugs that shipped with fixes. Rougher type marks earlier stages; the newest shipped entry resolves as it arrives.</p>
+    <p class="h-sub">What broke, what caught it, and what changed.</p>
   </div>
 
   <div class="h-notes">
@@ -312,45 +232,13 @@
       </div>
       <div class="h-note-body">
         <h3 class="h-resolve-target" data-resolve-to="0">Trying to break it</h3>
-        <p>Three separate AI reviews of the whole app: security holes, bugs no test covered, and code to cut. The built-in assistant now runs in a measured sandbox with no network, no writes outside the library, and raw recordings untouchable.</p>
+        <p>SteelCut's assistant now runs in a tested sandbox that blocks network access, writes outside the library, and changes to raw recordings.</p>
         <div class="h-note-actions">
-          <button type="button" class="h-note-toggle needs-js" aria-expanded="false" aria-controls="note-1">Open failure note</button>
+          <button type="button" class="h-note-toggle needs-js" aria-expanded="false" aria-controls="note-1">What the test caught</button>
           <a class="h-text-link" href="/steelcut/">Read SteelCut journal</a>
         </div>
         <div class="h-note-drawer" id="note-1" hidden>
-          <p><strong>What measuring caught:</strong> One reviewer's suggested fix would have switched a protection off. Every fix shipped with a test shown failing without it.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="h-note" style="--c:#D8B26A">
-      <div class="h-note-date">
-        <time datetime="2026-12-11">2026-12-11</time>
-        <span class="h-note-app">SteelCut</span>
-      </div>
-      <div class="h-note-body">
-        <h3 class="h-cut-20 h-resolve-target" data-resolve-to="20">Every step a command first</h3>
-        <p>Import, transcription on the Mac's Neural Engine, audio cleanup, cut proposals, a 4K render, a quality check, clips and a guest kit each became a tested command before any screen existed.</p>
-        <div class="h-note-actions">
-          <button type="button" class="h-note-toggle needs-js" aria-expanded="false" aria-controls="note-2">Open stage note</button>
-          <a class="h-text-link" href="/steelcut/">Read SteelCut journal</a>
-        </div>
-        <div class="h-note-drawer" id="note-2" hidden>
-          <p><strong>Around the commands:</strong> One stage per step, from the source tracks to delivery, with keyboard keys for the decisions a host makes most.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="h-note" style="--c:#D8B26A">
-      <div class="h-note-date">
-        <time datetime="2026-12-10">2026-12-10</time>
-        <span class="h-note-app">SteelCut</span>
-      </div>
-      <div class="h-note-body">
-        <h3 class="h-cut-50 h-resolve-target" data-resolve-to="50">A separate track for every voice</h3>
-        <p>The repository started, and a real test call went through Zoom with a separate audio track for each person. Separate tracks make editing by text possible because every word knows who said it and when.</p>
-        <div class="h-note-actions">
-          <a class="h-text-link" href="/steelcut/#separate-tracks">Jump to Dec 10 entry</a>
+          <p>One reviewer's suggested fix would have switched a protection off. Every fix shipped with a test shown failing without it.</p>
         </div>
       </div>
     </article>
@@ -361,14 +249,10 @@
         <span class="h-note-app">Novel Studio</span>
       </div>
       <div class="h-note-body">
-        <h3>Two bugs fixed on the workbench</h3>
-        <p>A novels tool call could hang forever waiting on a process that had already exited, and saving threw away the caret, scroll position and undo history.</p>
+        <h3>A tool that never came back</h3>
+        <p>A novels tool call could hang after its process had already exited. The runner now waits for the process's own end signal.</p>
         <div class="h-note-actions">
-          <button type="button" class="h-note-toggle needs-js" aria-expanded="false" aria-controls="note-4">Open fix note</button>
           <a class="h-text-link" href="/novel-studio/">Read Novel Studio</a>
-        </div>
-        <div class="h-note-drawer" id="note-4" hidden>
-          <p><strong>Fixes:</strong> The runner now waits on the process's own end signal, and the editor preserves caret, scroll and undo history without jumping on unrelated updates.</p>
         </div>
       </div>
     </article>
@@ -380,7 +264,7 @@
       </div>
       <div class="h-note-body">
         <h3>Ask the recording before the lyric sheet</h3>
-        <p>When a song opens with an ad-lib, a standard aligner anchors on it and crams the verse into a few seconds. Transcribing the separated vocal first lets unperformed lines fail cleanly instead of stealing time.</p>
+        <p>An opening ad-lib can throw off the timing of an entire verse. Transcribing the separated vocal first lets words that were never sung go unmatched.</p>
         <div class="h-note-actions">
           <a class="h-text-link" href="/lyric-studio/">Read Lyric Studio</a>
         </div>
@@ -390,42 +274,19 @@
 </section>
 
 <section class="band h-rules-band" aria-labelledby="rules-heading">
-  <div class="h-section-head">
-    <h2 id="rules-heading">How the tools are built</h2>
-    <p class="h-sub">Three rules that hold across Lyric Studio, Novel Studio and SteelCut.</p>
-  </div>
-  <div class="h-rules">
-    <article class="h-rule-card">
-      <div class="h-rule-head"><h3>Local first, owned outright</h3><span class="h-rule-num mono">01</span></div>
-      <p>Lyric Studio runs a small local Python server with nothing compiled. SteelCut renders 4K episodes on one Mac with nothing uploaded on the way. Novel Studio keeps its 29 books in their own repository behind versioned JSON.</p>
-    </article>
-    <article class="h-rule-card">
-      <div class="h-rule-head"><h3>The agent proposes, the owner decides</h3><span class="h-rule-num mono">02</span></div>
-      <p>Every SteelCut cut waits for the host. Every Novel Studio chapter copies to History before Claude edits, with paragraph Keep and Revert. Every manual timing fix in Lyric Studio stays untouched by later runs.</p>
-    </article>
-    <article class="h-rule-card">
-      <div class="h-rule-head"><h3>Measured, not assumed</h3><span class="h-rule-num mono">03</span></div>
-      <p>Lyric Studio carries 1,586 tests. Novel Studio verifies audiobook takes with speech recognition and runs its own Mac runner CI gate. SteelCut tests its assistant sandbox by measurement so a bad fix cannot turn a guard off.</p>
-    </article>
-  </div>
-
-  <div class="h-lab-strip" style="--c:#CFE3D6">
+  <div class="h-lab-strip" style="--c:var(--celadon)">
     <div class="h-lab-copy">
-      <h3>The lab is open</h3>
-      <p class="dim">Three live experiments run directly on this site, each stating its question and what would count as an answer: the seam, the Redaction resolution ladder, and pearl as a thin-edge material.</p>
+      <h2 id="rules-heading">How the tools are built</h2>
+      <ul class="h-rules">
+        <li><strong>Work locally.</strong> SteelCut renders 4K episodes on one Mac.</li>
+        <li><strong>Leave decisions to the user.</strong> Novel Studio lets me keep or revert each paragraph.</li>
+        <li><strong>Test the guardrails.</strong> SteelCut measures what its assistant's sandbox blocks.</li>
+      </ul>
     </div>
-    <div class="h-lab-ctl needs-js">
-      <div class="h-mini-res">
-        <p class="h-mini-word h-cut-50" id="mini-res-word">Born in the shell</p>
-        <span class="mono" id="mini-res-label">Redaction 50, in progress</span>
-        <div class="chips" role="group" aria-label="Preview Redaction cuts">
-          <button type="button" class="chip" data-cut="100">100</button>
-          <button type="button" class="chip is-active" data-cut="50">50</button>
-          <button type="button" class="chip" data-cut="20">20</button>
-          <button type="button" class="chip" data-cut="0">shipped</button>
-        </div>
-      </div>
-      <a class="h-btn-outline" href="/lab/">Open the lab</a>
+    <div class="h-lab-copy h-lab-invite">
+      <h3>Keep experimenting in the Lab</h3>
+      <p class="dim">Try the seam, the four cuts of Redaction, and pearl on a thin edge.</p>
+      <a class="h-btn-outline" href="/lab/">Open the Lab</a>
     </div>
   </div>
 </section>

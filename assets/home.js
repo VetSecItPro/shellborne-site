@@ -4,12 +4,13 @@
   let reduce = rm.matches;
   const activeSeams = [];
 
-  function syncPresets(seamId, val, gapVal) {
-    const btns = document.querySelectorAll(`[data-hseam="${seamId}"]`);
-    for (const btn of btns) {
+  function syncPresets(presets, val, gapVal) {
+    for (const btn of presets) {
       const raw = btn.dataset.pos;
       const target = raw === "gap" ? gapVal : parseFloat(raw);
-      btn.classList.toggle("is-active", Number.isFinite(target) && Math.abs(val - target) < 4);
+      const active = Number.isFinite(target) && Math.abs(val - target) < 1;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
     }
   }
 
@@ -18,10 +19,12 @@
     const grip = seamEl.querySelector(".h-grip");
     if (!grip) return null;
 
+    const presets = document.querySelectorAll(`[data-hseam="${seamEl.id}"]`);
     let value = opts.initial;
     let frame = 0;
     let touched = false;
     let dragId = null;
+    let destination = value;
 
     const getRest = () => {
       if (typeof opts.restFn === "function") {
@@ -38,7 +41,7 @@
       const pct = Math.round(value);
       grip.setAttribute("aria-valuenow", String(pct));
       grip.setAttribute("aria-valuetext", `${pct} percent ${opts.rawWord}`);
-      syncPresets(seamEl.id, value, getRest());
+      syncPresets(presets, value, getRest());
       if (opts.onUpdate) opts.onUpdate(value);
     };
 
@@ -50,6 +53,7 @@
     const glide = (to, ms) => {
       stop();
       if (!Number.isFinite(to)) return;
+      destination = to;
       if (reduce || ms <= 0) {
         set(to);
         return;
@@ -113,7 +117,7 @@
       glide(getRest(), 440);
     });
 
-    document.querySelectorAll(`[data-hseam="${seamEl.id}"]`).forEach(btn => {
+    presets.forEach(btn => {
       btn.addEventListener("click", () => {
         touched = true;
         const target = btn.dataset.pos === "gap" ? getRest() : parseFloat(btn.dataset.pos);
@@ -126,7 +130,11 @@
     const api = {
       set,
       glide,
-      stop,
+      finish() {
+        if (!frame) return;
+        stop();
+        set(destination);
+      },
       getValue: () => value,
       isTouched: () => touched,
       getRest,
@@ -140,7 +148,8 @@
   const heroNeedle = document.getElementById("hero-needle");
   const heroState = document.getElementById("hero-state");
 
-  const heroGap = () => {
+  let heroRest = 38;
+  const measureHeroGap = () => {
     if (!heroEl) return 38;
     const partA = heroEl.querySelector("#hero-word .a");
     const rect = heroEl.getBoundingClientRect();
@@ -152,7 +161,7 @@
   const heroSeam = createSeam(heroEl, {
     initial: 38,
     rawWord: "raw",
-    restFn: heroGap,
+    restFn: () => heroRest,
     onUpdate: v => {
       if (heroNeedle) heroNeedle.style.setProperty("--hx", v.toFixed(2) + "%");
       if (heroState) {
@@ -168,8 +177,9 @@
   if (heroEl && heroSeam) {
     document.fonts.ready.then(() => {
       if (heroSeam.isTouched()) return;
-      const rest = heroGap();
+      const rest = measureHeroGap();
       if (!Number.isFinite(rest)) return;
+      heroRest = rest;
       if (reduce) {
         heroSeam.set(rest);
         return;
@@ -178,10 +188,11 @@
       heroSeam.glide(rest, 1350);
     });
     new ResizeObserver(() => {
-      if (!heroSeam.isTouched()) {
-        const rest = heroGap();
-        if (Number.isFinite(rest)) heroSeam.set(rest);
-      }
+      const rest = measureHeroGap();
+      if (!Number.isFinite(rest) || rest === heroRest) return;
+      heroRest = rest;
+      if (!heroSeam.isTouched()) heroSeam.glide(rest, 0);
+      else heroSeam.set(heroSeam.getValue());
     }).observe(heroEl);
   }
 
@@ -236,7 +247,6 @@
     const stageCap = document.getElementById("stage-caption");
     const stageCta = document.getElementById("stage-cta");
     const tabs = Array.from(bench.querySelectorAll("[data-select]"));
-    const items = Array.from(bench.querySelectorAll(".h-tool-item"));
     const panes = Array.from(bench.querySelectorAll("[data-pane]"));
     const raws = Array.from(bench.querySelectorAll("[data-raw]"));
     const vtabs = Array.from(bench.querySelectorAll(".h-vtab"));
@@ -244,10 +254,10 @@
     const selectTool = (id, animateSeam) => {
       const info = TOOLS[id];
       if (!info) return;
+      const changed = bench.dataset.active !== id;
       bench.dataset.active = id;
       if (stageWrap) stageWrap.style.setProperty("--c", info.color);
 
-      items.forEach(item => item.classList.toggle("is-active", item.dataset.tool === id));
       tabs.forEach(tab => {
         const on = tab.dataset.select === id;
         tab.setAttribute("aria-selected", on ? "true" : "false");
@@ -272,6 +282,7 @@
       });
       if (firstForTool && !hasActiveForTool) {
         firstForTool.classList.add("is-active");
+        firstForTool.setAttribute("aria-pressed", "true");
         activeViewCap = firstForTool.dataset.cap || activeViewCap;
       }
 
@@ -283,16 +294,23 @@
         stageCta.href = info.ctaHref;
       }
 
-      if (animateSeam && specSeam && !reduce) {
-        const cur = specSeam.getValue();
-        const target = cur > 85 || cur < 15 ? 42 : cur;
-        specSeam.set(Math.min(100, target + 9));
+      if (animateSeam && changed && specSeam) {
+        const current = specSeam.getValue();
+        const split = specSeam.getRest();
+        const target = current > 85 || current < split ? split : current;
+        if (!reduce) specSeam.set(Math.min(100, target + 9));
         specSeam.glide(target, 440);
       }
     };
 
     tabs.forEach((tab, idx) => {
-      tab.addEventListener("click", () => selectTool(tab.dataset.select, true));
+      tab.addEventListener("click", () => {
+        selectTool(tab.dataset.select, true);
+        if (matchMedia("(max-width: 600px)").matches &&
+            specEl.getBoundingClientRect().bottom > window.innerHeight) {
+          tab.closest(".h-rail").scrollIntoView({ block: "start", behavior: reduce ? "instant" : "smooth" });
+        }
+      });
       tab.addEventListener("keydown", e => {
         let next = -1;
         if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (idx + 1) % tabs.length;
@@ -311,7 +329,9 @@
       vt.addEventListener("click", () => {
         const toolId = vt.dataset.tool;
         vtabs.forEach(other => {
-          if (other.dataset.tool === toolId) other.classList.toggle("is-active", other === vt);
+          if (other.dataset.tool !== toolId) return;
+          other.classList.toggle("is-active", other === vt);
+          other.setAttribute("aria-pressed", String(other === vt));
         });
         const img = document.getElementById("img-" + toolId);
         if (img && vt.dataset.src) {
@@ -320,7 +340,7 @@
         }
         if (stageCap && vt.dataset.cap) stageCap.textContent = vt.dataset.cap;
         if (specSeam && specSeam.getValue() > 75) {
-          specSeam.glide(36, 440);
+          specSeam.glide(specSeam.getRest(), 440);
         }
       });
     });
@@ -396,31 +416,36 @@
     });
   });
 
-  // 5. Closing Lab Strip Mini Resolution Ladder
-  const miniWord = document.getElementById("mini-res-word");
-  const miniLabel = document.getElementById("mini-res-label");
-  const miniBtns = document.querySelectorAll("[data-cut]");
-  const CUTS = {
-    "100": { cls: "h-cut-100", label: "Redaction 100, raw" },
-    "50": { cls: "h-cut-50", label: "Redaction 50, in progress" },
-    "20": { cls: "h-cut-20", label: "Redaction 20, nearly there" },
-    "0": { cls: "", label: "Redaction, shipped" },
-  };
-  miniBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const cut = CUTS[btn.dataset.cut];
-      if (!cut || !miniWord) return;
-      miniWord.classList.remove("h-cut-100", "h-cut-50", "h-cut-20");
-      if (cut.cls) miniWord.classList.add(cut.cls);
-      if (miniLabel) miniLabel.textContent = cut.label;
-      miniBtns.forEach(b => b.classList.toggle("is-active", b === btn));
-    });
-  });
+  // Count once when the tiles first enter view. Assistive technology reads the final totals.
+  const ledger = document.querySelector(".h-ledger");
+  const counts = Array.from(document.querySelectorAll("[data-count]"));
+  let countFrame = 0;
+  if (ledger && "IntersectionObserver" in window && !reduce) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (reduce) return;
+      const start = performance.now();
+      const tick = now => {
+        const progress = Math.min(1, (now - start) / 520);
+        const eased = 1 - (1 - progress) ** 3;
+        counts.forEach(el => {
+          el.textContent = String(Math.floor(Number(el.dataset.count) * eased));
+        });
+        countFrame = progress < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      countFrame = requestAnimationFrame(tick);
+    }, { threshold: 0.35 });
+    observer.observe(ledger);
+  }
 
   rm.addEventListener("change", () => {
     reduce = rm.matches;
     if (reduce) {
-      activeSeams.forEach(s => s.stop());
+      activeSeams.forEach(seam => seam.finish());
+      cancelAnimationFrame(countFrame);
+      countFrame = 0;
+      counts.forEach(el => { el.textContent = el.dataset.count; });
       resolveTargets.forEach(el => { el.style.fontFamily = ""; });
     }
   });
