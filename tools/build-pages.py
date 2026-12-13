@@ -126,35 +126,74 @@ LYRIC = """<section class="band">
 
 NOVEL = """<section class="band">
   <div class="apphead"><div><p class="stage">novel studio, in daily use</p><h1>novel <span class="r">studio</span></h1></div>
-  <div><p class="lead">Novel Studio is my own Mac app for writing novels with Claude Code. Every book, its chapters, its Claude Code terminal and its publishing pipeline live in one window, with an iPhone and iPad reader beside it.</p>
+  <div><p class="lead">Novel Studio is my own Mac app for writing novels with Claude Code. Every book gets its own window, its own Claude Code terminal and its own publishing steps, with an iPhone and iPad reader beside it.</p>
   <p class="dim">Started December 1, 2026. Mac app plus an iPhone and iPad reader on internal TestFlight builds. Not on the App Store.</p></div></div>
+</section>
+<section class="band">
+  <figure class="studio" aria-label="Drawing of the Novel Studio window">
+    <div class="win">
+      <div class="chrome"><i></i><i></i><i></i><span class="tabs"><b>Library</b><b class="on">Book one &middot; workbench <em class="busy" title="Claude is working"></em></b><b>Book two &middot; reader</b></span></div>
+      <div class="panes">
+        <div class="chapters"><p class="lbl">Chapters</p><span class="row"><u style="--w:82%"></u></span><span class="row"><u style="--w:64%"></u></span><span class="row on"><u style="--w:91%"></u></span><span class="row"><u style="--w:47%"></u></span><span class="row"><u style="--w:72%"></u></span><span class="ring" title="Words today against the daily goal"></span></div>
+        <div class="page"><p class="lbl">The page</p><span class="ln" style="--w:96%"></span><span class="ln" style="--w:88%"></span><span class="ln" style="--w:93%"></span><div class="chg"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="acts"><b>Keep</b><b>Revert</b></span></div><span class="ln" style="--w:85%"></span><span class="ln" style="--w:60%"></span></div>
+        <div class="term"><p class="lbl">Claude Code &middot; this book</p><code>&rsaquo; /draft</code><code class="d">read chapter notes and outline</code><code class="d">edited this chapter, 2 paragraphs</code><code class="ok">finished, waiting for you</code></div>
+      </div>
+    </div>
+    <figcaption class="dim">A drawing of the Studio window, not a screenshot. Screenshots of published books will join it.</figcaption>
+  </figure>
+</section>
+<section class="band">
+  <h2>How an edit stays safe</h2>
+  <p class="dim">Claude can change any chapter. Nothing it changes is final until I say so.</p>
+  <ol class="flow">
+    <li><b>Copy first.</b> The chapter is saved to History before every Claude command, every save and every revert.</li>
+    <li><b>Claude edits.</b> In the book's own terminal, and the page follows it to the chapter it touched.</li>
+    <li><b>I decide.</b> The Changes view shows each paragraph it changed, with Keep and Revert.</li>
+    <li><b>Written back safely.</b> Through the book's codec, with a paragraph-count guard that refuses a lost paragraph.</li>
+    <li><b>Checked.</b> The book's own gate check runs and its findings show in the app.</li>
+  </ol>
+</section>
+<section class="band">
+  <h2>From draft to Kindle</h2>
+  <div class="chips path" aria-label="The steps a book goes through"><span class="chip">draft</span><span class="chip">style lens</span><span class="chip">proof</span><span class="chip">author read</span><span class="chip">cover</span><span class="chip">pre-release</span><span class="chip">build</span><span class="chip">KDP upload</span><span class="chip">reader</span><span class="chip">audiobook</span></div>
+  <p class="dim">Each step shows in the Workbench as the novels toolkit measures it, and an upload is recorded with the book.</p>
 </section>
 <section class="band"><div class="grid">
   <div><h2>What it does</h2><ul>
     <li><strong>One Studio window.</strong> A tab strip holds the library and every open book, each as a reader or a workbench, with a dot while its Claude session is working.</li>
     <li><strong>A terminal per book.</strong> Each book gets its own interactive Claude Code session, and past sessions can be searched and resumed where they left off.</li>
-    <li><strong>Safe editing.</strong> Chapters stay HTML; every edit goes through a codec that round-trips all 1,443 chapters, a paragraph-count guard and the book's own gate check.</li>
+    <li><strong>Session awareness.</strong> The app knows when Claude finished or is waiting on me, and tells me even from another app.</li>
     <li><strong>Names.</strong> Every character and place in a book or a whole series, where it appears, and a strip of where it falls across the books.</li>
-    <li><strong>Build, verify and publish.</strong> Proofs, pre-releases, the build and a KDP checklist, run step by step from the app, with nothing committed behind my back.</li>
     <li><strong>Your Move.</strong> Every item across the books and the app that is waiting on me, in one list.</li>
   </ul></div>
+  <div><h2>For the writing itself</h2><ul>
+    <li>Focus mode dims every paragraph but the one I am in; typewriter scrolling keeps the line still.</li>
+    <li>A words-today ring per book against a daily goal, and word targets per chapter.</li>
+    <li>Find and replace across a whole book, with a preview of every change before it is written.</li>
+    <li>Search the prose of every book, a series or one book, and open the reader at the paragraph.</li>
+  </ul></div>
+</div></section>
+<section class="band"><div class="grid">
   <div><h2>The reader</h2><ul>
     <li>An iPhone and iPad reader with the real covers, series shelves and each book in its own typography.</li>
     <li>The reading place and bookmarks travel between the Mac and the phone through iCloud, and Handoff opens the same paragraph on the other device.</li>
-  </ul>
-  <h2>Audiobooks</h2><ul>
+  </ul></div>
+  <div><h2>Audiobooks</h2><ul>
     <li>A recording harness rents a GPU, narrates the book line by line with a pinned text-to-speech model, checks every line against the script with speech recognition, retakes the failures, and shuts the machine down.</li>
     <li>Each series keeps one approved, frozen set of voices, reused for every book.</li>
   </ul></div>
 </div></section>
-<section class="band">
-  <h2>How it is built</h2>
-  <ul>
+<section class="band"><div class="grid">
+  <div><h2>What broke</h2><ul>
+    <li><strong>A tool that never came back.</strong> Running a novels tool could hang forever: the app waited for a process that had already exited. It now waits on the process's own end signal.</li>
+    <li><strong>Save that forgot where I was.</strong> Saving threw away the caret, the scroll position and the undo history. Fixed, with the editor no longer jumping back to the caret on unrelated updates.</li>
+  </ul></div>
+  <div><h2>How it is built</h2><ul>
     <li>A native SwiftUI app, dark only, with the terminal built on SwiftTerm.</li>
     <li>The books live in their own repository; the app and the books talk through versioned JSON, so neither breaks the other.</li>
     <li>Its own CI runs on a Mac runner, and the main branch accepts only squash-merged changes that pass its gate check.</li>
-  </ul>
-</section>"""
+  </ul></div>
+</div></section>"""
 
 STEEL = """<section class="band">
   <div class="apphead"><div><p class="stage">steelcut, in development</p><h1>steel<span class="r">cut</span></h1></div>
@@ -241,14 +280,16 @@ def brand():
     g = (ROOT / "docs/brand/guide/index.html").read_text()
     g = g.replace('src="fonts/', 'src="/fonts/').replace("url(fonts/", "url(/fonts/").replace('mark/shellborne-mark.svg', '/mark/shellborne-mark.svg').replace('href="mark/favicon.svg"', 'href="/mark/favicon.svg"')
     # The owner's open questions stay off the public page.
-    g = re.sub(r'<section class="band" id="next".*?</section>\n', "", g, flags=re.S)
-    g = g.replace("Draft for the owner's review: direction proposed, not yet chosen.", "The living brand guide for this site.")
+    # The public page shows the visual identity; writing rules and working sections stay private.
+    for sid in ("voice", "use", "next"):
+        g, n = re.subn(r'<section class="band" id="%s".*?</section>\n' % sid, "", g, flags=re.S)
+        assert n == 1, sid
     # A way back to the site from the sidebar and the phone drawer.
     g = g.replace('<a class="brand" href="#top">', '<a class="brand" href="/">')
     g = g.replace('<ol id="navlist"></ol>', '<ol id="navlist"></ol>\n  <p class="meta"><a href="/">Back to shellborne.dev</a></p>', 1)
     g = g.replace('<ol id="drawerlist"></ol>', '<ol id="drawerlist"></ol><p style="padding:0 18px 14px"><a href="/">Back to shellborne.dev</a></p>', 1)
     g = re.sub(r'<meta name="sm-number"[^>]*>\n<meta name="sm-version"[^>]*>\n<meta name="sm-date"[^>]*>\n', "", g)
-    g = g.replace("<title>Shellborne Brand</title>", "<title>Brand · shellborne</title>")
+    g = g.replace("<title>Shellborne Brand Guide</title>", "<title>Brand · shellborne</title>")
     g = g.replace('<meta name="claude:search"', '<meta name="description"')
     return g
 
