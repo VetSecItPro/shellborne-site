@@ -2,13 +2,13 @@
 """Build shellborne.dev's pages from one shared head, bar and footer.
 
 Run from the repo root: python3 tools/build-pages.py
-Writes index.html, lyric-studio/, steelcut/, lab/, brand/, privacy/ and terms/ (generic legal pages, operator 2026-12-12).
+Writes index.html, lyric-studio/, novel-studio/, steelcut/, lab/, privacy/ and terms/ (generic legal pages, operator 2026-12-12).
 """
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAV = [("/", "Home"), ("/lyric-studio/", "Lyric Studio"), ("/novel-studio/", "Novel Studio"), ("/steelcut/", "SteelCut"), ("/lab/", "Lab"), ("/brand/", "Brand")]
+NAV = [("/", "Home"), ("/lyric-studio/", "Lyric Studio"), ("/novel-studio/", "Novel Studio"), ("/steelcut/", "SteelCut"), ("/lab/", "Lab")]
 
 
 def head(title, desc, path):
@@ -147,12 +147,12 @@ NOVEL = """<section class="band">
     <figcaption>The library. 29 books on their series shelves, the book in progress up top, and search, Your Move, Names and Sessions one click away.</figcaption></figure>
 </section>
 <section class="band"><div class="grid shots">
-  <figure class="shot"><img src="/novel-studio/novel-studio-workbench.jpg" alt="A book open in the Workbench: the chapter list with word counts on the left, and the chapter's title page set in the book's own typography. The prose is blurred." width="1600" height="1040" loading="lazy">
+  <figure class="shot"><img src="/novel-studio/novel-studio-workbench.jpg" alt="A book open in the Workbench: the chapter list with word counts on the left, and the chapter's title page and opening set in the book's own typography." width="1600" height="1040" loading="lazy">
     <figcaption>The Workbench: 61 chapters with their word counts, and the page as the reader will see it.</figcaption></figure>
   <figure class="shot"><img src="/novel-studio/novel-studio-names.jpg" alt="The Names index over the library: characters ranked by use, each with a strip of where it falls across the series, and every chapter it appears in." width="1600" height="1040" loading="lazy">
     <figcaption>Names: every character in a series, how often and where they appear, chapter by chapter.</figcaption></figure>
 </div>
-<p class="dim">Screenshots from the app itself. The prose is blurred because the books are not published yet.</p>
+<p class="dim">Screenshots from the app itself, on the current build.</p>
 </section>
 <section class="band">
   <h2>How an edit stays safe</h2>
@@ -195,6 +195,10 @@ NOVEL = """<section class="band">
     <li>Each series keeps one approved, frozen set of voices, reused for every book.</li>
   </ul></div>
 </div></section>
+<section class="band">
+  <figure class="shot"><img src="/novel-studio/novel-studio-audiobook.jpg" alt="The Audiobook panel for a finished recording: 40 of 40 chapters recorded, the run buttons, and the lines waiting for a listen, each with the book's text, what every take actually said, and a Use take button." width="1600" height="1040" loading="lazy">
+    <figcaption>The Audiobook panel. Every chapter is recorded; the few lines whose takes never matched the book wait here, with what each take actually said, for me to listen and pick one.</figcaption></figure>
+</section>
 <section class="band"><div class="grid">
   <div><h2>What broke</h2><ul>
     <li><strong>A tool that never came back.</strong> Running a novels tool could hang forever: the app waited for a process that had already exited. It now waits on the process's own end signal.</li>
@@ -288,24 +292,6 @@ def legal(path, title):
     return head(title, desc, path) + "\n<body>\n" + bar(path) + f'\n<main class="legal">\n{body}\n</main>\n' + FOOT
 
 
-def brand():
-    g = (ROOT / "docs/brand/guide/index.html").read_text()
-    g = g.replace('src="fonts/', 'src="/fonts/').replace("url(fonts/", "url(/fonts/").replace('mark/shellborne-mark.svg', '/mark/shellborne-mark.svg').replace('href="mark/favicon.svg"', 'href="/mark/favicon.svg"')
-    # The owner's open questions stay off the public page.
-    # The public page shows the visual identity; writing rules and working sections stay private.
-    for sid in ("voice", "use", "next"):
-        g, n = re.subn(r'<section class="band" id="%s".*?</section>\n' % sid, "", g, flags=re.S)
-        assert n == 1, sid
-    # A way back to the site from the sidebar and the phone drawer.
-    g = g.replace('<a class="brand" href="#top">', '<a class="brand" href="/">')
-    g = g.replace('<ol id="navlist"></ol>', '<ol id="navlist"></ol>\n  <p class="meta"><a href="/">Back to shellborne.dev</a></p>', 1)
-    g = g.replace('<ol id="drawerlist"></ol>', '<ol id="drawerlist"></ol><p style="padding:0 18px 14px"><a href="/">Back to shellborne.dev</a></p>', 1)
-    g = re.sub(r'<meta name="sm-number"[^>]*>\n<meta name="sm-version"[^>]*>\n<meta name="sm-date"[^>]*>\n', "", g)
-    g = g.replace("<title>Shellborne Brand Guide</title>", "<title>Brand · shellborne</title>")
-    g = g.replace('<meta name="claude:search"', '<meta name="description"')
-    return g
-
-
 def main():
     pages = {
         "index.html": page("/", "shellborne", "Tools I build with AI coding agents: Lyric Studio, the SteelCut build journal and small experiments.", HOME),
@@ -315,7 +301,6 @@ def main():
         "lab/index.html": page("/lab/", "Lab", "Small live experiments on shellborne.dev, each with its question.", LAB, app="lab"),
         "privacy/index.html": legal("/privacy/", "Privacy policy"),
         "terms/index.html": legal("/terms/", "Terms of service"),
-        "brand/index.html": brand(),
     }
     for rel, html in pages.items():
         assert "—" not in html and "–" not in html, rel

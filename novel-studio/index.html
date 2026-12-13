@@ -17,7 +17,7 @@
 </head>
 <body data-app="novel-studio">
 <header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
-<nav aria-label="Site"><a href="/">Home</a><a href="/lyric-studio/">Lyric Studio</a><a href="/novel-studio/" aria-current="page">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a><a href="/brand/">Brand</a></nav></header>
+<nav aria-label="Site"><a href="/">Home</a><a href="/lyric-studio/">Lyric Studio</a><a href="/novel-studio/" aria-current="page">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a></nav></header>
 <main>
 <section class="band">
   <div class="apphead"><div><p class="stage">novel studio, in daily use</p><h1>novel <span class="r">studio</span></h1></div>
@@ -42,12 +42,12 @@
     <figcaption>The library. 29 books on their series shelves, the book in progress up top, and search, Your Move, Names and Sessions one click away.</figcaption></figure>
 </section>
 <section class="band"><div class="grid shots">
-  <figure class="shot"><img src="/novel-studio/novel-studio-workbench.jpg" alt="A book open in the Workbench: the chapter list with word counts on the left, and the chapter's title page set in the book's own typography. The prose is blurred." width="1600" height="1040" loading="lazy">
+  <figure class="shot"><img src="/novel-studio/novel-studio-workbench.jpg" alt="A book open in the Workbench: the chapter list with word counts on the left, and the chapter's title page and opening set in the book's own typography." width="1600" height="1040" loading="lazy">
     <figcaption>The Workbench: 61 chapters with their word counts, and the page as the reader will see it.</figcaption></figure>
   <figure class="shot"><img src="/novel-studio/novel-studio-names.jpg" alt="The Names index over the library: characters ranked by use, each with a strip of where it falls across the series, and every chapter it appears in." width="1600" height="1040" loading="lazy">
     <figcaption>Names: every character in a series, how often and where they appear, chapter by chapter.</figcaption></figure>
 </div>
-<p class="dim">Screenshots from the app itself. The prose is blurred because the books are not published yet.</p>
+<p class="dim">Screenshots from the app itself, on the current build.</p>
 </section>
 <section class="band">
   <h2>How an edit stays safe</h2>
@@ -90,6 +90,10 @@
     <li>Each series keeps one approved, frozen set of voices, reused for every book.</li>
   </ul></div>
 </div></section>
+<section class="band">
+  <figure class="shot"><img src="/novel-studio/novel-studio-audiobook.jpg" alt="The Audiobook panel for a finished recording: 40 of 40 chapters recorded, the run buttons, and the lines waiting for a listen, each with the book's text, what every take actually said, and a Use take button." width="1600" height="1040" loading="lazy">
+    <figcaption>The Audiobook panel. Every chapter is recorded; the few lines whose takes never matched the book wait here, with what each take actually said, for me to listen and pick one.</figcaption></figure>
+</section>
 <section class="band"><div class="grid">
   <div><h2>What broke</h2><ul>
     <li><strong>A tool that never came back.</strong> Running a novels tool could hang forever: the app waited for a process that had already exited. It now waits on the process's own end signal.</li>
