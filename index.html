@@ -1,25 +1,51 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>shellborne.dev</title><link rel="stylesheet" href="/style.css"></head><body>
-<nav><a href="/">shellborne.dev</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+<title>shellborne</title>
+<meta name="description" content="Tools I build with AI coding agents: Lyric Studio, the SteelCut build journal and small experiments.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="shellborne">
+<meta property="og:description" content="Tools I build with AI coding agents: Lyric Studio, the SteelCut build journal and small experiments.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/lyric-studio/">Lyric Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a><a href="/brand/">Brand</a></nav></header>
 <main>
-<h1>shellborne.dev</h1>
-<p class="dim">Personal development tools built and used by their owner, on the owner's own computer and accounts.</p>
-<h2>Lyric Studio</h2>
-<ul>
-<li>Times song lyrics to the audio and renders lyric videos for the owner's own music.</li>
-<li>Prepares album artwork and song pages.</li>
-<li>With the owner's permission, manages videos on the owner's own YouTube channel through the YouTube Data API: titles, descriptions, thumbnails, playlists and visibility.</li>
-</ul>
-<h2>SteelCut</h2>
-<ul>
-<li>A podcast and video production studio for the owner's own shows: editing, captions, clips and graphics, rendered on the owner's own computer. In development.</li>
-<li>With the owner's permission, uploads and manages videos on the owner's own YouTube channel through the YouTube Data API: uploads, titles, descriptions, chapters, captions, thumbnails, playlists, visibility and scheduling.</li>
-<li>Build journal: <a href="/steelcut/">shellborne.dev/steelcut</a>.</li>
-</ul>
-<h2>Who uses these tools</h2>
-<p>Every tool listed here is used only by its owner, on their own accounts. None is offered to the public, and none signs in anyone else.</p>
-<p><a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a></p>
+<section class="band">
+  <h1 class="dim" style="font:400 18px var(--sans);margin-bottom:6px">shellborne.dev</h1>
+  <div class="seam" id="home-seam">
+  <div class="word" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div><div class="word raw" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div><div class="cut"></div>
+  <div class="grip" role="slider" tabindex="0" aria-label="Seam between how it was made and how it shipped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">&lt;&gt;</div>
+  <span class="tag l">how it was made</span><span class="tag r">how it shipped</span>
+</div>
+  <div class="grid">
+    <p class="lead"><strong>I build my own tools with AI coding agents, and this is where they live.</strong> Lyric Studio is in use, SteelCut has a dated build journal of what broke and what changed, and the lab holds small experiments.</p>
+    <div class="needs-js"><p class="dim" style="font-size:15px">Drag the word to compare two cuts of the same typeface, or focus the handle and use the arrow keys.</p>
+      <div class="chips"><button class="chip" data-seam="home-seam" data-x="100">all raw</button><button class="chip" data-seam="home-seam" data-x="50">half way</button><button class="chip" data-seam="home-seam" data-x="0">all finished</button></div></div>
+  </div>
+</section>
+<section class="band" aria-labelledby="tools">
+  <h2 id="tools">The tools</h2>
+  <p class="lead">I use each of them myself, on my own computer and my own accounts. None is offered to the public.</p>
+  <div class="apps">
+    <a class="app" href="/lyric-studio/" style="--c:#E07A8E"><span class="stage">in use</span><h3>Lyric Studio</h3>
+      <p>Times song lyrics to the audio and renders lyric videos for my own music, prepares the artwork and song pages, and manages the videos on my own YouTube channel.</p><span class="go">Read more</span></a>
+    <a class="app" href="/steelcut/#separate-tracks" style="--c:#D8B26A"><span class="stage">in development</span><h3>SteelCut</h3>
+      <p>A podcast and video studio for one Mac: editing, captions, clips and graphics for my own show, rendered on my own computer, with nothing uploaded on the way.</p><span class="go">Dec 10: a separate track for every voice</span></a>
+    <a class="app" href="/lab/" style="--c:#CFE3D6"><span class="stage">ongoing</span><h3>Lab</h3>
+      <p>Small live experiments on this site: the seam above, type that resolves, the pearl that follows your pointer. Each states its question.</p><span class="go">Open the lab</span></a>
+  </div>
+</section>
 </main>
-<footer>shellborne.dev · personal development tools, not a commercial service.</footer>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script src="/assets/site.js"></script>
 </body></html>

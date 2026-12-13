@@ -1,2 +1,10 @@
 .DS_Store
 .reports/
+# Working docs stay local until the repo stops serving its root (backlog #1): GitHub Pages would publish them.
+CLAUDE.md
+docs/
+*-backlog.md
+*-lessons-learned.md
+*-handoff.md
+DESIGN.md
+docs

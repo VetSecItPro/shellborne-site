@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand · shellborne</title>
+<meta name="description" content="The brand guide for shellborne.dev, a builder's home for his own apps and build journals. It shows the idea, the split-letter mark, a draggable seam that turns pixel type into finished type, the color system with contrast figures, the type ladder, named motions with live demos, the writing voice and the site in use. A brand book or style guide, dark and warm, with wine and pearl accents.">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Redaction";src:url(/fonts/redaction-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction";font-style:italic;src:url(/fonts/redaction-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction";font-weight:700;src:url(/fonts/redaction-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 20";src:url(/fonts/redaction-20-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 50";src:url(/fonts/redaction-50-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 100";src:url(/fonts/redaction-100-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Redaction 100";font-weight:700;src:url(/fonts/redaction-100-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";src:url(/fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";font-style:italic;src:url(/fonts/schibsted-grotesk-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;src:url(/fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schibsted Grotesk";font-weight:800;src:url(/fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(/fonts/martian-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Martian Mono";font-weight:500;src:url(/fonts/martian-mono-latin-500-normal.woff2) format("woff2");font-display:swap}
+
+:root{color-scheme:dark;
+  --shell:#110D0C;--hull:#1A1413;--raised:#241C1A;
+  --bone:#EFE6D8;--ash:#A99D8F;--line:#3A2F2C;
+  --wine:#A8344F;--link:#E07A8E;--brass:#D8B26A;
+  --pearl:#F2D6CF;--celadon:#CFE3D6;--champagne:#EBDDB5;
+  --serif:"Redaction",Georgia,"Times New Roman",serif;--px:"Redaction 100","Redaction",Georgia,serif;
+  --sans:"Schibsted Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"Martian Mono",ui-monospace,Menlo,monospace;
+  --ease-out:cubic-bezier(.16,1,.3,1);--ease-std:cubic-bezier(.2,.75,.25,1);--angle:200deg}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--shell);color:var(--bone);font:17px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+code,.mono{font-family:var(--mono);font-size:.78em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:12px}
+h3{font-size:clamp(22px,2.2vw,28px);margin:28px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul{margin:0 0 12px;padding-left:20px;max-width:72ch}li{margin:4px 0}
+.dim{color:var(--ash)}
+
+/* layout: sticky sidebar plus content */
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr)}
+nav.side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 20px;border-right:1px solid var(--line);background:var(--hull)}
+nav.side .brand{display:flex;gap:12px;align-items:center;margin-bottom:24px;text-decoration:none;color:var(--bone)}
+nav.side .brand b{font:400 22px var(--serif)}
+nav.side ol{list-style:none;padding:0;margin:0}
+nav.side li{margin:0}
+nav.side a.s{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:6px;color:var(--ash);text-decoration:none;font-size:15px}
+nav.side a.s span{font-family:var(--mono);font-size:11px;color:var(--ash);opacity:.8}
+nav.side a.s:hover{color:var(--bone);background:var(--raised)}
+nav.side a.s.on{color:var(--bone);background:var(--raised);box-shadow:inset 2px 0 0 var(--wine)}
+nav.side .meta{margin-top:24px;font-size:12px;color:var(--ash);line-height:1.5}
+.drawer{display:none}
+main{min-width:0}
+.band{padding:clamp(36px,5vw,80px) max(4vw,16px);border-bottom:1px solid var(--line)}
+.lead{font-size:19px;color:var(--bone);max-width:62ch}
+
+/* mark */
+.mk{display:block;flex:none}
+
+/* hero seam */
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.seam{position:relative;user-select:none;touch-action:pan-y;cursor:ew-resize;margin:8px 0 18px;--x:38%}
+.seam .word{font-size:clamp(64px,15.5vw,232px);line-height:.92;white-space:nowrap;letter-spacing:-.01em;padding:.06em 0 .12em}
+.seam .fine{font-family:var(--serif);clip-path:inset(0 0 0 var(--x))}
+.seam .word .a{display:inline-block;width:2.16em}
+.seam .raw{font-family:var(--px);position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0);color:var(--bone)}
+.seam .cut{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:conic-gradient(from var(--angle),var(--pearl),var(--celadon),var(--champagne),var(--pearl))}
+.seam .grip{position:absolute;top:50%;left:clamp(22px,var(--x),calc(100% - 22px));width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--shell);border:2px solid var(--bone);display:grid;place-items:center;font:500 12px var(--mono);color:var(--bone);cursor:grab}
+.seam .grip:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.seam .tag{position:absolute;bottom:-4px;font:12px var(--mono);color:var(--ash)}
+.seam .tag.l{left:0}.seam .tag.r{right:0}
+.hero .line{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 40px;margin-top:20px}
+.hero .line p{font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{font:12px var(--mono);padding:5px 10px;border:1px solid #75675F;border-radius:999px;color:var(--ash)}
+button.chip{background:none;cursor:pointer;min-height:36px}button.chip:hover{color:var(--bone);border-color:var(--ash)}
+
+/* idea */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px}
+.pull{font:400 clamp(26px,3vw,38px)/1.15 var(--serif);max-width:24ch;margin:0 0 16px}
+.pull em{font-style:italic}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+.vs div{padding:18px 20px}.vs div+div{border-left:1px solid var(--line);background:var(--hull)}
+.vs b{display:block;font:500 12px var(--mono);color:var(--ash);margin-bottom:6px}
+
+/* mark section */
+.markrow{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;margin:18px 0 8px}
+.markrow figure{margin:0;display:grid;gap:8px;justify-items:start}
+.markrow figcaption{font:12px var(--mono);color:var(--ash)}
+.donts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.donts div{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--hull);font-size:15px}
+.donts b{display:block;color:var(--link);font-weight:600;margin-bottom:4px}
+
+/* color */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:16px 0}
+.sw div{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--hull)}
+.sw .chipc{height:96px;display:flex;align-items:flex-end;padding:10px 12px;font:12px var(--mono)}
+.sw .t{padding:12px 14px;font-size:14px}
+.sw .t b{display:block;font-size:16px}
+.sw .t span{font:12px var(--mono);color:var(--ash)}
+.nacre{position:relative;height:180px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--hull);display:grid;place-items:center;overflow:hidden;margin-top:12px}
+.nacre .disc{width:120px;height:120px;border-radius:50%;background:conic-gradient(from var(--angle),var(--pearl),var(--celadon),var(--champagne),var(--pearl),#E8D2D9,var(--pearl));box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.nacre small{position:absolute;bottom:10px;left:14px;font:12px var(--mono);color:var(--ash)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.app{border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 60%,var(--line));padding:18px;background:color-mix(in srgb,var(--c) 7%,var(--hull))}
+.app b{font:400 24px var(--serif);display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ash);font-size:13px}
+td code{white-space:nowrap}
+
+/* type */
+.ladder{display:grid;gap:4px;margin:16px 0}
+.ladder .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.ladder .row span{font:12px var(--mono);color:var(--ash)}
+.ladder .row div{font-size:clamp(34px,5vw,64px);line-height:1;overflow:hidden;text-overflow:clip;white-space:nowrap}
+.res{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.res input{width:min(420px,100%);accent-color:var(--link);height:44px}
+.res output{font:13px var(--mono);color:var(--ash)}
+#resWord.r50{font-family:"Redaction 50",Georgia,serif}
+#resWord{font-size:clamp(40px,7vw,96px);line-height:1;transition:opacity .12s}
+.scale{display:grid;gap:10px;margin-top:16px}
+.scale div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline}
+.scale span{font:12px var(--mono);color:var(--ash)}
+
+/* motion */
+.mo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
+.mo article{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--hull);display:grid;gap:10px;align-content:start}
+.mo h3{margin:0;font:400 26px var(--serif)}
+.mo .spec{font:12px var(--mono);color:var(--ash)}
+.stage{height:110px;padding:14px;border-radius:10px;background:var(--shell);border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.stage button{font:600 15px var(--sans);color:var(--bone);background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;transition:transform 90ms cubic-bezier(.3,0,.55,1)}
+.stage button:active{transform:translateY(1px)}
+.lift{width:70%;height:62px;border-radius:8px;background:var(--raised);border:1px solid var(--line);transition:transform 180ms var(--ease-std),box-shadow 180ms var(--ease-std);display:grid;place-items:center;font-size:14px;color:var(--ash)}
+.stage:hover .lift,.lift:focus-visible{transform:translateY(-3px);box-shadow:0 3px 0 var(--wine)}
+.resolve{font-size:44px;font-family:var(--px)}
+.stage:hover .resolve{animation:resolve 520ms steps(1,end) forwards}
+@keyframes resolve{0%{font-family:"Redaction 100"}33%{font-family:"Redaction 50"}66%{font-family:"Redaction 20"}100%{font-family:"Redaction"}}
+.wipe{position:absolute;inset:0;background:var(--raised);clip-path:inset(0 100% 0 0);transition:clip-path 220ms cubic-bezier(.25,.8,.25,1)}
+.stage:hover .wipe{clip-path:inset(0 0 0 0)}
+.mark-rule{position:relative;font-size:20px;color:var(--bone);text-decoration:none}
+.mark-rule::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform 150ms var(--ease-std)}
+.mark-rule:hover::after,.mark-rule:focus-visible::after{transform:scaleX(1)}
+.note{transition:opacity 260ms var(--ease-std),transform 260ms var(--ease-std);opacity:0;transform:translateX(8px);background:var(--raised);border-radius:8px;padding:8px 12px;font-size:13px;max-width:80%}
+
+
+.stage:has(.play){height:auto;min-height:150px;grid-template-rows:1fr auto;gap:10px;padding-bottom:12px}
+.stage .play{position:relative;z-index:1;justify-self:center;font:12px var(--mono);padding:8px 12px;min-height:36px}
+.stage.on .lift{transform:translateY(-3px);box-shadow:0 3px 0 var(--wine)}
+.stage.on .resolve{animation:resolve 520ms steps(1,end) forwards}
+.stage.on .wipe{clip-path:inset(0 0 0 0)}
+.wipe{display:grid;place-items:center;color:var(--bone);font-size:14px}
+.stage.note-stage{height:auto;min-height:110px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow:visible}
+.stage.note-stage .play{position:static}
+.stage.note-stage .note{opacity:1;transform:none;max-width:100%}
+/* voice */
+.ba{display:grid;gap:10px;margin-top:14px}
+.ba div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ba p{margin:0;padding:14px 16px;max-width:none;font-size:15px}
+.ba p:first-child{color:var(--ash);text-decoration:line-through;text-decoration-color:var(--wine)}
+.ba p+p{background:var(--hull);border-left:1px solid var(--line)}
+
+/* in use */
+.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--shell);margin-top:16px}
+.mock .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--hull);flex-wrap:wrap}
+.mock .bar nav{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}
+.mock .bar nav span{color:var(--ash)}.mock .bar nav span.on{color:var(--bone)}
+.mock .body{padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.mock .mh{margin:0;font:400 clamp(40px,7vw,92px)/.95 var(--serif)}
+.mock .mh .r{font-family:var(--px)}
+.entry{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px}
+.entry time{font:12px var(--mono);color:var(--ash);padding-top:5px}
+.entry b{font:400 22px var(--serif);display:block}
+.entry.old b{font-family:"Redaction 50",var(--serif)}
+.entry.older b{font-family:"Redaction 100",var(--serif)}
+.mock footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--ash)}
+.mock footer a{color:var(--ash)}
+
+.q{border:1px solid var(--wine);border-radius:12px;padding:18px 20px;background:var(--hull)}
+.q b{color:var(--link)}
+
+@media(max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  nav.side{display:none}
+  .drawer{display:block;position:sticky;top:0;z-index:5;background:var(--hull);border-bottom:1px solid var(--line)}
+  .drawer summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:52px;cursor:pointer}
+  .drawer summary::-webkit-details-marker{display:none}
+  .drawer summary b{font:400 20px var(--serif)}
+  .drawer summary span{margin-left:auto;font:12px var(--mono);color:var(--ash)}
+  .drawer ol{list-style:none;margin:0;padding:4px 8px 12px}
+  .drawer a{display:block;padding:10px 10px;color:var(--bone);text-decoration:none}
+  .mock .body{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .ladder .row,.scale div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .vs,.ba div{grid-template-columns:minmax(0,1fr)}
+  .vs div+div,.ba p+p{border-left:0;border-top:1px solid var(--line)}
+  .entry{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="side" aria-label="Sections">
+  <a class="brand" href="/"><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="44" height="44"><b>Shellborne</b></a>
+  <ol id="navlist"></ol>
+  <p class="meta"><a href="/">Back to shellborne.dev</a></p>
+  <p class="meta">Brand guide v0.5, December 12, 2026.<br>The living brand guide for this site.</p>
+</nav>
+<main>
+<details class="drawer"><summary><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="32" height="32"><b>Shellborne Brand</b><span>Contents</span></summary><ol id="drawerlist"></ol><p style="padding:0 18px 14px"><a href="/">Back to shellborne.dev</a></p></details>
+
+<section class="band hero" id="top" data-nav="Resolve">
+  <div class="top"><h1 style="font:400 clamp(30px,3.4vw,44px)/1.05 var(--serif)">Shellborne Brand</h1><span class="chip">shellborne.dev</span></div>
+  <div class="seam" id="seam" style="--x:38%">
+    <div class="word fine" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div>
+    <div class="word raw" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div>
+    <div class="cut"></div>
+    <div class="grip" id="grip" role="slider" tabindex="0" aria-label="Seam between how it was made and how it shipped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38">&lt;&gt;</div>
+    <span class="tag l">how it was made</span><span class="tag r">how it shipped</span>
+  </div>
+  <div class="line">
+    <p><strong>Every piece of work here exists at two resolutions:</strong> raw, the way it came out of the shell, and finished, the way it shipped. The site lets you pull the seam between them.</p>
+    <p>That one idea carries both jobs of the site. The finished side is the <strong>showcase</strong>. The raw side is the <strong>learning stage</strong>: the dated journal, what broke, what changed.</p>
+    <div><p class="dim" style="font-size:15px">Drag the seam, or focus it and use the arrow keys. Try:</p>
+      <div class="chips"><button class="chip" data-x="100">all raw</button><button class="chip" data-x="50">half way</button><button class="chip" data-x="0">all finished</button></div></div>
+  </div>
+</section>
+
+<section class="band" id="idea" data-nav="The idea">
+  <h2>Born in the shell, finished by hand</h2>
+  <p class="lead">The name already holds the idea: everything on this site starts in a terminal shell, rough and pixel-sharp, and resolves into finished work. The brand shows that passage instead of hiding it.</p>
+  <div class="two" style="margin-top:20px">
+    <div>
+      <p class="pull">Show one result, then let the reader <em>inspect the decision</em> that produced it.</p>
+      <ul>
+        <li><strong>The mechanism is the seam.</strong> Every app page, journal entry and lab experiment has a finished side and a raw side, and one gesture between them.</li>
+        <li><strong>The type does the telling.</strong> Redaction comes in cuts from pixel to finished serif, so a headline can literally resolve, and an older or unfinished entry is set rougher than a shipped one.</li>
+        <li><strong>Pearl is the inside of the shell.</strong> The iridescent material appears only where the seam opens: on the cut line, the mark and selected states. Never as a glow or a background.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Where the idea came from</h3>
+      <ul>
+        <li><strong>The first plan drew a nautilus.</strong> Impeccable's rule for new work flags a product name's literal reading as the rut, so the spiral was dropped.</li>
+        <li><strong>Codex, briefed blind, proposed "Working Cut":</strong> an edit seam between the work in use and the decision behind it. That became the mechanism.</li>
+        <li><strong>The type test settled it.</strong> Redaction's ladder turned the seam from a metaphor into something visible on every heading.</li>
+      </ul>
+      <div class="vs"><div><b>The rut</b>Black ground, one blue or orange accent, Inter, a nautilus or a blinking cursor.</div><div><b>Shellborne</b>Warm shell black, wine and pearl, type that resolves, a seam you can pull.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="mark" data-nav="The mark">
+  <h2>One letter, still rendering</h2>
+  <p class="lead">The mark is a lowercase s cut across the middle: the top half finished, the bottom half still in pixels, like an image rendering from the top down. It is the whole brand at 16 pixels.</p>
+  <div class="markrow">
+    <figure class="big"><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="220" height="220" style="width:clamp(140px,22vw,220px);height:auto"><figcaption>Primary, on wine</figcaption></figure>
+    <figure><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="96" height="96"><figcaption>96 px, app icon</figcaption></figure>
+    <figure><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="48" height="48"><figcaption>48 px</figcaption></figure>
+    <figure><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="32" height="32"><figcaption>32 px</figcaption></figure>
+    <figure><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="16" height="16"><figcaption>16 px favicon</figcaption></figure>
+  </div>
+  <h3>Construction</h3>
+  <ul>
+    <li><strong>Tile:</strong> square, corner radius 22% of its side, wine <code>#A8344F</code>.</li>
+    <li><strong>Glyph:</strong> lowercase s, its ink 58% of the tile's height, centered, in warm white <code>#F7EFE6</code>. Drawn from the font outlines (<code>docs/brand/build-mark.py</code>).</li>
+    <li><strong>Cut:</strong> across the middle at 50%. Top half Redaction (finished), bottom half Redaction 50 (raw). Both cuts share one outline grid, so the halves meet in place.</li>
+    <li><strong>Why this cut:</strong> in testing, a vertical cut read as a dollar sign, Redaction 100's s reads as a 5, and bold cuts read as a 5. This is the only version that reads as an s at 16 px.</li>
+    <li><strong>Wordmark:</strong> "shellborne" in Redaction, lowercase, never in caps, beside the tile or alone.</li>
+  </ul>
+  <div class="donts">
+    <div><b>Keep it off the Google consent screen</b>A logo there would force Google's app verification, so the mark stays on the site.</div>
+    <div><b>Keep the seam, not a spiral</b>A spiral is the literal reading of the name and the first thing anyone would draw.</div>
+    <div><b>Keep the tile flat</b>Pearl stays a thin material line and never becomes a halo or a shadow.</div>
+    <div><b>Keep to one letter</b>The mark is a single s, split once, and never a monogram.</div>
+  </div>
+</section>
+
+<section class="band" id="color" data-nav="Color">
+  <h2>Shell black, bone, wine and pearl</h2>
+  <p class="lead"><strong>Dark only, everywhere</strong> (owner, December 12): there is no light theme, on the site or in any Shellborne artifact. Warm near-black ground, bone text, one wine brand color, and pearl as the material of the seam. It keeps what Lyric Studio started and stays clear of the category's black-plus-blue.</p>
+  <div class="sw" id="swatches"></div>
+  <h3>Pearl, the seam material</h3>
+  <div class="two">
+    <div>
+      <ul>
+        <li><strong>A conic blend</strong> of pearl <code>#F2D6CF</code>, celadon <code>#CFE3D6</code> and champagne <code>#EBDDB5</code>. Its angle follows the pointer, so it shifts like the inside of a shell.</li>
+        <li><strong>Only on thin things:</strong> the seam line, the mark's cut, a selected tab's edge, a focus ring on dark media.</li>
+        <li><strong>Never:</strong> a page background, a glow, a spotlight behind a heading, or gradient text. Impeccable flags all four as AI tells.</li>
+      </ul>
+    </div>
+    <div class="nacre" id="nacre"><span class="disc" aria-hidden="true"></span><small>Move the pointer across this panel</small></div>
+  </div>
+  <h3>Every pairing checked</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Text</th><th>On</th><th>Contrast</th><th>Use</th></tr></thead>
+    <tbody id="contrast"></tbody>
+  </table></div>
+  <h3>One accent per app</h3>
+  <p>Each app keeps the shared shell and adds one accent for its links, focus rings and seam marker. Screenshots keep their own colors.</p>
+  <div class="apps">
+    <div class="app" style="--c:#A8344F"><b>Lyric Studio</b><span class="dim">Wine <code>#A8344F</code>, links in rose <code>#E07A8E</code>. The color it started.</span></div>
+    <div class="app" style="--c:#D8B26A"><b>SteelCut</b><span class="dim">Brass <code>#D8B26A</code>. Warm metal, not a neon or blue.</span></div>
+    <div class="app" style="--c:#CFE3D6"><b>Lab and journal</b><span class="dim">Celadon <code>#CFE3D6</code>, taken from the pearl. New apps pick a fourth accent from the same family.</span></div>
+  </div>
+</section>
+
+<section class="band" id="type" data-nav="Type">
+  <h2>Type that resolves</h2>
+  <p class="lead">Redaction is one design cut at several levels of degradation, from pixel to finished serif. Shellborne uses the ladder on purpose: the rougher the cut, the earlier the work.</p>
+  <div class="ladder" id="ladder"></div>
+  <div class="res">
+    <label for="res" class="dim" style="font-size:15px">Typeface resolution</label>
+    <input id="res" type="range" min="0" max="3" step="1" value="1">
+    <output id="resOut" for="res">Redaction 50, in progress</output>
+  </div>
+  <div id="resWord" class="r50">A cut left one word hanging</div>
+  <h3>The three families</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Role</th><th>Face</th><th>Where</th><th>License</th></tr></thead>
+    <tbody>
+      <tr><td>Display</td><td>Redaction, Redaction 20, 50 and 100</td><td>The wordmark, page titles, section heads, journal titles. The cut follows the work's stage.</td><td>SIL OFL 1.1, Redaction Project</td></tr>
+      <tr><td>Text</td><td>Schibsted Grotesk 400, 600, 800</td><td>Body, navigation, buttons, captions. A sturdy newspaper grotesk, not Inter.</td><td>SIL OFL 1.1, Schibsted</td></tr>
+      <tr><td>Data</td><td>Martian Mono 400, 500</td><td>Dates, timecodes, frame numbers, commands, file names. Only where alignment helps.</td><td>SIL OFL 1.1, Evil Martians</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Scale</h3>
+  <div class="scale" id="scale"></div>
+</section>
+
+<section class="band" id="motion" data-nav="Motion">
+  <h2>Motion shows what changed</h2>
+  <p class="lead">Six named motions, each tied to a real change on the page. Hover a stage or press its button to see it. With reduced motion on, every one jumps straight to its end state.</p>
+  <div class="mo" id="motions">
+    <article><h3>Seam</h3><div class="spec">follows the pointer, settles in 440 ms, ease-out <code>(.16,1,.3,1)</code></div><div class="stage"><span class="dim" style="font-size:14px">The hero above</span></div><p>Pulls between raw and finished on any piece of work.</p></article>
+    <article><h3>Resolve</h3><div class="spec">520 ms in three steps: 100, 50, 20, finished</div><div class="stage"><span class="resolve">shipped</span><button class="play" type="button" data-demo aria-pressed="false">Play Resolve</button></div><p>A headline sharpens once when its work ships or comes into view. Stepped, never blurred.</p></article>
+    <article><h3>Splice</h3><div class="spec">220 ms, <code>(.25,.8,.25,1)</code>, View Transitions</div><div class="stage"><span class="dim">old page</span><span class="wipe"><span>new page</span></span><button class="play" type="button" data-demo aria-pressed="false">Play Splice</button></div><p>Page changes wipe along the seam. Navigation happens at once; the wipe only shows it.</p></article>
+    <article><h3>Lift</h3><div class="spec">180 ms, <code>(.2,.75,.25,1)</code>, 3 px</div><div class="stage"><span class="lift">An app card</span><button class="play" type="button" data-demo aria-pressed="false">Play Lift</button></div><p>A linked card rises and shows a wine edge beneath it.</p></article>
+    <article><h3>Mark</h3><div class="spec">150 ms, <code>(.2,.75,.25,1)</code></div><div class="stage"><a class="mark-rule" href="#motion">Lyric Studio</a></div><p>A wine rule draws under a link on hover or keyboard focus.</p></article>
+    <article><h3>Open note</h3><div class="spec">260 ms, 8 px in from the side</div><div class="stage note-stage"><button class="play" type="button" data-demo aria-pressed="false" aria-controls="demo-note">Open the note</button><span class="note" id="demo-note" hidden>Dec 11: the cut snapped one frame late, so the preview now shows frame numbers.</span></div><p>A dated note slides in beside the thing it explains.</p></article>
+  </div>
+  <h3>Never</h3>
+  <ul>
+    <li>A fake typing cursor, a boot sequence or a "$ whoami" hero.</li>
+    <li>Scroll hijacking, cursor trails, a loading screen before content, auto-scrolling marquees.</li>
+    <li>Pulsing dots on things that are not live, or glowing borders.</li>
+  </ul>
+</section>
+
+<section class="band" id="voice" data-nav="Voice">
+  <h2>Field notes, not a pitch</h2>
+  <p class="lead">The site talks like the SteelCut build journal already does: first person, dated, specific, and honest about what broke.</p>
+  <div class="two">
+    <ul>
+      <li><strong>Say what it does, for whom, and how it was built.</strong> In that order, in the first two lines of every app page.</li>
+      <li><strong>Date everything.</strong> Journal entries, experiments and screenshots carry their date in Martian Mono.</li>
+      <li><strong>Show the failure with its symptom and the fix.</strong> "The cut snapped one frame late" beats "improved reliability".</li>
+      <li><strong>Credit the AI precisely.</strong> Name the part an agent built and what was checked by hand.</li>
+      <li><strong>No marketing adjectives,</strong> no "seamless", "powerful", "effortless", no invented numbers or testimonials.</li>
+      <li><strong>An open experiment states its question</strong> and what would count as an answer.</li>
+    </ul>
+    <div>
+      <h3 style="margin-top:0">Before and after</h3>
+      <div class="ba">
+        <div><p>Bring your music to life with an effortless creative workflow.</p><p>Lyric Studio times my lyrics to the track and renders the video on my own Mac.</p></div>
+        <div><p>The latest update delivers a more reliable editing experience.</p><p>A cut left one word hanging over the next line, so the preview now shows frame numbers.</p></div>
+        <div><p>Built with the power of AI.</p><p>An agent drafted the waveform view. I checked every cut point against the recording.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="use" data-nav="In use">
+  <h2>The site, in the brand</h2>
+  <p class="lead">A first look at an app page: shared bar, a title that resolves, the journal underneath with older entries set rougher, and the parked legal links in the footer.</p>
+  <div class="mock">
+    <div class="bar"><span style="display:flex;gap:10px;align-items:center"><img class="mk" src="/mark/shellborne-mark.svg" alt="" width="28" height="28"><b style="font:400 20px var(--serif)">shellborne</b></span>
+      <nav aria-label="Mock-up navigation, not a link"><span>Home</span><span class="on">SteelCut</span><span>Lyric Studio</span><span>Lab</span></nav></div>
+    <div class="body">
+      <div><span class="mono" style="color:var(--brass)">steelcut, in development</span><p class="mh">steel<span class="r">cut</span></p></div>
+      <p>A podcast and video studio for one Mac. It takes a recording and hands back the finished episode, its clips and captions, with nothing uploaded on the way. The AI proposes, the host decides.</p>
+    </div>
+    <div style="padding:0 clamp(20px,4vw,48px) 20px">
+      <div class="entry"><time>2026-12-12</time><div><b>Trying to break it</b><span class="dim">Three separate AI reviews of the whole app: security, untested bugs, code to cut.</span></div></div>
+      <div class="entry old"><time>2026-12-11</time><div><b>Every step a command first</b><span class="dim">Import, transcription, cleanup and cut proposals became tested commands before any screen existed.</span></div></div>
+      <div class="entry older"><time>2026-12-10</time><div><b>A separate track for every voice</b><span class="dim">The repository started, and a test call went through Zoom with one audio track per person.</span></div></div>
+    </div>
+    <footer><span>shellborne.dev, built and used by its owner</span><span>Privacy &nbsp; Terms</span></footer>
+  </div>
+  <p class="dim" style="font-size:14px;margin-top:10px">Journal lines are from the live SteelCut page (Dec 10 to 12); the layout is a mock-up.</p>
+</section>
+
+</main>
+</div>
+<script>
+{
+  const swatches=[
+    ["Shell","#110D0C","Page ground","#EFE6D8"],["Hull","#1A1413","Panels, sidebar","#EFE6D8"],["Raised","#241C1A","Hover, selected","#EFE6D8"],
+    ["Bone","#EFE6D8","Text, headings","#110D0C"],["Ash","#A99D8F","Dates, captions","#110D0C"],["Wine","#A8344F","Brand, the mark","#F7EFE6"],
+    ["Rose","#E07A8E","Links on dark","#110D0C"],["Brass","#D8B26A","SteelCut accent","#110D0C"],["Pearl","#F2D6CF","The seam material","#110D0C"]];
+  document.getElementById("swatches").innerHTML=swatches.map(([n,h,u,t])=>`<div><div class="chipc" style="background:${h};color:${t}">${h}</div><div class="t"><b>${n}</b><span>${u}</span></div></div>`).join("");
+  const contrast=[
+    ["Bone","Shell","15.6 : 1","All body text"],["Bone","Raised","13.5 : 1","Text on hover and selected"],["Ash","Shell","7.3 : 1","Dates, captions, secondary"],
+    ["Rose","Shell","6.8 : 1","Links on dark"],["Brass","Shell","9.7 : 1","SteelCut accent text"],["Bone","Wine","5.2 : 1","Text on a wine button"],
+    ["Wine","Shell","3.0 : 1","Large marks and rules only, never body text"]];
+  document.getElementById("contrast").innerHTML=contrast.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+  const ladder=[["Redaction 100","raw, first light"],["Redaction 50","in progress"],["Redaction 20","nearly there"],["Redaction","shipped"]];
+  document.getElementById("ladder").innerHTML=ladder.map(([f,s])=>`<div class="row"><span>${f}<br>${s}</span><div style="font-family:'${f}'">shellborne</div></div>`).join("");
+  const scale=[["Wordmark, hero","clamp 64 to 232 px, Redaction","font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:1","shellborne"],
+    ["Page title","40 to 92 px, Redaction","font-family:var(--serif);font-size:clamp(32px,4vw,52px);line-height:1.05","SteelCut"],
+    ["Section head","32 to 52 px, Redaction","font-family:var(--serif);font-size:28px","Every step a command first"],
+    ["Body","17 to 19 px, Schibsted 400, 1.6","font-size:17px","It takes a recording and hands back the finished episode."],
+    ["Data","12 to 13 px, Martian Mono","font-family:var(--mono);font-size:13px;color:var(--ash)","2026-12-11, frame 1,204, 00:40:12"]];
+  document.getElementById("scale").innerHTML=scale.map(([a,b,s,t])=>`<div><span>${a}<br>${b}</span><p style="margin:0;${s}">${t}</p></div>`).join("");
+
+  const sections=[...document.querySelectorAll("section[data-nav]")];
+  const links=sections.map(s=>{const n=s.querySelectorAll("h3").length;return `<li><a class="s" href="#${s.id}" data-id="${s.id}">${s.dataset.nav}${n?`<span>${n}</span>`:""}</a></li>`}).join("");
+  document.getElementById("navlist").innerHTML=links;
+  document.getElementById("drawerlist").innerHTML=links;
+  document.querySelectorAll(".drawer a").forEach(a=>a.addEventListener("click",()=>{a.closest("details").open=false;const h=document.querySelector(a.getAttribute("href")+" h2, "+a.getAttribute("href")+" h1");if(h){h.setAttribute("tabindex","-1");setTimeout(()=>h.focus({preventScroll:true}),0)}}));
+  const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("a.s").forEach(a=>a.classList.toggle("on",a.dataset.id===e.target.id))}})},{rootMargin:"-40% 0px -55% 0px"});
+  sections.forEach(s=>navObs.observe(s));
+
+  const seam=document.getElementById("seam"),grip=document.getElementById("grip"),root=document.documentElement;
+  const rm=matchMedia("(prefers-reduced-motion: reduce)");let reduce=rm.matches;
+  let val=100,frame=0,touched=false,dragId=null;
+  const setX=v=>{if(!Number.isFinite(v))return;val=Math.max(0,Math.min(100,v));seam.style.setProperty("--x",val+"%");grip.setAttribute("aria-valuenow",Math.round(val));grip.setAttribute("aria-valuetext",Math.round(val)+" percent raw")};
+  const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0};
+  const glide=(to,ms)=>{stop();if(reduce){setX(to);return}const from=val,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/ms);setX(from+(to-from)*(1-Math.pow(1-k,4)));frame=k<1?requestAnimationFrame(step):0};frame=requestAnimationFrame(step)};
+  const userX=v=>{touched=true;stop();setX(v)};
+  const fromEvent=e=>{const r=seam.getBoundingClientRect();if(r.width)userX((e.clientX-r.left)/r.width*100)};
+  seam.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0)return;dragId=e.pointerId;seam.setPointerCapture(e.pointerId);fromEvent(e)});
+  seam.addEventListener("pointermove",e=>{if(e.pointerId===dragId)fromEvent(e)});
+  for(const ev of ["pointerup","pointercancel","lostpointercapture"])seam.addEventListener(ev,e=>{if(e.pointerId===dragId)dragId=null});
+  grip.addEventListener("keydown",e=>{const k={ArrowLeft:val-5,ArrowDown:val-5,ArrowRight:val+5,ArrowUp:val+5,Home:0,End:100}[e.key];if(k!==undefined){userX(k);e.preventDefault()}});
+  document.querySelectorAll("button[data-x]").forEach(b=>b.addEventListener("click",()=>{touched=true;glide(+b.dataset.x,440)}));
+  const restAt=()=>{const a=seam.querySelector(".word.fine .a"),R=seam.getBoundingClientRect();if(!a||!R.width)return NaN;const fs=parseFloat(getComputedStyle(a).fontSize);return(a.getBoundingClientRect().right-fs*.03-R.left)/R.width*100};
+  setX(38);
+  document.fonts.ready.then(()=>{if(touched)return;const r=restAt();if(!Number.isFinite(r))return;if(reduce){setX(r);return}setX(100);glide(r,1400)});
+  new ResizeObserver(()=>{if(!touched&&!frame)setX(restAt())}).observe(seam);
+  rm.addEventListener("change",()=>{reduce=rm.matches;if(reduce)stop()});
+  let af=0,le=null;
+  addEventListener("pointermove",e=>{if(reduce||e.pointerType==="touch")return;le=e;if(!af)af=requestAnimationFrame(()=>{af=0;root.style.setProperty("--angle",(Math.atan2(le.clientY-innerHeight/2,le.clientX-innerWidth/2)*180/Math.PI+180).toFixed(0)+"deg")})},{passive:true});
+
+  for(const b of document.querySelectorAll("[data-demo]")){const st=b.closest(".stage");b.addEventListener("click",()=>{const on=st.classList.toggle("on");b.setAttribute("aria-pressed",on);const n=st.querySelector(".note");if(n)n.hidden=!on})}
+
+  const res=document.getElementById("res"),out=document.getElementById("resOut"),word=document.getElementById("resWord");
+  const steps=[["Redaction 100","raw, first light"],["Redaction 50","in progress"],["Redaction 20","nearly there"],["Redaction","shipped"]];
+  const show=()=>{const [f,s]=steps[+res.value];word.style.fontFamily=`"${f}",Georgia,serif`;out.textContent=`${f}, ${s}`;res.setAttribute("aria-valuetext",`${f}, ${s}`)};res.addEventListener("input",show);show();
+}
+</script>
+</body>
+</html>
