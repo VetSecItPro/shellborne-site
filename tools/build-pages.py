@@ -72,6 +72,7 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
       <span>00</span><span>25</span><span>50</span><span>75</span><span>100</span>
     </div>
     <div class="h-ruler-track">
+      <div class="h-ruler-gap" id="hero-gap-mark"></div>
       <div class="h-ruler-needle" id="hero-needle"></div>
     </div>
   </div>
