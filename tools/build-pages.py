@@ -142,13 +142,17 @@ NOVEL = """<section class="band">
     <figcaption class="dim">A drawing of the Studio window: the library and two books as tabs, a chapter under review, and the book's Claude Code session.</figcaption>
   </figure>
 </section>
+<section class="band">
+  <figure class="shot"><img src="/novel-studio/novel-studio-library.jpg" alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf, with search, New Book, Your Move, Names, Sessions and Workspace along the top." width="1600" height="1040" loading="lazy">
+    <figcaption>The library. 29 books on their series shelves, the book in progress up top, and search, Your Move, Names and Sessions one click away.</figcaption></figure>
+</section>
 <section class="band"><div class="grid shots">
-  <figure class="shot"><img src="/novel-studio/novel-studio-library.jpg" alt="The Novel Studio library: 29 books on series shelves under a search bar and the New Book, Your Move, Names, Sessions and Workspace buttons. Covers and titles are pixelated." width="1400" height="1409" loading="lazy">
-    <figcaption>The library: every book on its series shelf, with search, Your Move, Names and Sessions along the top.</figcaption></figure>
-  <figure class="shot"><img src="/novel-studio/novel-studio-reader.jpg" alt="The Novel Studio reader: one chapter set in the book's own typography with a drop cap, and a floating bar with the chapter list, a progress scrubber, a bookmark and text settings. The text is pixelated." width="1400" height="1409" loading="lazy">
-    <figcaption>The reader: each chapter in the book's own typography, with the chapter scrubber and bookmarks.</figcaption></figure>
+  <figure class="shot"><img src="/novel-studio/novel-studio-workbench.jpg" alt="A book open in the Workbench: the chapter list with word counts on the left, and the chapter's title page set in the book's own typography. The prose is blurred." width="1600" height="1040" loading="lazy">
+    <figcaption>The Workbench: 61 chapters with their word counts, and the page as the reader will see it.</figcaption></figure>
+  <figure class="shot"><img src="/novel-studio/novel-studio-names.jpg" alt="The Names index over the library: characters ranked by use, each with a strip of where it falls across the series, and every chapter it appears in." width="1600" height="1040" loading="lazy">
+    <figcaption>Names: every character in a series, how often and where they appear, chapter by chapter.</figcaption></figure>
 </div>
-<p class="dim">Screenshots from the app itself. Covers, titles and prose are pixelated because none of the books is published yet.</p>
+<p class="dim">Screenshots from the app itself. The prose is blurred because the books are not published yet.</p>
 </section>
 <section class="band">
   <h2>How an edit stays safe</h2>
