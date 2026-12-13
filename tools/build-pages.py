@@ -139,8 +139,16 @@ NOVEL = """<section class="band">
         <div class="term"><p class="lbl">Claude Code &middot; this book</p><code>&rsaquo; /draft</code><code class="d">read chapter notes and outline</code><code class="d">edited this chapter, 2 paragraphs</code><code class="ok">finished, waiting for you</code></div>
       </div>
     </div>
-    <figcaption class="dim">A drawing of the Studio window, not a screenshot. Screenshots of published books will join it.</figcaption>
+    <figcaption class="dim">A drawing of the Studio window: the library and two books as tabs, a chapter under review, and the book's Claude Code session.</figcaption>
   </figure>
+</section>
+<section class="band"><div class="grid shots">
+  <figure class="shot"><img src="/novel-studio/novel-studio-library.jpg" alt="The Novel Studio library: 29 books on series shelves under a search bar and the New Book, Your Move, Names, Sessions and Workspace buttons. Covers and titles are pixelated." width="1400" height="1409" loading="lazy">
+    <figcaption>The library: every book on its series shelf, with search, Your Move, Names and Sessions along the top.</figcaption></figure>
+  <figure class="shot"><img src="/novel-studio/novel-studio-reader.jpg" alt="The Novel Studio reader: one chapter set in the book's own typography with a drop cap, and a floating bar with the chapter list, a progress scrubber, a bookmark and text settings. The text is pixelated." width="1400" height="1409" loading="lazy">
+    <figcaption>The reader: each chapter in the book's own typography, with the chapter scrubber and bookmarks.</figcaption></figure>
+</div>
+<p class="dim">Screenshots from the app itself. Covers, titles and prose are pixelated because none of the books is published yet.</p>
 </section>
 <section class="band">
   <h2>How an edit stays safe</h2>
