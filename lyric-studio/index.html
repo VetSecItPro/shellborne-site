@@ -133,36 +133,40 @@ Crown Of Flame I Take My Reign</pre></div>
 <script>
 {
   const LINES = [[0.5, 2.83, [["No", 0.5, 0.61], ["Chains", 0.61, 1.13], ["Left", 1.13, 1.49], ["To", 1.49, 1.65], ["Keep", 1.65, 1.95], ["Me", 1.95, 2.19], ["Low", 2.19, 2.83]]], [3.37, 6.27, [["I’m", 3.37, 4.09], ["The", 4.09, 4.23], ["Fire", 4.23, 4.69], ["You’ll", 4.69, 5.21], ["Never", 5.21, 5.47], ["Control", 5.47, 6.27]]], [6.27, 10.85, [["Crown", 6.27, 7.59], ["Of", 7.59, 8.07], ["Flame", 8.07, 8.65], ["I", 8.97, 9.19], ["Take", 9.23, 9.59], ["My", 9.59, 9.95], ["Reign", 9.95, 10.85]]], [11.57, 14.19, [["Every", 11.57, 11.87], ["Scar", 11.87, 12.31], ["Becomes", 12.31, 13.01], ["My", 13.01, 13.55], ["Name", 13.55, 14.19]]], [14.55, 17.43, [["Through", 14.55, 14.83], ["The", 14.83, 15.19], ["Blaze", 15.19, 15.93], ["Through", 16.29, 16.49], ["The", 16.49, 16.85], ["Pain", 16.85, 17.43]]]];
-  const sung = document.getElementById('sung'), hold = document.getElementById('hold'), loud = document.getElementById('loud'), lina = document.getElementById('lina'), song = new Audio(), tour = document.getElementById('tour'), film = tour.querySelector('video');
-  const END = LINES.at(-1)[1] + 1; let at = 0, last = 0, on = false, seen = true, line = null, words = [];
+  const sung = document.getElementById('sung'), hold = document.getElementById('hold'), loud = document.getElementById('loud'), lina = document.getElementById('lina'), song = new Audio(), tour = document.getElementById('tour'), film = tour.querySelector('video'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const END = LINES.at(-1)[1] + 1; let at = 0, last = 0, raf = 0, held = false, on = false, seen = true, line = null, words = [];
   function draw() {
-    const l = LINES.findLast(x => at >= x[0] - .4) || LINES[0];
+    const l = LINES.findLast((x, k) => at >= Math.max(x[0] - .4, k ? LINES[k - 1][1] : 0)) || LINES[0];
     if (l !== line) { line = l; words = l[2].map(w => { const i = document.createElement('i'); i.textContent = w[0]; return i; }); sung.replaceChildren(...words.flatMap((w, k) => k ? [' ', w] : [w])); }
     words.forEach((w, k) => w.style.setProperty('--p', 100 * Math.max(0, Math.min(1, (at - l[2][k][1]) / (l[2][k][2] - l[2][k][1]))) + '%'));
   }
-  function step(t) { if (!on || !seen) { last = 0; return; } if (!song.paused) at = song.currentTime; else if (last) at = (at + Math.min(.1, (t - last) / 1000)) % END; last = t; draw(); requestAnimationFrame(step); }
-  function run(v) { const was = on && seen; on = v; hold.textContent = v ? 'Pause' : 'Play'; if (!was && on && seen) requestAnimationFrame(step); }
-  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && on) requestAnimationFrame(step); }).observe(sung);
+  const next = () => { if (!raf) raf = requestAnimationFrame(step); };
+  function step(t) { raf = 0; if (!on || !seen) { last = 0; return; } if (!song.paused) at = song.currentTime; else if (last) at = (at + Math.min(.1, (t - last) / 1000)) % END; last = t; draw(); next(); }
+  function run(v) { const was = on && seen; on = v; hold.textContent = v ? 'Pause' : 'Play'; if (!was && on && seen) next(); }
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && on) next(); }).observe(sung);
   // The sound: the same seconds of the real song. The words follow the audio clock, never a second timer.
   song.preload = 'none'; song.src = '/lyric-studio/crown-of-flame-excerpt.mp3';
   function sings(v) { document.body.classList.toggle('singing', v); lina.src = lina.src.replace(/lina-\w+/, v ? 'lina-singing' : 'lina-listening'); loud.textContent = v ? 'Stop the music' : 'Play it with sound'; }
-  loud.onclick = () => { if (!song.paused) { song.pause(); return; } song.currentTime = 0; at = 0; song.play().then(() => run(true)).catch(() => sings(false)); };
-  song.onplay = () => sings(true); song.onpause = () => sings(false); song.onended = () => { at = 0; sings(false); };
-  hold.onclick = () => { if (on) song.pause(); run(!on); };
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { at = 4.6; draw(); run(false); } else run(true);
+  loud.onclick = () => { if (!song.paused) { song.pause(); return; } held = false; song.currentTime = 0; at = 0; song.play().then(() => run(true)).catch(() => sings(false)); };
+  song.onplay = () => sings(true); song.onpause = () => { sings(false); if (still) run(false); }; song.onended = () => { at = 0; sings(false); };
+  // Pause remembers whether the music was on, so Play picks up the same song at the same word.
+  hold.onclick = () => { if (on) { held = !song.paused; song.pause(); run(false); } else { if (held) song.play().catch(() => {}); held = false; run(true); } };
+  if (still) { at = 4.6; draw(); run(false); } else run(true);
   document.getElementById('open').onclick = () => { song.pause(); tour.showModal(); film.currentTime = 0; film.play().catch(() => {}); };
   document.getElementById('shut').onclick = () => tour.close(); tour.onclose = () => film.pause();
   tour.onclick = e => { if (e.target === tour) tour.close(); };
   // Headings light up word by word, once, when they come into view.
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  if (!still) {
     const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); eye.unobserve(e.target); } }), { threshold: .9 });
     document.querySelectorAll('main h1,main h2').forEach(h => { h.replaceChildren(...h.textContent.split(' ').flatMap((w, n) => { const x = document.createElement('span'); x.className = 'w'; x.style.setProperty('--n', n); x.textContent = w; return n ? [' ', x] : [x]; })); h.classList.add('sing'); eye.observe(h); });
   }
   // One song, four results: point at a name or a picture and the pair lights up; moving pictures play.
-  const kit = document.getElementById('kit'), made = kit.querySelector('.made'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function pick(k) { made.classList.toggle('pick', !!k); kit.querySelectorAll('[data-k]').forEach(x => { const me = x.dataset.k === k; x.classList.toggle('on', me); if (x.tagName === 'VIDEO') { if (me && !still) x.play().catch(() => {}); else x.pause(); } }); }
-  kit.querySelectorAll('[data-k]').forEach(x => { x.onpointerenter = () => pick(x.dataset.k); x.onfocus = x.onclick = () => pick(x.dataset.k); });
+  const kit = document.getElementById('kit'), made = kit.querySelector('.made');
+  function pick(k, asked) { made.classList.toggle('pick', !!k); kit.querySelectorAll('[data-k]').forEach(x => { const me = x.dataset.k === k; x.classList.toggle('on', me); if (x.tagName === 'VIDEO') { if (me && (asked || !still)) x.play().catch(() => {}); else x.pause(); } }); }
+  kit.querySelectorAll('[data-k]').forEach(x => { x.onpointerenter = () => pick(x.dataset.k); x.onfocus = () => pick(x.dataset.k); x.onclick = () => pick(x.dataset.k, true); });
   kit.onpointerleave = e => { if (e.pointerType === 'mouse') pick(null); };
+  kit.addEventListener('focusout', e => { if (!kit.contains(e.relatedTarget)) pick(null); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) pick(null); }).observe(kit);
   // The album wall takes the color of the cover you are on.
   const wall = document.getElementById('wall');
   wall.querySelectorAll('.covers a').forEach(a => { const t = a.style.getPropertyValue('--c'); a.onpointerenter = a.onfocus = () => wall.style.setProperty('--c', t); a.onpointerleave = a.onblur = () => wall.style.removeProperty('--c'); });
