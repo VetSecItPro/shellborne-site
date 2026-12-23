@@ -8,7 +8,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAV = [("/", "Home"), ("/lyric-studio/", "Lyric Studio"), ("/novel-studio/", "Novel Studio"), ("/steelcut/", "SteelCut"), ("/lab/", "Lab")]
+NAV = [("/", "Home"), ("/lyric-studio/", "Vocalina"), ("/novel-studio/", "Novel Studio"), ("/steelcut/", "SteelCut"), ("/lab/", "Lab")]
 
 
 def head(title, desc, path, extra_head=""):
@@ -115,7 +115,7 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
     </div>
   </div>
   <dl class="h-ledger" aria-label="Project counts">
-    <div style="--c:var(--rose)"><dt>Songs rendered across 22 albums</dt><dd><span data-count="346" aria-hidden="true">346</span><span class="h-sr-only">346</span></dd></div>
+    <div style="--c:var(--rose)"><dt>Songs with a lyric video, across 27 albums</dt><dd><span data-count="427" aria-hidden="true">427</span><span class="h-sr-only">427</span></dd></div>
     <div style="--c:var(--champagne)"><dt>Books in Novel Studio</dt><dd><span data-count="29" aria-hidden="true">29</span><span class="h-sr-only">29</span></dd></div>
     <div style="--c:var(--brass)"><dt>SteelCut journal entries</dt><dd><span data-count="3" aria-hidden="true">3</span><span class="h-sr-only">3</span></dd></div>
     <div style="--c:var(--celadon)"><dt>Open questions in the Lab</dt><dd><span data-count="3" aria-hidden="true">3</span><span class="h-sr-only">3</span></dd></div>
@@ -130,7 +130,7 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
 
   <div class="h-bench" id="specimen-bench" data-active="lyric-studio">
     <div class="h-rail needs-js" role="tablist" aria-label="Tools built on shellborne.dev">
-      <button type="button" class="h-tool-btn" role="tab" id="tab-lyric" aria-selected="true" aria-controls="panel-stage" data-select="lyric-studio" style="--c:var(--rose)">Lyric Studio</button>
+      <button type="button" class="h-tool-btn" role="tab" id="tab-lyric" aria-selected="true" aria-controls="panel-stage" data-select="lyric-studio" style="--c:var(--rose)">Vocalina</button>
       <button type="button" class="h-tool-btn" role="tab" id="tab-novel" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="novel-studio" style="--c:var(--champagne)">Novel Studio</button>
       <button type="button" class="h-tool-btn h-cut-50" role="tab" id="tab-steelcut" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="steelcut" style="--c:var(--brass)">SteelCut</button>
       <button type="button" class="h-tool-btn h-cut-100" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="lab" style="--c:var(--celadon)">Lab</button>
@@ -139,12 +139,12 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
     <div class="h-stage-wrap" id="panel-stage" role="tabpanel" aria-labelledby="tab-lyric" style="--c:#E07A8E">
       <div class="h-stage-bar">
         <div class="h-stage-id">
-          <strong id="stage-title">Lyric Studio</strong>
-          <span class="mono" id="stage-meta">started 2026-09-06 · 1,586 tests</span>
+          <strong id="stage-title">Vocalina</strong>
+          <span class="mono" id="stage-meta">started 2026-09-06 · 2,347 tests</span>
         </div>
         <div class="h-view-tabs needs-js" id="stage-views" role="group" aria-label="App screenshots">
-          <button type="button" class="h-vtab is-active" aria-pressed="true" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-editor.jpg" data-alt="The Lyric Studio editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." data-cap="The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.">Editor</button>
-          <button type="button" class="h-vtab" aria-pressed="false" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-player.jpg" data-alt="The Lyric Studio player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." data-cap="The player: every song is watched end to end, with its timed lyrics beside it, before release.">Player</button>
+          <button type="button" class="h-vtab is-active" aria-pressed="true" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-editor.jpg" data-alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." data-cap="The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.">Editor</button>
+          <button type="button" class="h-vtab" aria-pressed="false" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-player.jpg" data-alt="The Vocalina player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." data-cap="The player: every song is watched end to end, with its timed lyrics beside it, before release.">Player</button>
           <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-library.jpg" data-alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." data-cap="The library: 29 books on their series shelves, with Your Move, Names and Sessions one click away." hidden>Library</button>
           <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-workbench.jpg" data-alt="A book open in the Workbench: 61 chapters with word counts on the left, and the chapter opening set in the book's typography." data-cap="The Workbench: 61 chapters with word counts, and the page set as the reader will see it." hidden>Workbench</button>
           <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-names.jpg" data-alt="The Names index over the library: characters ranked by use with a strip of where each falls across the series." data-cap="Names: every character in a series, how often and where they appear, chapter by chapter." hidden>Names</button>
@@ -155,7 +155,7 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
       <div class="h-specimen" id="specimen-seam">
         <div class="h-spec-layer h-spec-shipped">
           <div class="h-spec-pane is-visible" data-pane="lyric-studio">
-            <img id="img-lyric-studio" src="/lyric-studio/lyric-studio-editor.jpg" alt="The Lyric Studio editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000">
+            <img id="img-lyric-studio" src="/lyric-studio/lyric-studio-editor.jpg" alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000">
           </div>
           <div class="h-spec-pane" data-pane="novel-studio">
             <img id="img-novel-studio" src="/novel-studio/novel-studio-library.jpg" alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." width="1600" height="1040" loading="lazy">
@@ -257,7 +257,7 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
             <button type="button" class="chip is-active" data-hseam="specimen-seam" data-pos="42">split</button>
             <button type="button" class="chip" data-hseam="specimen-seam" data-pos="0">shipped</button>
           </div>
-          <a class="h-btn-primary" id="stage-cta" href="/lyric-studio/">Open Lyric Studio</a>
+          <a class="h-btn-primary" id="stage-cta" href="/lyric-studio/">Open Vocalina</a>
         </div>
       </div>
     </div>
@@ -306,13 +306,13 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
     <article class="h-note" style="--c:#E07A8E">
       <div class="h-note-date">
         <time datetime="2026-09-06">2026-09-06</time>
-        <span class="h-note-app">Lyric Studio</span>
+        <span class="h-note-app">Vocalina</span>
       </div>
       <div class="h-note-body">
         <h3>Ask the recording before the lyric sheet</h3>
         <p>An opening ad-lib can throw off the timing of an entire verse. Transcribing the separated vocal first lets words that were never sung go unmatched.</p>
         <div class="h-note-actions">
-          <a class="h-text-link" href="/lyric-studio/">Read Lyric Studio</a>
+          <a class="h-text-link" href="/lyric-studio/">Read Vocalina</a>
         </div>
       </div>
     </article>
@@ -336,45 +336,6 @@ HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
     </div>
   </div>
 </section>"""
-
-LYRIC = """<section class="band">
-  <div class="apphead"><div><p class="stage">lyric studio, in daily use</p><h1>lyric <span class="r">studio</span></h1></div>
-  <div><p class="lead">Lyric Studio turns a finished song and its lyric sheet into a lyric video where every word lights up as it is sung, then helps me publish it. It runs on my own Mac.</p>
-  <p class="dim">Started September 6, 2026. As of December 12: 22 albums, 346 songs rendered, the first three albums public on YouTube.</p></div></div>
-</section>
-<section class="band">
-  <figure class="shot"><img src="/lyric-studio/lyric-studio-editor.jpg" alt="The Lyric Studio editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000" loading="lazy">
-    <figcaption>The editor. The waveform and every word the singer actually sang sit under the video; lines the machine was unsure of are flagged for me to fix by hand. <em>Keep the Fire</em>, from <em>Rise &amp; Break</em> by Iron Pulse.</figcaption></figure>
-</section>
-<section class="band"><div class="grid">
-  <div><h2>What it does</h2><ul>
-    <li>Starts an album from a folder of song files and one lyric document.</li>
-    <li>Separates the vocal, transcribes what was actually sung, and times every line and word of the lyric sheet against it.</li>
-    <li>Shows me the lines it is unsure of, and keeps every correction I make; a later run never overwrites them.</li>
-    <li>Renders each video with a karaoke wipe that follows the voice, and makes vertical versions for Instagram.</li>
-    <li>With my permission, publishes to my own YouTube channel through the YouTube Data API: titles, descriptions, thumbnails, playlists and the public day.</li>
-  </ul></div>
-  <div><h2>The one idea</h2>
-    <p>Most tools hand the lyrics to an aligner, which has to place every line somewhere. When a song opens with an ad-lib, the aligner anchors on it and crams the verse into a few seconds.</p>
-    <p>Lyric Studio asks the recording first. It transcribes the separated vocal, then maps the written lines onto what was sung, so a line that was never performed simply fails to match instead of stealing time from one that was. The recording supplies the timing; the lyric sheet supplies the words and where each line breaks.</p></div>
-</div></section>
-<section class="band">
-  <figure class="shot"><img src="/lyric-studio/lyric-studio-player.jpg" alt="The Lyric Studio player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." width="1600" height="1000" loading="lazy">
-    <figcaption>The player. Every song is watched end to end, with its lyrics beside it, before it is approved for release.</figcaption></figure>
-</section>
-<section class="band"><div class="grid">
-  <div><h2>How it is built</h2><ul>
-    <li>A small Python server and plain HTML, CSS and JavaScript pages, read from disk on every request. Nothing is compiled.</li>
-    <li>Vocals separated with Demucs; videos rendered with ffmpeg and libass, measuring each line's real width so it always fits.</li>
-    <li>Artwork briefs are written by a Claude Code session and the images are made with Codex; I approve every one.</li>
-    <li>Everything needed to rebuild any video lives in the repository: the code, the words and my timing decisions.</li>
-    <li>1,586 tests. The server answers only its own page on this Mac.</li>
-  </ul></div>
-  <div><h2>Listen</h2>
-    <p><em>Rise &amp; Break</em> by Iron Pulse, the first album made with Lyric Studio:</p>
-    <ul><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXGCtBDlCyHfLqJPxwV3mZCi">Lyric videos on YouTube</a></li>
-    <li><a href="https://open.spotify.com/album/5lIw6K2ZEqPnCqGDpZGNWq">The album on Spotify</a></li></ul></div>
-</div></section>"""
 
 NOVEL = """<section class="band">
   <div class="apphead"><div><p class="stage">novel studio, in daily use</p><h1>novel <span class="r">studio</span></h1></div>
@@ -544,6 +505,15 @@ def legal(path, title):
     return head(title, desc, path) + "\n<body>\n" + bar(path) + f'\n<main class="legal">\n{body}\n</main>\n' + FOOT
 
 
+def vocalina():
+    """Vocalina's page is written by hand in tools/vocalina.html (master copy: 22.music-videos docs/showcase/vocalina).
+    Only the bar is shared, so a new page in NAV reaches it too. The path keeps the old name: links and Google point there."""
+    html = (ROOT / "tools/vocalina.html").read_text()
+    html, n = re.subn(r'<header class="bar">.*?</header>', lambda m: bar("/lyric-studio/"), html, flags=re.S)
+    assert n == 1
+    return html
+
+
 def main():
     home_head = (
         '<link rel="preload" href="/fonts/redaction-100-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -554,13 +524,13 @@ def main():
         "index.html": page(
             "/",
             "shellborne",
-            "Tools I build with AI coding agents: Lyric Studio, Novel Studio, SteelCut and small lab experiments.",
+            "Tools I build with AI coding agents: Vocalina, Novel Studio, SteelCut and small lab experiments.",
             HOME,
             extra_head=home_head,
             extra_foot=home_foot,
             page_id="home",
         ),
-        "lyric-studio/index.html": page("/lyric-studio/", "Lyric Studio", "Lyric Studio turns a song and its lyric sheet into a word-synced lyric video and publishes it. 346 songs rendered across 22 albums.", LYRIC),
+        "lyric-studio/index.html": vocalina(),
         "novel-studio/index.html": page("/novel-studio/", "Novel Studio", "Novel Studio: my Mac app for writing novels with Claude Code, with an iPhone and iPad reader.", NOVEL, app="novel-studio"),
         "steelcut/index.html": page("/steelcut/", "SteelCut", "SteelCut build journal: a podcast and video studio for one Mac.", STEEL, app="steelcut"),
         "lab/index.html": page("/lab/", "Lab", "Small live experiments on shellborne.dev, each with its question.", LAB, app="lab"),
