@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocalina · shellborne</title>
+<meta name="description" content="A lyric video app I built for my own two bands. Give it a finished song and the lyrics, and every word lights up right when it's sung.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="Vocalina · shellborne">
+<meta property="og:description" content="A lyric video app I built for my own two bands. Give it a finished song and the lyrics, and every word lights up right when it's sung.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/lyric-studio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Vocalina page only. Everything else is /assets/site.css. Nothing here is ever wider than 1160px, and app
+   close-ups are shown at the size they have in the app, so their text can be read. */
+.v{width:min(1160px,100%);margin-inline:auto}
+.bar,.foot{padding-inline:max(var(--gut),calc((100% - 1160px)/2))}
+.band.t{padding-block:clamp(32px,4vw,56px)}
+.v h2{font-size:clamp(28px,3vw,38px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 52px;align-items:center}
+.top h1{font-size:clamp(40px,4.9vw,64px);line-height:1;margin-bottom:16px;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:400 30px/1 var(--serif)}.brand img{width:44px;height:44px}.brand .r{font-family:var(--raw)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0;max-width:none}a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.main{background:var(--wine);border-color:var(--wine);color:#F7EFE6}.btn.main:hover{background:#95293f}
+.v h2{text-wrap:balance}.v>p{max-width:86ch}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 52px;align-items:center}
+.stack{margin:18px 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}.stack dt{font-size:14px;color:var(--accent)}.stack dd{margin:2px 0 0;font-size:15px;color:var(--ash)}.stack b{display:block;font:400 22px/1.2 var(--serif);color:var(--bone);margin-bottom:3px}
+.top .lead{font-size:18px;max-width:46ch}
+.facts{list-style:none;padding:0;margin:20px 0 22px;display:flex;gap:26px;flex-wrap:wrap}
+.facts li{margin:0;color:var(--ash);font-size:14px}.facts b{display:block;font:400 30px/1.1 var(--serif);color:var(--bone)}
+.btn{font:600 15px var(--sans);min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--hull);color:var(--bone);cursor:pointer}.btn:hover{background:var(--raised)}
+.lyric{margin:0}
+.screen{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000 url(/lyric-studio/crown-of-flame.webp) center/cover;container-type:inline-size}
+.screen span.c{position:absolute;top:5%;font:500 2.5cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.09em;color:#fff}
+.screen .c.a{left:4%}.screen .c.b{right:4%}
+#sung{position:absolute;inset:auto 4% 11%;margin:0;max-width:none;text-align:center;font:500 4.9cqw/1.25 "Helvetica Neue",Arial,sans-serif;white-space:nowrap}
+#sung i{font-style:normal;color:transparent;background:linear-gradient(90deg,#fff var(--p,0%),#ffffff70 var(--p,0%));-webkit-background-clip:text;background-clip:text}
+.lyric figcaption{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:10px;color:var(--ash);font-size:14px}
+.three{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.three li{margin:0}.three .n{display:flex;align-items:center;gap:12px;margin-bottom:6px}.three .n img{width:52px;height:52px;border-radius:50%}
+.three h3{margin:0;font-size:25px}.three p{font-size:16px;min-height:4.8em;margin:0 0 14px}
+.idea{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 44px;align-items:center}.idea img{width:200px;height:200px;border-radius:14px}
+/* Motion. One idea runs through the page: things light up when their turn comes, the way the words do. */
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.sing .w{display:inline-block;color:transparent;--p:0%;background:linear-gradient(90deg,var(--bone) var(--p),#75675F var(--p));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em;margin-bottom:-.12em;transition:--p 300ms linear calc(var(--n)*170ms)}.sing.lit .w{--p:100%}
+.hero{background:linear-gradient(100deg,#110D0C 30%,#2a1410)}.hero figcaption{color:#cbbdb0}.warm{background:linear-gradient(180deg,#1d1210,#110D0C)}.wine{background:linear-gradient(120deg,#3b1420,#1f0f14)}
+.btn{transition:transform 180ms cubic-bezier(.2,.75,.25,1),background 180ms}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.main{background:linear-gradient(100deg,#A8344F,#C2461F);border-color:transparent;color:#fff}.btn.main:hover{background:linear-gradient(100deg,#b93b58,#c94a21)}
+.act a.btn{padding:12px 22px;gap:12px;border-color:transparent}.act a.btn b{font:400 24px/1 var(--serif)}
+.btn.ip,.btn.ip:hover{background:linear-gradient(100deg,#8f2036,#C2461F);color:#fff}.btn.ol,.btn.ol:hover{background:linear-gradient(100deg,#CFE3D6,#8fc7c9);color:#10201f}
+.lyric figcaption .btn{flex:none}.who{min-width:0;display:flex;align-items:center;gap:12px}.who img{width:52px;height:52px;border-radius:50%;flex:none}.singing .who img{animation:sway 1.67s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-3px)}}
+.ui{position:relative;display:block;max-width:360px;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:transform 180ms cubic-bezier(.2,.75,.25,1),border-color 180ms}.ui img{display:block;width:100%;height:auto}
+.three li:hover .ui{transform:translateY(-6px);border-color:var(--accent)}.three .n img{transition:transform 300ms cubic-bezier(.16,1,.3,1)}.three li:hover .n img{transform:rotate(-10deg) scale(1.14)}
+.ui i{position:absolute;opacity:0;pointer-events:none}.ui.listen i{top:0;bottom:0;left:0;width:2px;background:#fff}.ui.time i{left:12%;top:40.5%;width:16%;height:10.5%;border:2px solid var(--brass);border-radius:6px}.ui.watch i{left:3%;right:3%;top:66%;height:21.5%;border:2px solid #7fc28f;border-radius:8px}
+.three li:hover .listen i{animation:head 2.6s linear infinite}@keyframes head{0%{left:1%;opacity:1}100%{left:99%;opacity:1}}.three li:hover .time i{animation:nudge 1s cubic-bezier(.16,1,.3,1) both}@keyframes nudge{0%{opacity:0;transform:translateX(-14px)}100%{opacity:1;transform:none}}.three li:hover .watch i{animation:yes 420ms cubic-bezier(.16,1,.3,1) both}@keyframes yes{0%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:none}}
+.gets{list-style:none;padding:0;margin:18px 0 0}.gets li{margin:0;border-top:1px solid var(--line)}.gets button{display:block;width:100%;text-align:left;font:16px/1.5 var(--sans);color:var(--ash);background:none;border:0;padding:12px 14px;cursor:pointer;border-radius:0 8px 8px 0;box-shadow:inset 0 0 0 var(--accent);transition:box-shadow 180ms,background 180ms,padding 180ms}.gets b{display:block;color:var(--bone);font:400 22px/1.25 var(--serif)}
+.gets button.on{background:#ffffff0d;box-shadow:inset 3px 0 0 var(--accent);padding-left:22px;color:var(--bone)}
+.made{display:grid;grid-template-columns:calc((100% - 22px)*.3876 + 8px) minmax(0,1fr);gap:14px}.made>*{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-sizing:border-box;transition:transform 260ms cubic-bezier(.16,1,.3,1),opacity 260ms,border-color 180ms}
+.made .clip{grid-row:span 2;height:100%;object-fit:cover}.made pre{grid-column:span 2;margin:0;padding:14px 18px;background:#0b0808;color:var(--bone);font:14px/1.65 var(--mono);white-space:pre-wrap}.made pre i{font-style:normal;color:var(--ash)}
+.made.pick>*{opacity:.28}.made.pick>.on{opacity:1;transform:scale(1.035);border-color:var(--accent);position:relative;z-index:1}
+.feat,.oops{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}.feat li,.oops li{margin:0}.feat h3{margin:0 0 6px;font-size:24px}.feat p,.oops p{margin:0;font-size:16px;color:var(--ash)}
+.feat li{position:relative;padding-top:16px;border-top:2px solid var(--line)}.feat li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),var(--brass));transform:scaleX(0);transform-origin:left;transition:transform 520ms cubic-bezier(.16,1,.3,1)}.feat li:hover::before{transform:none}
+.oops .q{font:italic 400 19px/1.3 var(--serif);color:#F0A9B6}.oops h3{margin:6px 0 10px;font-size:26px;line-height:1.12}.oops p:last-child{color:#d3c3b8}
+.idea img{transition:transform 440ms cubic-bezier(.16,1,.3,1)}.idea:hover img{transform:rotate(-4deg) scale(1.05)}
+.wall{--c:#110D0C;background:var(--c);transition:background-color 440ms}
+.covers{list-style:none;padding:0;margin:22px 0 28px;max-width:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}.covers li{margin:0}
+.covers a{position:relative;display:block;aspect-ratio:1;border-radius:8px;background:url(/lyric-studio/covers.webp) var(--x) var(--y)/900% 300%;transition:transform 260ms cubic-bezier(.16,1,.3,1),opacity 260ms,box-shadow 260ms}
+.covers:has(a:is(:hover,:focus-visible)) a{opacity:.45}.covers a:is(:hover,:focus-visible){opacity:1!important;transform:translateY(-10px) scale(1.16);box-shadow:0 16px 30px #000a;z-index:3}
+.tip{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 6px;width:max-content;max-width:220px;padding:9px 13px;border-radius:8px;background:var(--bone);color:#4a3f3a;font:13px/1.4 var(--sans);text-align:center;opacity:0;pointer-events:none;transition:opacity 180ms,translate 180ms}.tip b{display:block;font:400 18px/1.15 var(--serif);color:#110D0C}.tip i{display:block;font-style:normal;font-weight:600;color:#8f2036}
+.covers a:is(:hover,:focus-visible) .tip{opacity:1;translate:-50% 0}.covers li:nth-child(9n+1) .tip{left:0;translate:0 0}.covers li:nth-child(9n) .tip{left:auto;right:0;translate:0 0}
+@media(max-width:860px){.covers{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.tip{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+dialog{padding:0;border:1px solid var(--line);border-radius:12px;background:var(--shell);color:var(--bone);width:min(1282px,96vw)}dialog::backdrop{background:#000c}
+dialog video{display:block;width:100%;height:auto}dialog div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px}
+@media(max-width:860px){.out{grid-template-columns:minmax(0,1fr)}.feat,.oops,.stack{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.three p{min-height:0}}
+@media(max-width:600px){.feat,.oops,.stack{grid-template-columns:minmax(0,1fr)}.idea{grid-template-columns:minmax(0,1fr)}.idea img{width:132px;height:132px}}
+</style></head>
+<body>
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/lyric-studio/" aria-current="page">Vocalina</a><a href="/novel-studio/">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a></nav></header>
+<main>
+<section class="band t hero"><div class="v top">
+  <div><p class="brand"><img src="/lyric-studio/vocalina-icon.webp" alt="" width="96" height="96"><span>voca<span class="r">lina</span></span></p>
+    <h1>I just wanted the words to land on time.</h1>
+    <p class="lead">I've got two bands, 27 albums, and no patience for a lyric video that drifts. So I built my own app. Give Vocalina a finished song and the lyrics, and every word lights up right when it's sung.</p>
+    <p class="act"><button class="btn main needs-js" type="button" id="loud">Play it with sound</button><button class="btn needs-js" type="button" id="open">See the app in 21 seconds</button></p></div>
+  <figure class="lyric"><div class="screen" role="img" aria-label="A lyric video: a burning iron crown, with the words of the song lighting up one by one below it."><span class="c a">IRON PULSE</span><span class="c b">CROWN OF FLAME</span><p id="sung"><i style="--p:100%">I’m The Fire</i> <i>You’ll Never Control</i></p></div>
+    <figcaption><span class="who"><img id="lina" src="/lyric-studio/lina-listening.webp" alt="" width="440" height="440"><span>This is <em>Crown of Flame</em>, by my band Iron Pulse. Real song, real timing.</span></span><button class="btn needs-js" type="button" id="hold">Pause</button></figcaption></figure>
+</div></section>
+<section class="band t"><div class="v idea">
+  <img src="/lyric-studio/lina-singing.webp" alt="Lina, a white paper songbird with a gold beak, singing." width="440" height="440">
+  <div><h2>Meet Lina. She listens first.</h2>
+    <p>She's a songbird folded out of a lyric sheet, and she's here to remind me of the one rule that made this whole thing work: the sheet is only a plan. Singers skip lines, repeat them and make up new ones. When the sheet and the voice disagree, the voice wins.</p></div>
+</div></section>
+<section class="band t"><div class="v"><h2>How a song gets its words</h2>
+  <ol class="three">
+    <li><div class="n"><img src="/lyric-studio/lina-listening.webp" alt="" width="440" height="440"><h3>First, it listens</h3></div><p>It pulls the voice away from the guitars and writes down what was sung. Not what the lyric sheet says. What was sung.</p><span class="ui listen"><img src="/lyric-studio/close-listen.webp" alt="Close-up of the voice as a waveform, with the heard words under it and the lyric line in orange below." width="720" height="490"><i aria-hidden="true"></i></span></li>
+    <li><div class="n"><img src="/lyric-studio/lina-timing.webp" alt="" width="440" height="440"><h3>Then it lines them up</h3></div><p>My lyrics get placed on that voice, word by word. If one feels a hair early, I nudge it.</p><span class="ui time"><img src="/lyric-studio/close-time.webp" alt="Close-up of one lyric line with its start and end times and buttons to split, merge or move it." width="720" height="490"><i aria-hidden="true"></i></span></li>
+    <li><div class="n"><img src="/lyric-studio/lina-done.webp" alt="" width="440" height="440"><h3>Then it's my call</h3></div><p>I press play and watch. Nothing goes on YouTube until I say yes. That part I'm not handing over.</p><span class="ui watch"><img src="/lyric-studio/close-watch.webp" alt="Close-up of an album's track list with a green check beside every approved song." width="720" height="490"><i aria-hidden="true"></i></span></li>
+  </ol></div></section>
+<section class="band t warm"><div class="v out" id="kit">
+  <div><h2>One song in, all of this out.</h2>
+    <ul class="gets"><li><button type="button" data-k="video"><b>The lyric video</b>The whole song in 4K, over its own artwork.</button></li><li><button type="button" data-k="clip"><b>The vertical clip</b>Starts right on the chorus, because nobody waits around on a phone.</button></li><li><button type="button" data-k="thumb"><b>The thumbnail</b>Made to be read when it's the size of a stamp.</button></li><li><button type="button" data-k="subs"><b>The subtitles</b>For everybody watching with the sound off.</button></li></ul></div>
+  <div class="made" role="group" aria-label="Four things made from one song">
+    <video data-k="clip" class="clip" src="/lyric-studio/out-clip.mp4" poster="/lyric-studio/out-clip.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="The vertical clip of Crown of Flame"></video>
+    <video data-k="video" src="/lyric-studio/out-video.mp4" poster="/lyric-studio/out-video.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The Crown of Flame lyric video"></video>
+    <img data-k="thumb" src="/lyric-studio/out-thumbnail.webp" alt="The YouTube thumbnail for Crown of Flame." width="720" height="405" loading="lazy">
+    <pre data-k="subs"><i>00:01:00,930 --&gt; 00:01:03,830</i>
+I’m The Fire You’ll Never Control
+<i>00:01:03,830 --&gt; 00:01:08,410</i>
+Crown Of Flame I Take My Reign</pre></div>
+</div></section>
+<section class="band t"><div class="v"><h2>The little things I care about</h2>
+  <ul class="feat"><li><h3>It tells me when it's not sure</h3><p>If a line looks wrong, it says so and says why. I'd rather hear it from the app than from a comment.</p></li><li><h3>When I fix it, it stays fixed</h3><p>I move a line once. No later run gets to change my mind for me.</p></li><li><h3>Long notes stay long</h3><p>Hold a word for three seconds and the light takes three seconds to cross it.</p></li><li><h3>It hears the oohs</h3><p>All the hums and ad-libs nobody bothers to write down. It finds them and asks if I want them in.</p></li><li><h3>It thinks in albums</h3><p>One button takes a whole album through every check, then asks me once.</p></li><li><h3>It does the boring part</h3><p>Titles, descriptions, links, thumbnails, playlists. It fills them in so I can go make more music.</p></li></ul></div></section>
+<section class="band t wine"><div class="v"><h2>It didn't always go well</h2>
+  <p>Teaching an app to hear is humbling. These all happened.</p>
+  <ul class="oops"><li><p class='q'>“Ashes of the past”</p><h3>It heard “that ass.”</h3><p>And it was ready to put that on screen, in 4K. Now my lyric sheet gives the words, and stray little fragments stay off the video until I say so.</p></li><li><p class='q'>“(Guitar solo 8 bars)”</p><h3>It tried to make me sing my own notes.</h3><p>23 of my production notes got into the lyrics. My first fix threw out 100 lines, and most of those were real. The second fix worked.</p></li><li><p class='q'>“Fuel the road ahead.”</p><h3>It left one line up for 9.9 seconds.</h3><p>The singer was long gone and the guitars had the room to themselves. Now a line leaves when the voice does.</p></li></ul></div></section>
+<section class="band t wall" id="wall"><div class="v"><h2>27 albums, and yes, they're all mine</h2>
+  <p>Full disclosure: I'm the author here. Every cover below is from my own two bands, Iron Pulse and Other Life, in English and French. That's 427 songs with a lyric video. Pick a cover and have a listen.</p>
+  <ul class="covers"><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXGCtBDlCyHfLqJPxwV3mZCi" aria-label="Rise &amp; Break, Iron Pulse, 11 songs. Listen on YouTube" style="--x:0.0%;--y:0%;--c:#45211a"><span class="tip"><b>Rise &amp; Break</b>Iron Pulse, 11 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXHvkfEnHUUpKhOKMeAS41z6" aria-label="Echoes Of The Fall, Iron Pulse, 16 songs. Listen on YouTube" style="--x:12.5%;--y:0%;--c:#45231a"><span class="tip"><b>Echoes Of The Fall</b>Iron Pulse, 16 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXFn1E_aaG_hWmFHHqxqasrw" aria-label="Sang-Froid, Iron Pulse, 12 songs. Listen on YouTube" style="--x:25.0%;--y:0%;--c:#1a3e45"><span class="tip"><b>Sang-Froid</b>Iron Pulse, 12 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXEmzSX46-E-woLZ4Qc2nOUd" aria-label="HeartSteel, Iron Pulse, 14 songs. Listen on YouTube" style="--x:37.5%;--y:0%;--c:#45211a"><span class="tip"><b>HeartSteel</b>Iron Pulse, 14 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXFka2z0jUEmpFY5eWo9V71q" aria-label="Glass Veins, Iron Pulse, 15 songs. Listen on YouTube" style="--x:50.0%;--y:0%;--c:#45231a"><span class="tip"><b>Glass Veins</b>Iron Pulse, 15 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLqpyGDrXpdXHdsCKFb1muapZ7mXBIs3e1" aria-label="Crimson Drive, Iron Pulse, 17 songs. Listen on YouTube" style="--x:62.5%;--y:0%;--c:#45211a"><span class="tip"><b>Crimson Drive</b>Iron Pulse, 17 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLcWhRDsafQuQ" aria-label="The Long Midnight Run, Iron Pulse, 18 songs. Listen on YouTube" style="--x:75.0%;--y:0%;--c:#1a3e45"><span class="tip"><b>The Long Midnight Run</b>Iron Pulse, 18 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLKXejYjYLUh0" aria-label="Faint Maps Of Fire, Iron Pulse, 12 songs. Listen on YouTube" style="--x:87.5%;--y:0%;--c:#1a3e45"><span class="tip"><b>Faint Maps Of Fire</b>Iron Pulse, 12 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLVpH7LwYruXY" aria-label="The Far Rooms, Iron Pulse, 18 songs. Listen on YouTube" style="--x:100.0%;--y:0%;--c:#45231a"><span class="tip"><b>The Far Rooms</b>Iron Pulse, 18 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLEHyYLVMzRb4" aria-label="The Known Stranger, Iron Pulse, 15 songs. Listen on YouTube" style="--x:0.0%;--y:50%;--c:#45231a"><span class="tip"><b>The Known Stranger</b>Iron Pulse, 15 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLAD0lqoH7fFc" aria-label="After The Last Mask Falls, Iron Pulse, 15 songs. Listen on YouTube" style="--x:12.5%;--y:50%;--c:#1a3e45"><span class="tip"><b>After The Last Mask Falls</b>Iron Pulse, 15 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLaeGM_mkJYVo" aria-label="The Four Seasons, Iron Pulse, 17 songs. Listen on YouTube" style="--x:25.0%;--y:50%;--c:#45231a"><span class="tip"><b>The Four Seasons</b>Iron Pulse, 17 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLf-KbHDW6xlI" aria-label="A Quiet Kind Of Gravity, Iron Pulse, 16 songs. Listen on YouTube" style="--x:37.5%;--y:50%;--c:#45211a"><span class="tip"><b>A Quiet Kind Of Gravity</b>Iron Pulse, 16 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLAt6pdRGDCW0" aria-label="The Sight Of What Survives, Iron Pulse, 15 songs. Listen on YouTube" style="--x:50.0%;--y:50%;--c:#45231a"><span class="tip"><b>The Sight Of What Survives</b>Iron Pulse, 15 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLXVV6xaW5Qjc" aria-label="The Last Shape We Kept, Iron Pulse, 17 songs. Listen on YouTube" style="--x:62.5%;--y:50%;--c:#45211a"><span class="tip"><b>The Last Shape We Kept</b>Iron Pulse, 17 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLZ3vPwqFQuBI" aria-label="The Space Between Strikes, Iron Pulse, 18 songs. Listen on YouTube" style="--x:75.0%;--y:50%;--c:#1a3045"><span class="tip"><b>The Space Between Strikes</b>Iron Pulse, 18 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLfz1ad2eVTR0" aria-label="The Weight Of Clear Skies, Iron Pulse, 17 songs. Listen on YouTube" style="--x:87.5%;--y:50%;--c:#1a3045"><span class="tip"><b>The Weight Of Clear Skies</b>Iron Pulse, 17 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLE3kdeiTuHhY" aria-label="Foundations And Their Ghosts, Iron Pulse, 17 songs. Listen on YouTube" style="--x:100.0%;--y:50%;--c:#1a3045"><span class="tip"><b>Foundations And Their Ghosts</b>Iron Pulse, 17 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLa5oHoTy0PN8" aria-label="Velocity Of The Saved, Iron Pulse, 16 songs. Listen on YouTube" style="--x:0.0%;--y:100%;--c:#45211a"><span class="tip"><b>Velocity Of The Saved</b>Iron Pulse, 16 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLA-4x2yAFFUg" aria-label="The Slow Inheritance, Iron Pulse, 18 songs. Listen on YouTube" style="--x:12.5%;--y:100%;--c:#45231a"><span class="tip"><b>The Slow Inheritance</b>Iron Pulse, 18 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLSqsRFE8_-_E" aria-label="The Last Light Standing, Iron Pulse, 16 songs. Listen on YouTube" style="--x:25.0%;--y:100%;--c:#45231a"><span class="tip"><b>The Last Light Standing</b>Iron Pulse, 16 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLBck8IMdhVv8" aria-label="The Weight We Chose, Iron Pulse, 16 songs. Listen on YouTube" style="--x:37.5%;--y:100%;--c:#45211a"><span class="tip"><b>The Weight We Chose</b>Iron Pulse, 16 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLRZy2N9ctP9g" aria-label="Les Miracles Sauvages, Other Life, 14 songs. Listen on YouTube" style="--x:50.0%;--y:100%;--c:#1a3e45"><span class="tip"><b>Les Miracles Sauvages</b>Other Life, 14 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLQEQroadsPIs" aria-label="Sans Retour, Other Life, 15 songs. Listen on YouTube" style="--x:62.5%;--y:100%;--c:#1a3045"><span class="tip"><b>Sans Retour</b>Other Life, 15 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLeQtzzrn-xM8" aria-label="Sous La Peau Du Monde, Other Life, 18 songs. Listen on YouTube" style="--x:75.0%;--y:100%;--c:#45231a"><span class="tip"><b>Sous La Peau Du Monde</b>Other Life, 18 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLFLwieyH0TqM" aria-label="A Ciel Ouvert, Other Life, 16 songs. Listen on YouTube" style="--x:87.5%;--y:100%;--c:#45231a"><span class="tip"><b>A Ciel Ouvert</b>Other Life, 16 songs<i>Listen on YouTube</i></span></a></li><li><a href="https://www.youtube.com/playlist?list=PLKWGGxUQUEoU" aria-label="L&#x27;Orbite Des Heures, Other Life, 18 songs. Listen on YouTube" style="--x:100.0%;--y:100%;--c:#45211a"><span class="tip"><b>L&#x27;Orbite Des Heures</b>Other Life, 18 songs<i>Listen on YouTube</i></span></a></li></ul>
+  <p class="act"><a class="btn ip" href="https://www.youtube.com/channel/UC0IavHlL-fd8YNYsVfEi59A"><b>Iron Pulse</b>22 albums on YouTube</a><a class="btn ol" href="https://www.youtube.com/@OtherLifeRock"><b>Other Life</b>5 albums on YouTube</a></p></div></section>
+<section class="band t"><div class="v"><h2>What's under the hood</h2>
+  <p>All the heavy lifting happens on my Mac: pulling out the voice, hearing the words, timing them and drawing the video.</p>
+  <dl class="stack"><div><dt>The app</dt><dd><b>Swift and WebKit</b>A real Mac app, with its own window.</dd></div><div><dt>The screens</dt><dd><b>Plain JavaScript</b>No framework. I like it simple.</dd></div><div><dt>The brain</dt><dd><b>Python</b>Runs the timing, the checks and the release.</dd></div><div><dt>The ears</dt><dd><b>Demucs and Cohere Transcribe 2</b>One pulls out the voice, one writes down the words. Whisper is the backup.</dd></div><div><dt>The picture</dt><dd><b>ffmpeg and libass</b>Every video drawn in 4K.</dd></div><div><dt>The safety net</dt><dd><b>2,347 automated tests</b>They run before any change is saved.</dd></div></dl>
+  <p class="dim">I built it with Claude Code and made the artwork and Lina with Codex. It started on September 6, 2026, as Lyric Studio. It isn't for sale. It's just what I use. With my permission, it publishes to my own channels through the YouTube Data API.</p></div></section>
+<dialog id="tour" aria-label="The app in 21 seconds"><div><span>Vocalina in 21 seconds (no sound)</span><button class="btn" type="button" id="shut">Close</button></div><video src="/lyric-studio/vocalina-tour.mp4" poster="/lyric-studio/vocalina-player.jpg" width="1280" height="800" muted playsinline controls preload="none"></video></dialog>
+</main>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script>
+{
+  const LINES = [[0.5, 2.83, [["No", 0.5, 0.61], ["Chains", 0.61, 1.13], ["Left", 1.13, 1.49], ["To", 1.49, 1.65], ["Keep", 1.65, 1.95], ["Me", 1.95, 2.19], ["Low", 2.19, 2.83]]], [3.37, 6.27, [["I’m", 3.37, 4.09], ["The", 4.09, 4.23], ["Fire", 4.23, 4.69], ["You’ll", 4.69, 5.21], ["Never", 5.21, 5.47], ["Control", 5.47, 6.27]]], [6.27, 10.85, [["Crown", 6.27, 7.59], ["Of", 7.59, 8.07], ["Flame", 8.07, 8.65], ["I", 8.97, 9.19], ["Take", 9.23, 9.59], ["My", 9.59, 9.95], ["Reign", 9.95, 10.85]]], [11.57, 14.19, [["Every", 11.57, 11.87], ["Scar", 11.87, 12.31], ["Becomes", 12.31, 13.01], ["My", 13.01, 13.55], ["Name", 13.55, 14.19]]], [14.55, 17.43, [["Through", 14.55, 14.83], ["The", 14.83, 15.19], ["Blaze", 15.19, 15.93], ["Through", 16.29, 16.49], ["The", 16.49, 16.85], ["Pain", 16.85, 17.43]]]];
+  const sung = document.getElementById('sung'), hold = document.getElementById('hold'), loud = document.getElementById('loud'), lina = document.getElementById('lina'), song = new Audio(), tour = document.getElementById('tour'), film = tour.querySelector('video'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const END = LINES.at(-1)[1] + 1; let at = 0, last = 0, raf = 0, held = false, on = false, seen = true, line = null, words = [];
+  function draw() {
+    const l = LINES.findLast((x, k) => at >= Math.max(x[0] - .4, k ? LINES[k - 1][1] : 0)) || LINES[0];
+    if (l !== line) { line = l; words = l[2].map(w => { const i = document.createElement('i'); i.textContent = w[0]; return i; }); sung.replaceChildren(...words.flatMap((w, k) => k ? [' ', w] : [w])); }
+    words.forEach((w, k) => w.style.setProperty('--p', 100 * Math.max(0, Math.min(1, (at - l[2][k][1]) / (l[2][k][2] - l[2][k][1]))) + '%'));
+  }
+  const next = () => { if (!raf) raf = requestAnimationFrame(step); };
+  function step(t) { raf = 0; if (!on || !seen) { last = 0; return; } if (!song.paused) at = song.currentTime; else if (last) at = (at + Math.min(.1, (t - last) / 1000)) % END; last = t; draw(); next(); }
+  function run(v) { const was = on && seen; on = v; hold.textContent = v ? 'Pause' : 'Play'; if (!was && on && seen) next(); }
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && on) next(); }).observe(sung);
+  // The sound: the same seconds of the real song. The words follow the audio clock, never a second timer.
+  song.preload = 'none'; song.src = '/lyric-studio/crown-of-flame-excerpt.mp3';
+  function sings(v) { document.body.classList.toggle('singing', v); lina.src = lina.src.replace(/lina-\w+/, v ? 'lina-singing' : 'lina-listening'); loud.textContent = v ? 'Stop the music' : 'Play it with sound'; }
+  loud.onclick = () => { if (!song.paused) { song.pause(); return; } held = false; song.currentTime = 0; at = 0; song.play().then(() => run(true)).catch(() => sings(false)); };
+  song.onplay = () => sings(true); song.onpause = () => { sings(false); if (still) run(false); }; song.onended = () => { at = 0; sings(false); };
+  // Pause remembers whether the music was on, so Play picks up the same song at the same word.
+  hold.onclick = () => { if (on) { held = !song.paused; song.pause(); run(false); } else { if (held) song.play().catch(() => {}); held = false; run(true); } };
+  if (still) { at = 4.6; draw(); run(false); } else run(true);
+  document.getElementById('open').onclick = () => { song.pause(); tour.showModal(); film.currentTime = 0; film.play().catch(() => {}); };
+  document.getElementById('shut').onclick = () => tour.close(); tour.onclose = () => film.pause();
+  tour.onclick = e => { if (e.target === tour) tour.close(); };
+  // Headings light up word by word, once, when they come into view.
+  if (!still) {
+    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); eye.unobserve(e.target); } }), { threshold: .9 });
+    document.querySelectorAll('main h1,main h2').forEach(h => { h.replaceChildren(...h.textContent.split(' ').flatMap((w, n) => { const x = document.createElement('span'); x.className = 'w'; x.style.setProperty('--n', n); x.textContent = w; return n ? [' ', x] : [x]; })); h.classList.add('sing'); eye.observe(h); });
+  }
+  // One song, four results: point at a name or a picture and the pair lights up; moving pictures play.
+  const kit = document.getElementById('kit'), made = kit.querySelector('.made');
+  function pick(k, asked) { made.classList.toggle('pick', !!k); kit.querySelectorAll('[data-k]').forEach(x => { const me = x.dataset.k === k; x.classList.toggle('on', me); if (x.tagName === 'VIDEO') { if (me && (asked || !still)) x.play().catch(() => {}); else x.pause(); } }); }
+  kit.querySelectorAll('[data-k]').forEach(x => { x.onpointerenter = () => pick(x.dataset.k); x.onfocus = () => pick(x.dataset.k); x.onclick = () => pick(x.dataset.k, true); });
+  kit.onpointerleave = e => { if (e.pointerType === 'mouse') pick(null); };
+  kit.addEventListener('focusout', e => { if (!kit.contains(e.relatedTarget)) pick(null); });
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) pick(null); }).observe(kit);
+  // The album wall takes the color of the cover you are on.
+  const wall = document.getElementById('wall');
+  wall.querySelectorAll('.covers a').forEach(a => { const t = a.style.getPropertyValue('--c'); a.onpointerenter = a.onfocus = () => wall.style.setProperty('--c', t); a.onpointerleave = a.onblur = () => wall.style.removeProperty('--c'); });
+}
+</script>
+<script src="/assets/site.js"></script>
+</body></html>

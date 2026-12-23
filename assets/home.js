@@ -207,7 +207,7 @@
   }
 
   const TOOLS = {
-    "lyric-studio": ["Lyric Studio", "", "started 2026-09-06 · 1,586 tests", "#E07A8E", "Open Lyric Studio", "/lyric-studio/", "The editor: Keep the Fire, from Rise & Break by Iron Pulse. Waveform and sung words sit under the video."],
+    "lyric-studio": ["Vocalina", "", "started 2026-09-06 · 2,347 tests", "#E07A8E", "Open Vocalina", "/lyric-studio/", "The editor: Keep the Fire, from Rise & Break by Iron Pulse. Waveform and sung words sit under the video."],
     "novel-studio": ["Novel Studio", "", "started 2026-12-01 · 29 books", "#EBDDB5", "Open Novel Studio", "/novel-studio/", "The library: 29 books on their series shelves, with Your Move, Names and Sessions one click away."],
     steelcut: ["SteelCut", "h-cut-50", "started 2026-12-10 · in development", "#D8B26A", "Read SteelCut journal", "/steelcut/#separate-tracks", "Local stage pipeline and separate voice tracks. Screenshots will come from a demo episode, never from a guest's recording."],
     lab: ["Lab", "h-cut-100", "dated 2026-12-12 · 3 open questions", "#CFE3D6", "Open the lab", "/lab/", "Four cuts of Redaction and the pointer-reactive pearl conic blend on thin edges."],
