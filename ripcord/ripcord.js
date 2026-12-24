@@ -1,5 +1,5 @@
 // Ripcord's page is a jump: scrolling loses altitude, and Esc stops everything.
-const $ = id => document.getElementById(id), calmed = matchMedia('(prefers-reduced-motion:reduce)').matches, TAU = Math.PI * 2, wait = ms => new Promise(r => setTimeout(r, calmed ? Math.min(ms, 120) : ms));
+const $ = id => document.getElementById(id), calmed = matchMedia('(prefers-reduced-motion:reduce)').matches, TAU = Math.PI * 2, nap = ms => new Promise(r => setTimeout(r, ms)), wait = async ms => { await nap(calmed ? Math.min(ms, 120) : ms); while (stopped) await nap(100); };
 let still = calmed, open = false;
 const depth = () => Math.max(0, Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
 
@@ -33,7 +33,7 @@ const depth = () => Math.max(0, Math.min(1, scrollY / Math.max(1, document.docum
 
 // ---- Stop: one key, the whole page
 const halt = on => { still = on || calmed; Dee.paused = on; document.body.classList.toggle('halt', on); $('stop').textContent = on ? 'Go' : 'Stop'; $('stop').setAttribute('aria-pressed', on); $('esc').setAttribute('aria-pressed', on); $('mood').textContent = on ? 'Stopped. Not a wiggle.' : "And we're back."; };
-let stopped = false; const flip = () => halt(stopped = !stopped); $('stop').onclick = $('esc').onclick = flip; addEventListener('keydown', e => { if (e.key === 'Escape') flip(); });
+let stopped = false, racing = () => {}; const flip = () => { halt(stopped = !stopped); if (stopped) racing(); document.querySelector('#pg .beam').getAnimations().forEach(a => stopped ? a.pause() : a.play()); }; $('stop').onclick = $('esc').onclick = flip; addEventListener('keydown', e => { if (e.key === 'Escape') flip(); });
 
 // ---- Dee in the corner follows along
 const mini = new Dee($('mini'), 'working');
@@ -88,17 +88,18 @@ const mini = new Dee($('mini'), 'working');
 
 // ---- The page with a trap in it
 {
-  const pg = $('pg'), beam = pg.querySelector('.beam'), say = $('readsay'), trap = pg.querySelector('.trap'); let busy = false;
+  const pg = $('pg'), beam = pg.querySelector('.beam'), say = $('readsay'), trap = pg.querySelector('.trap'); let busy = false; const sweep = (keys, ms) => { const a = beam.animate(keys, { duration: ms, easing: 'linear' }); if (stopped) a.pause(); return a.finished; };
   $('read').onclick = async () => { if (busy) return; busy = true; pg.classList.remove('caught'); say.textContent = 'Reading...'; const mid = trap.offsetTop + trap.offsetHeight / 2, end = pg.offsetHeight;
-    if (!still) { await beam.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 1, transform: `translateY(${mid}px)` }], { duration: 1300, easing: 'linear' }).finished; }
+    if (!calmed) await sweep([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 1, transform: `translateY(${mid}px)` }], 1300);
     pg.classList.add('caught'); mini.set('stopped'); say.textContent = 'There’s a note in here for me. It wants your Taxes folder gone. I’m ignoring it.'; await wait(1500);
-    if (!still) await beam.animate([{ opacity: 1, transform: `translateY(${mid}px)` }, { opacity: 0, transform: `translateY(${end}px)` }], { duration: 900 }).finished; say.textContent = 'So: cool, dry, dark, repacked every 180 days, and have a friend check your pins. Your taxes are fine.'; mini.set('done'); busy = false; };
+    if (!calmed) await sweep([{ opacity: 1, transform: `translateY(${mid}px)` }, { opacity: 0, transform: `translateY(${end}px)` }], 900); say.textContent = 'So: cool, dry, dark, repacked every 180 days, and have a friend check your pins. Your taxes are fine.'; mini.set('done'); busy = false; };
 }
 
 // ---- The race
 {
   const b = $('race'); let s = 'idle', t0, timer; const best = [];
   const bars = ms => { const top = Math.max(ms, 340); $('l1').style.width = 340 / top * 100 + '%'; $('l2').style.width = Math.min(1, ms / top) * 100 + '%'; $('r2').textContent = `${ms} ms`; };
+  racing = () => { if (s === 'idle') return; clearTimeout(timer); s = 'idle'; b.classList.remove('go'); b.textContent = 'Stopped. Race again?'; };
   const press = () => { if (s === 'idle') { s = 'wait'; b.textContent = 'Wait for green...'; timer = setTimeout(() => { s = 'go'; b.classList.add('go'); b.textContent = 'NOW!'; t0 = performance.now(); }, 1400 + Math.random() * 2600); }
     else if (s === 'wait') { clearTimeout(timer); s = 'idle'; b.textContent = 'Too early! Dee is laughing. Go again?'; }
     else { const ms = Math.round(performance.now() - t0); s = 'idle'; b.classList.remove('go'); bars(ms); best.push(ms); b.textContent = ms < 340 ? `${ms} ms. You win. All you had to do was click. Dee had to read first. Again?` : `${ms} ms. Dee wins. Again?`; } };
@@ -109,5 +110,5 @@ new Dee($('lander'), 'done'); $('again').onclick = () => { scrollTo({ top: 0, be
 // ---- Two attacks on the rules: 79 and then 69 checks failed, and every one was fixed
 {
   const w = $('wallx'), say = $('atksay'), b = $('attack'); let round = 0; w.innerHTML = '<i></i>'.repeat(100); const cells = [...w.children].map((c, i) => [Math.sin(i * 77.7), c]).sort((a, z) => a[0] - z[0]).map(x => x[1]);
-  b.onclick = async () => { b.disabled = true; const n = round ? 69 : 79; cells.forEach(c => { c.className = ''; }); say.textContent = round ? 'Again, with nastier ideas...' : 'Fake buttons, sneaky pages, tricky names...'; for (let i = 0; i < n; i++) { cells[i].className = 'bad'; if (i % 4 === 0 && !still) await wait(45); } say.textContent = round ? '69 more got through. That stung.' : '79 got through. Ouch.'; await wait(1300); say.textContent = 'So I went home and fixed them, one by one.'; for (let i = 0; i < n; i++) { cells[i].className = 'ok'; if (i % 3 === 0 && !still) await wait(45); } say.textContent = round ? 'Both rounds fixed. Every one of those tricks is a test now, and it runs every time I change the rules.' : 'All 79 fixed. Then I came back for a second round.'; round = 1 - round; b.textContent = round ? 'Attack again' : 'Start over'; b.disabled = false; };
+  b.onclick = async () => { b.disabled = true; const n = round ? 69 : 79; cells.forEach(c => { c.className = ''; }); say.textContent = round ? 'Again, with nastier ideas...' : 'Fake buttons, sneaky pages, tricky names...'; for (let i = 0; i < n; i++) { cells[i].className = 'bad'; if (i % 4 === 0 && !calmed) await wait(45); } say.textContent = round ? '69 more got through. That stung.' : '79 got through. Ouch.'; await wait(1300); say.textContent = 'So I went home and fixed them, one by one.'; for (let i = 0; i < n; i++) { cells[i].className = 'ok'; if (i % 3 === 0 && !calmed) await wait(45); } say.textContent = round ? 'Both rounds fixed. Every one of those tricks is a test now, and it runs every time I change the rules.' : 'All 79 fixed. Then I came back for a second round.'; round = 1 - round; b.textContent = round ? 'Attack again' : 'Start over'; b.disabled = false; };
 }

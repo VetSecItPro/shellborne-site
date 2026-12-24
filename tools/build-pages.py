@@ -8,8 +8,8 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAV = [("/", "Home"), ("/vocalina/", "Vocalina"), ("/quillby/", "Quillby"), ("/ferry/", "Ferry"), ("/ripcord/", "Ripcord"),
-       ("/porchlight/", "Porchlight"), ("/steelcut/", "SteelCut")]
+NAV = [("/", "Home"), ("/vocalina/", "Vocalina"), ("/quillby/", "Quillby"), ("/steelcut/", "SteelCut"), ("/ferry/", "Ferry"),
+       ("/ripcord/", "Ripcord"), ("/porchlight/", "Porchlight")]
 # Pages drawn as one file each in tools/pages/; only the menu is shared with them.
 WHOLE = {"home": "/", "vocalina": "/vocalina/", "quillby": "/quillby/", "ferry": "/ferry/", "ripcord": "/ripcord/", "porchlight": "/porchlight/"}
 
