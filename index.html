@@ -19,7 +19,7 @@
 </head>
 <body data-page="home">
 <header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
-<nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/lyric-studio/">Vocalina</a><a href="/novel-studio/">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a></nav></header>
+<nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/vocalina/">Vocalina</a><a href="/novel-studio/">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a></nav></header>
 <main>
 <section class="band h-hero" aria-labelledby="hero-heading">
   <div class="h-ruler" aria-hidden="true">
@@ -83,9 +83,9 @@
     <p class="h-sub">Choose a tool, then pull the seam to compare the build sheet with the finished view.</p>
   </div>
 
-  <div class="h-bench" id="specimen-bench" data-active="lyric-studio">
+  <div class="h-bench" id="specimen-bench" data-active="vocalina">
     <div class="h-rail needs-js" role="tablist" aria-label="Tools built on shellborne.dev">
-      <button type="button" class="h-tool-btn" role="tab" id="tab-lyric" aria-selected="true" aria-controls="panel-stage" data-select="lyric-studio" style="--c:var(--rose)">Vocalina</button>
+      <button type="button" class="h-tool-btn" role="tab" id="tab-lyric" aria-selected="true" aria-controls="panel-stage" data-select="vocalina" style="--c:var(--rose)">Vocalina</button>
       <button type="button" class="h-tool-btn" role="tab" id="tab-novel" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="novel-studio" style="--c:var(--champagne)">Novel Studio</button>
       <button type="button" class="h-tool-btn h-cut-50" role="tab" id="tab-steelcut" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="steelcut" style="--c:var(--brass)">SteelCut</button>
       <button type="button" class="h-tool-btn h-cut-100" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="lab" style="--c:var(--celadon)">Lab</button>
@@ -98,8 +98,8 @@
           <span class="mono" id="stage-meta">started 2026-09-06 · 2,347 tests</span>
         </div>
         <div class="h-view-tabs needs-js" id="stage-views" role="group" aria-label="App screenshots">
-          <button type="button" class="h-vtab is-active" aria-pressed="true" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-editor.jpg" data-alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." data-cap="The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.">Editor</button>
-          <button type="button" class="h-vtab" aria-pressed="false" data-tool="lyric-studio" data-src="/lyric-studio/lyric-studio-player.jpg" data-alt="The Vocalina player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." data-cap="The player: every song is watched end to end, with its timed lyrics beside it, before release.">Player</button>
+          <button type="button" class="h-vtab is-active" aria-pressed="true" data-tool="vocalina" data-src="/vocalina/vocalina-editor.jpg" data-alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." data-cap="The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.">Editor</button>
+          <button type="button" class="h-vtab" aria-pressed="false" data-tool="vocalina" data-src="/vocalina/vocalina-player-songs.jpg" data-alt="The Vocalina player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." data-cap="The player: every song is watched end to end, with its timed lyrics beside it, before release.">Player</button>
           <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-library.jpg" data-alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." data-cap="The library: 29 books on their series shelves, with Your Move, Names and Sessions one click away." hidden>Library</button>
           <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-workbench.jpg" data-alt="A book open in the Workbench: 61 chapters with word counts on the left, and the chapter opening set in the book's typography." data-cap="The Workbench: 61 chapters with word counts, and the page set as the reader will see it." hidden>Workbench</button>
           <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-names.jpg" data-alt="The Names index over the library: characters ranked by use with a strip of where each falls across the series." data-cap="Names: every character in a series, how often and where they appear, chapter by chapter." hidden>Names</button>
@@ -109,8 +109,8 @@
 
       <div class="h-specimen" id="specimen-seam">
         <div class="h-spec-layer h-spec-shipped">
-          <div class="h-spec-pane is-visible" data-pane="lyric-studio">
-            <img id="img-lyric-studio" src="/lyric-studio/lyric-studio-editor.jpg" alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000">
+          <div class="h-spec-pane is-visible" data-pane="vocalina">
+            <img id="img-vocalina" src="/vocalina/vocalina-editor.jpg" alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000">
           </div>
           <div class="h-spec-pane" data-pane="novel-studio">
             <img id="img-novel-studio" src="/novel-studio/novel-studio-library.jpg" alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." width="1600" height="1040" loading="lazy">
@@ -160,7 +160,7 @@
         </div>
 
         <div class="h-spec-layer h-spec-raw" role="group" aria-label="How the selected tool is built">
-          <div class="h-raw-sheet is-visible" data-raw="lyric-studio">
+          <div class="h-raw-sheet is-visible" data-raw="vocalina">
             <h3 class="h-raw-title">Build sheet</h3>
             <p class="h-raw-idea">Ask the recording first.</p>
             <ol class="h-raw-steps">
@@ -212,7 +212,7 @@
             <button type="button" class="chip is-active" data-hseam="specimen-seam" data-pos="42">split</button>
             <button type="button" class="chip" data-hseam="specimen-seam" data-pos="0">shipped</button>
           </div>
-          <a class="h-btn-primary" id="stage-cta" href="/lyric-studio/">Open Vocalina</a>
+          <a class="h-btn-primary" id="stage-cta" href="/vocalina/">Open Vocalina</a>
         </div>
       </div>
     </div>
@@ -267,7 +267,7 @@
         <h3>Ask the recording before the lyric sheet</h3>
         <p>An opening ad-lib can throw off the timing of an entire verse. Transcribing the separated vocal first lets words that were never sung go unmatched.</p>
         <div class="h-note-actions">
-          <a class="h-text-link" href="/lyric-studio/">Read Vocalina</a>
+          <a class="h-text-link" href="/vocalina/">Read Vocalina</a>
         </div>
       </div>
     </article>

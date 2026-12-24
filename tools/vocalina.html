@@ -10,7 +10,7 @@
 <meta property="og:title" content="Vocalina · shellborne">
 <meta property="og:description" content="A lyric video app I built for my own two bands. Give it a finished song and the lyrics, and every word lights up right when it's sung.">
 <meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
-<meta property="og:url" content="https://shellborne.dev/lyric-studio/">
+<meta property="og:url" content="https://shellborne.dev/vocalina/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -33,7 +33,7 @@
 .facts li{margin:0;color:var(--ash);font-size:14px}.facts b{display:block;font:400 30px/1.1 var(--serif);color:var(--bone)}
 .btn{font:600 15px var(--sans);min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--hull);color:var(--bone);cursor:pointer}.btn:hover{background:var(--raised)}
 .lyric{margin:0}
-.screen{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000 url(/lyric-studio/crown-of-flame.webp) center/cover;container-type:inline-size}
+.screen{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000 url(/vocalina/crown-of-flame.webp) center/cover;container-type:inline-size}
 .screen span.c{position:absolute;top:5%;font:500 2.5cqw/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.09em;color:#fff}
 .screen .c.a{left:4%}.screen .c.b{right:4%}
 #sung{position:absolute;inset:auto 4% 11%;margin:0;max-width:none;text-align:center;font:500 4.9cqw/1.25 "Helvetica Neue",Arial,sans-serif;white-space:nowrap}
@@ -67,7 +67,7 @@
 .idea img{transition:transform 440ms cubic-bezier(.16,1,.3,1)}.idea:hover img{transform:rotate(-4deg) scale(1.05)}
 .wall{--c:#110D0C;background:var(--c);transition:background-color 440ms}
 .covers{list-style:none;padding:0;margin:22px 0 28px;max-width:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}.covers li{margin:0}
-.covers a{position:relative;display:block;aspect-ratio:1;border-radius:8px;background:url(/lyric-studio/covers.webp) var(--x) var(--y)/900% 300%;transition:transform 260ms cubic-bezier(.16,1,.3,1),opacity 260ms,box-shadow 260ms}
+.covers a{position:relative;display:block;aspect-ratio:1;border-radius:8px;background:url(/vocalina/covers.webp) var(--x) var(--y)/900% 300%;transition:transform 260ms cubic-bezier(.16,1,.3,1),opacity 260ms,box-shadow 260ms}
 .covers:has(a:is(:hover,:focus-visible)) a{opacity:.45}.covers a:is(:hover,:focus-visible){opacity:1!important;transform:translateY(-10px) scale(1.16);box-shadow:0 16px 30px #000a;z-index:3}
 .tip{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 6px;width:max-content;max-width:220px;padding:9px 13px;border-radius:8px;background:var(--bone);color:#4a3f3a;font:13px/1.4 var(--sans);text-align:center;opacity:0;pointer-events:none;transition:opacity 180ms,translate 180ms}.tip b{display:block;font:400 18px/1.15 var(--serif);color:#110D0C}.tip i{display:block;font-style:normal;font-weight:600;color:#8f2036}
 .covers a:is(:hover,:focus-visible) .tip{opacity:1;translate:-50% 0}.covers li:nth-child(9n+1) .tip{left:0;translate:0 0}.covers li:nth-child(9n) .tip{left:auto;right:0;translate:0 0}
@@ -80,34 +80,34 @@ dialog video{display:block;width:100%;height:auto}dialog div{display:flex;justif
 </style></head>
 <body>
 <header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
-<nav aria-label="Site"><a href="/">Home</a><a href="/lyric-studio/" aria-current="page">Vocalina</a><a href="/novel-studio/">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a></nav></header>
+<nav aria-label="Site"><a href="/">Home</a><a href="/vocalina/" aria-current="page">Vocalina</a><a href="/novel-studio/">Novel Studio</a><a href="/steelcut/">SteelCut</a><a href="/lab/">Lab</a></nav></header>
 <main>
 <section class="band t hero"><div class="v top">
-  <div><p class="brand"><img src="/lyric-studio/vocalina-icon.webp" alt="" width="96" height="96"><span>voca<span class="r">lina</span></span></p>
+  <div><p class="brand"><img src="/vocalina/vocalina-icon.webp" alt="" width="96" height="96"><span>voca<span class="r">lina</span></span></p>
     <h1>I just wanted the words to land on time.</h1>
     <p class="lead">I've got two bands, 27 albums, and no patience for a lyric video that drifts. So I built my own app. Give Vocalina a finished song and the lyrics, and every word lights up right when it's sung.</p>
     <p class="act"><button class="btn main needs-js" type="button" id="loud">Play it with sound</button><button class="btn needs-js" type="button" id="open">See the app in 21 seconds</button></p></div>
   <figure class="lyric"><div class="screen" role="img" aria-label="A lyric video: a burning iron crown, with the words of the song lighting up one by one below it."><span class="c a">IRON PULSE</span><span class="c b">CROWN OF FLAME</span><p id="sung"><i style="--p:100%">I’m The Fire</i> <i>You’ll Never Control</i></p></div>
-    <figcaption><span class="who"><img id="lina" src="/lyric-studio/lina-listening.webp" alt="" width="440" height="440"><span>This is <em>Crown of Flame</em>, by my band Iron Pulse. Real song, real timing.</span></span><button class="btn needs-js" type="button" id="hold">Pause</button></figcaption></figure>
+    <figcaption><span class="who"><img id="lina" src="/vocalina/lina-listening.webp" alt="" width="440" height="440"><span>This is <em>Crown of Flame</em>, by my band Iron Pulse. Real song, real timing.</span></span><button class="btn needs-js" type="button" id="hold">Pause</button></figcaption></figure>
 </div></section>
 <section class="band t"><div class="v idea">
-  <img src="/lyric-studio/lina-singing.webp" alt="Lina, a white paper songbird with a gold beak, singing." width="440" height="440">
+  <img src="/vocalina/lina-singing.webp" alt="Lina, a white paper songbird with a gold beak, singing." width="440" height="440">
   <div><h2>Meet Lina. She listens first.</h2>
     <p>She's a songbird folded out of a lyric sheet, and she's here to remind me of the one rule that made this whole thing work: the sheet is only a plan. Singers skip lines, repeat them and make up new ones. When the sheet and the voice disagree, the voice wins.</p></div>
 </div></section>
 <section class="band t"><div class="v"><h2>How a song gets its words</h2>
   <ol class="three">
-    <li><div class="n"><img src="/lyric-studio/lina-listening.webp" alt="" width="440" height="440"><h3>First, it listens</h3></div><p>It pulls the voice away from the guitars and writes down what was sung. Not what the lyric sheet says. What was sung.</p><span class="ui listen"><img src="/lyric-studio/close-listen.webp" alt="Close-up of the voice as a waveform, with the heard words under it and the lyric line in orange below." width="720" height="490"><i aria-hidden="true"></i></span></li>
-    <li><div class="n"><img src="/lyric-studio/lina-timing.webp" alt="" width="440" height="440"><h3>Then it lines them up</h3></div><p>My lyrics get placed on that voice, word by word. If one feels a hair early, I nudge it.</p><span class="ui time"><img src="/lyric-studio/close-time.webp" alt="Close-up of one lyric line with its start and end times and buttons to split, merge or move it." width="720" height="490"><i aria-hidden="true"></i></span></li>
-    <li><div class="n"><img src="/lyric-studio/lina-done.webp" alt="" width="440" height="440"><h3>Then it's my call</h3></div><p>I press play and watch. Nothing goes on YouTube until I say yes. That part I'm not handing over.</p><span class="ui watch"><img src="/lyric-studio/close-watch.webp" alt="Close-up of an album's track list with a green check beside every approved song." width="720" height="490"><i aria-hidden="true"></i></span></li>
+    <li><div class="n"><img src="/vocalina/lina-listening.webp" alt="" width="440" height="440"><h3>First, it listens</h3></div><p>It pulls the voice away from the guitars and writes down what was sung. Not what the lyric sheet says. What was sung.</p><span class="ui listen"><img src="/vocalina/close-listen.webp" alt="Close-up of the voice as a waveform, with the heard words under it and the lyric line in orange below." width="720" height="490"><i aria-hidden="true"></i></span></li>
+    <li><div class="n"><img src="/vocalina/lina-timing.webp" alt="" width="440" height="440"><h3>Then it lines them up</h3></div><p>My lyrics get placed on that voice, word by word. If one feels a hair early, I nudge it.</p><span class="ui time"><img src="/vocalina/close-time.webp" alt="Close-up of one lyric line with its start and end times and buttons to split, merge or move it." width="720" height="490"><i aria-hidden="true"></i></span></li>
+    <li><div class="n"><img src="/vocalina/lina-done.webp" alt="" width="440" height="440"><h3>Then it's my call</h3></div><p>I press play and watch. Nothing goes on YouTube until I say yes. That part I'm not handing over.</p><span class="ui watch"><img src="/vocalina/close-watch.webp" alt="Close-up of an album's track list with a green check beside every approved song." width="720" height="490"><i aria-hidden="true"></i></span></li>
   </ol></div></section>
 <section class="band t warm"><div class="v out" id="kit">
   <div><h2>One song in, all of this out.</h2>
     <ul class="gets"><li><button type="button" data-k="video"><b>The lyric video</b>The whole song in 4K, over its own artwork.</button></li><li><button type="button" data-k="clip"><b>The vertical clip</b>Starts right on the chorus, because nobody waits around on a phone.</button></li><li><button type="button" data-k="thumb"><b>The thumbnail</b>Made to be read when it's the size of a stamp.</button></li><li><button type="button" data-k="subs"><b>The subtitles</b>For everybody watching with the sound off.</button></li></ul></div>
   <div class="made" role="group" aria-label="Four things made from one song">
-    <video data-k="clip" class="clip" src="/lyric-studio/out-clip.mp4" poster="/lyric-studio/out-clip.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="The vertical clip of Crown of Flame"></video>
-    <video data-k="video" src="/lyric-studio/out-video.mp4" poster="/lyric-studio/out-video.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The Crown of Flame lyric video"></video>
-    <img data-k="thumb" src="/lyric-studio/out-thumbnail.webp" alt="The YouTube thumbnail for Crown of Flame." width="720" height="405" loading="lazy">
+    <video data-k="clip" class="clip" src="/vocalina/out-clip.mp4" poster="/vocalina/out-clip.webp" width="480" height="854" muted loop playsinline preload="none" aria-label="The vertical clip of Crown of Flame"></video>
+    <video data-k="video" src="/vocalina/out-video.mp4" poster="/vocalina/out-video.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The Crown of Flame lyric video"></video>
+    <img data-k="thumb" src="/vocalina/out-thumbnail.webp" alt="The YouTube thumbnail for Crown of Flame." width="720" height="405" loading="lazy">
     <pre data-k="subs"><i>00:01:00,930 --&gt; 00:01:03,830</i>
 I’m The Fire You’ll Never Control
 <i>00:01:03,830 --&gt; 00:01:08,410</i>
@@ -126,7 +126,7 @@ Crown Of Flame I Take My Reign</pre></div>
   <p>All the heavy lifting happens on my Mac: pulling out the voice, hearing the words, timing them and drawing the video.</p>
   <dl class="stack"><div><dt>The app</dt><dd><b>Swift and WebKit</b>A real Mac app, with its own window.</dd></div><div><dt>The screens</dt><dd><b>Plain JavaScript</b>No framework. I like it simple.</dd></div><div><dt>The brain</dt><dd><b>Python</b>Runs the timing, the checks and the release.</dd></div><div><dt>The ears</dt><dd><b>Demucs and Cohere Transcribe 2</b>One pulls out the voice, one writes down the words. Whisper is the backup.</dd></div><div><dt>The picture</dt><dd><b>ffmpeg and libass</b>Every video drawn in 4K.</dd></div><div><dt>The safety net</dt><dd><b>2,347 automated tests</b>They run before any change is saved.</dd></div></dl>
   <p class="dim">I built it with Claude Code and made the artwork and Lina with Codex. It started on September 6, 2026, as Lyric Studio. It isn't for sale. It's just what I use. With my permission, it publishes to my own channels through the YouTube Data API.</p></div></section>
-<dialog id="tour" aria-label="The app in 21 seconds"><div><span>Vocalina in 21 seconds (no sound)</span><button class="btn" type="button" id="shut">Close</button></div><video src="/lyric-studio/vocalina-tour.mp4" poster="/lyric-studio/vocalina-player.jpg" width="1280" height="800" muted playsinline controls preload="none"></video></dialog>
+<dialog id="tour" aria-label="The app in 21 seconds"><div><span>Vocalina in 21 seconds (no sound)</span><button class="btn" type="button" id="shut">Close</button></div><video src="/vocalina/vocalina-tour.mp4" poster="/vocalina/vocalina-player.jpg" width="1280" height="800" muted playsinline controls preload="none"></video></dialog>
 </main>
 <footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
 <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
@@ -145,7 +145,7 @@ Crown Of Flame I Take My Reign</pre></div>
   function run(v) { const was = on && seen; on = v; hold.textContent = v ? 'Pause' : 'Play'; if (!was && on && seen) next(); }
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && on) next(); }).observe(sung);
   // The sound: the same seconds of the real song. The words follow the audio clock, never a second timer.
-  song.preload = 'none'; song.src = '/lyric-studio/crown-of-flame-excerpt.mp3';
+  song.preload = 'none'; song.src = '/vocalina/crown-of-flame-excerpt.mp3';
   function sings(v) { document.body.classList.toggle('singing', v); lina.src = lina.src.replace(/lina-\w+/, v ? 'lina-singing' : 'lina-listening'); loud.textContent = v ? 'Stop the music' : 'Play it with sound'; }
   loud.onclick = () => { if (!song.paused) { song.pause(); return; } held = false; song.currentTime = 0; at = 0; song.play().then(() => run(true)).catch(() => sings(false)); };
   song.onplay = () => sings(true); song.onpause = () => { sings(false); if (still) run(false); }; song.onended = () => { at = 0; sings(false); };
