@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 NAV = [("/", "Home"), ("/vocalina/", "Vocalina"), ("/quillby/", "Quillby"), ("/steelcut/", "SteelCut"), ("/ferry/", "Ferry"),
        ("/ripcord/", "Ripcord"), ("/porchlight/", "Porchlight")]
 # Pages drawn as one file each in tools/pages/; only the menu is shared with them.
-WHOLE = {"home": "/", "vocalina": "/vocalina/", "quillby": "/quillby/", "ferry": "/ferry/", "ripcord": "/ripcord/", "porchlight": "/porchlight/"}
+WHOLE = {"home": "/", "vocalina": "/vocalina/", "quillby": "/quillby/", "steelcut": "/steelcut/", "ferry": "/ferry/", "ripcord": "/ripcord/", "porchlight": "/porchlight/"}
 
 
 def head(title, desc, path, extra_head=""):
@@ -47,47 +47,6 @@ FOOT = """<footer class="foot"><span>shellborne.dev, built and used by Anouar Be
 </body></html>
 """
 
-
-def page(path, title, desc, body, app=None, extra_head="", extra_foot="", page_id=None):
-    attrs = ""
-    if app:
-        attrs += f' data-app="{app}"'
-    if page_id:
-        attrs += f' data-page="{page_id}"'
-    foot = FOOT.replace("</body>", f"{extra_foot}</body>") if extra_foot else FOOT
-    return head(title, desc, path, extra_head) + f"\n<body{attrs}>\n" + bar(path) + "\n<main>\n" + body + "\n</main>\n" + foot
-
-
-STEEL = """<section class="band">
-  <div class="apphead"><div><p class="stage">steelcut, in development</p><h1>steel<span class="r">cut</span></h1></div>
-  <div><p class="lead">A podcast and video studio for one Mac, with its build journal here.</p>
-  <p class="dim">By Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>.</p></div></div>
-</section>
-<section class="band">
-  <h2>Why it exists</h2>
-  <ul>
-    <li>I host a show recorded over Zoom, and I wanted the editing, clips, captions and graphics done in one app on my own Mac.</li>
-    <li>SteelCut takes a recording and hands back the finished episode, its clips and captions, rendered on my own Mac, with nothing uploaded on the way.</li>
-    <li>One rule runs through it: the AI proposes, the host decides. Every proposed cut and clip waits for the host to accept it.</li>
-  </ul>
-</section>
-<section class="band">
-  <h2>Build journal</h2>
-  <p class="dim">Newest first. The titles get rougher the further back you go.</p>
-  <div class="journal">
-    <article class="entry"><time datetime="2026-12-12">2026-12-12</time><div><h3>Trying to break it</h3><ul>
-      <li>Three separate AI reviews of the whole app: one for security holes, one for bugs no test covered, one for code to cut. Every fix shipped with a test shown failing without it.</li>
-      <li>The assistant built into the app reads words other people wrote, so it now runs in a sandbox: no network for its commands, no writes outside the library, raw recordings untouchable. Each of those was measured, not assumed.</li>
-      <li>One reviewer's suggested fix would have switched a protection off. Measuring it is what caught that.</li></ul></div></article>
-    <article class="entry s20"><time datetime="2026-12-11">2026-12-11</time><div><h3>Every step a command first</h3><ul>
-      <li>Import, transcription on the Mac's Neural Engine, audio cleanup, cut proposals, a 4K render, a quality check, clips and a guest kit each became a tested command before any screen existed.</li>
-      <li>Then the app around them: one stage per step, from the source tracks to delivery, with keyboard keys for the decisions a host makes most.</li></ul></div></article>
-    <article class="entry s50" id="separate-tracks"><time datetime="2026-12-10">2026-12-10</time><div><h3>A separate track for every voice</h3><ul>
-      <li>The repository started, and a real test call went through Zoom with a separate audio track for each person.</li>
-      <li>Separate tracks are what make editing by text possible: every word knows who said it and when.</li></ul></div></article>
-  </div>
-  <p class="dim">New entries as the work ships. Screenshots will come from a demo episode, never from a guest's recording.</p>
-</section>"""
 
 PRIVACY = """<h1>Privacy policy</h1>
 <p class="dim">Applies to shellborne.dev and the tools listed on it. Last updated December 12, 2026.</p>
@@ -132,7 +91,6 @@ def whole(name, path):
 def main():
     pages = {f"{path.strip('/')}/index.html".lstrip("/"): whole(name, path) for name, path in WHOLE.items()}
     pages |= {
-        "steelcut/index.html": page("/steelcut/", "SteelCut", "SteelCut build journal: a podcast and video studio for one Mac.", STEEL, app="steelcut"),
         "privacy/index.html": legal("/privacy/", "Privacy policy"),
         "terms/index.html": legal("/terms/", "Terms of service"),
     }

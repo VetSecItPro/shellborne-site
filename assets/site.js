@@ -18,6 +18,20 @@
     });
   }, { passive: true });
 
+  // The phone menu is a strip that scrolls. It stays where it was left from page to page, and only moves
+  // when the current page's name would be out of sight.
+  const strip = document.querySelector(".bar nav");
+  if (strip) {
+    const store = v => { try { if (v === undefined) return sessionStorage.getItem("menu"); sessionStorage.setItem("menu", v); } catch { return null; } };
+    strip.scrollLeft = Number(store()) || 0;
+    const here = strip.querySelector("[aria-current]");
+    if (here) {
+      const a = here.getBoundingClientRect(), b = strip.getBoundingClientRect();
+      if (a.left + a.width / 2 < b.left || a.left + a.width / 2 > b.right) strip.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
+    }
+    addEventListener("pagehide", () => store(strip.scrollLeft));
+  }
+
   const seams = [];
   for (const seam of document.querySelectorAll(".seam")) {
     const grip = seam.querySelector(".grip");
@@ -86,7 +100,4 @@
     res.addEventListener("input", show); show();
   }
 
-  // On phones the menu slides sideways: start it at the current page.
-  const here = document.querySelector(".bar nav [aria-current]");
-  if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
 }
