@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry · shellborne</title>
+<meta name="description" content="An email app for Mac and iPhone that brings every inbox to one dock. Clear the harbor and watch the sun come up.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="Ferry · shellborne">
+<meta property="og:description" content="An email app for Mac and iPhone that brings every inbox to one dock. Clear the harbor and watch the sun come up.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/ferry/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Shared Shellborne page pieces, from the Vocalina page. */
+.v{width:min(1160px,100%);margin-inline:auto}
+.bar,.foot{padding-inline:max(var(--gut),calc((100% - 1160px)/2))}
+.band.t{padding-block:clamp(32px,4vw,56px)}
+.v h2{font-size:clamp(28px,3vw,38px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 52px;align-items:center}
+.top h1{font-size:clamp(40px,4.9vw,64px);line-height:1;margin-bottom:16px;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:400 30px/1 var(--serif)}.brand img{width:44px;height:44px}.brand .r{font-family:var(--raw)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0;max-width:none}a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.main{background:var(--wine);border-color:var(--wine);color:#F7EFE6}.btn.main:hover{background:#95293f}
+.v h2{text-wrap:balance}.v>p{max-width:86ch}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 52px;align-items:center}
+.stack{margin:18px 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}.stack dt{font-size:14px;color:var(--accent)}.stack dd{margin:2px 0 0;font-size:15px;color:var(--ash)}.stack b{display:block;font:400 22px/1.2 var(--serif);color:var(--bone);margin-bottom:3px}
+.top .lead{font-size:18px;max-width:46ch}
+.facts{list-style:none;padding:0;margin:20px 0 22px;display:flex;gap:26px;flex-wrap:wrap}
+.facts li{margin:0;color:var(--ash);font-size:14px}.facts b{display:block;font:400 30px/1.1 var(--serif);color:var(--bone)}
+.btn{font:600 15px var(--sans);min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--hull);color:var(--bone);cursor:pointer}.btn:hover{background:var(--raised)}
+.three{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.three li{margin:0}.three .n{display:flex;align-items:center;gap:12px;margin-bottom:6px}.three .n img{width:52px;height:52px;border-radius:50%}
+.three h3{margin:0;font-size:25px}.three p{font-size:16px;min-height:4.8em;margin:0 0 14px}
+.idea{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 44px;align-items:center}.idea img{width:200px;height:200px;border-radius:14px}
+/* Motion. One idea runs through the page: things light up when their turn comes, the way the words do. */
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.sing .w{display:inline-block;color:transparent;--p:0%;background:linear-gradient(90deg,var(--bone) var(--p),#75675F var(--p));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em;margin-bottom:-.12em;transition:--p 300ms linear calc(var(--n)*170ms)}.sing.lit .w{--p:100%}
+.hero{background:linear-gradient(100deg,#110D0C 30%,#2a1410)}.hero figcaption{color:#cbbdb0}.warm{background:linear-gradient(180deg,#1d1210,#110D0C)}.wine{background:linear-gradient(120deg,#3b1420,#1f0f14)}
+.btn{transition:transform 180ms cubic-bezier(.2,.75,.25,1),background 180ms}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.main{background:linear-gradient(100deg,#A8344F,#C2461F);border-color:transparent;color:#fff}.btn.main:hover{background:linear-gradient(100deg,#b93b58,#c94a21)}
+.act a.btn{padding:12px 22px;gap:12px;border-color:transparent}.act a.btn b{font:400 24px/1 var(--serif)}
+.ui{position:relative;display:block;max-width:360px;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:transform 180ms cubic-bezier(.2,.75,.25,1),border-color 180ms}.ui img{display:block;width:100%;height:auto}
+.three li:hover .ui{transform:translateY(-6px);border-color:var(--accent)}.three .n img{transition:transform 300ms cubic-bezier(.16,1,.3,1)}.three li:hover .n img{transform:rotate(-10deg) scale(1.14)}
+.ui i{position:absolute;opacity:0;pointer-events:none}.ui.listen i{top:0;bottom:0;left:0;width:2px;background:#fff}.ui.time i{left:12%;top:40.5%;width:16%;height:10.5%;border:2px solid var(--brass);border-radius:6px}.ui.watch i{left:3%;right:3%;top:66%;height:21.5%;border:2px solid #7fc28f;border-radius:8px}
+.feat,.oops{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}.feat li,.oops li{margin:0}.feat h3{margin:0 0 6px;font-size:24px}.feat p,.oops p{margin:0;font-size:16px;color:var(--ash)}
+.feat li{position:relative;padding-top:16px;border-top:2px solid var(--line)}.feat li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),var(--brass));transform:scaleX(0);transform-origin:left;transition:transform 520ms cubic-bezier(.16,1,.3,1)}.feat li:hover::before{transform:none}
+.oops .q{font:italic 400 19px/1.3 var(--serif);color:#F0A9B6}.oops h3{margin:6px 0 10px;font-size:26px;line-height:1.12}.oops p:last-child{color:#d3c3b8}
+.idea img{transition:transform 440ms cubic-bezier(.16,1,.3,1)}.idea:hover img{transform:rotate(-4deg) scale(1.05)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* The moment that started it, and the care that went in: shared by the app pages. */
+.moment{padding-block:clamp(56px,10vh,120px)}.moment .v p{font:400 clamp(27px,3.7vw,48px)/1.2 var(--serif);max-width:24em;margin:0 0 .7em}.moment .v .end{margin:0}.moment p span{color:#94887e;transition:color 260ms}.moment p span.on{color:var(--bone)}.moment .end span.on{color:var(--accent)}.moment .end{margin:0}
+.dock2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.did{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;max-width:58ch}.did li{margin:0;padding-left:34px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);rotate:-45deg}
+.panel{border-radius:16px;background:#0f0d0df2;border:1px solid #ffffff24;padding:24px 26px}.panel .big{font:400 clamp(23px,2.3vw,30px)/1.2 var(--serif);min-height:2.4em;margin:0 0 14px;max-width:none}
+@media(max-width:860px){.dock2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}.bar nav::after{content:"";flex:0 0 13%}}
+:root{--accent:#FF8A5B;--teal:#5FC9D6}
+.btn.main{background:#FF8A5B;color:#1d0d06}.btn.main:hover{background:#ffa17b}
+.bar{overflow:visible}.voyage{position:absolute;left:0;right:0;bottom:-9px;height:18px;pointer-events:none}.voyage svg{position:absolute;left:0;bottom:0;width:100%;height:18px}.voyage .hull{position:absolute;left:0;bottom:4px;width:34px;height:32px;will-change:transform}
+.sea{position:relative;overflow:hidden;isolation:isolate;background:#0b1430;padding:clamp(28px,4vw,52px) var(--gut) 0}.sea canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.sea .v{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 56px;align-items:end}.sea .brand{grid-column:1/-1;margin:0}.sea h1{font-size:clamp(42px,5.4vw,74px);line-height:1;margin:0;text-wrap:balance}.sea .lead{margin:0;font-size:18px;max-width:50ch;color:#F3EADF}
+.water{position:relative;height:clamp(380px,50vh,470px);margin-inline:calc(var(--gut)*-1)}
+.mail{position:absolute;left:0;top:0;width:196px;padding:10px 14px 11px 18px;border:0;border-radius:9px;background:#FBF8F2;color:#14242b;text-align:left;font:15px/1.3 var(--sans);cursor:pointer;box-shadow:0 10px 22px #02081a80;will-change:transform}.mail::before{content:"";position:absolute;left:6px;top:9px;bottom:9px;width:5px;border-radius:3px;background:var(--c)}.mail b{display:block;font-size:15px}.mail span{display:block;color:#3d545d}.mail:hover{background:#fff}.mail[hidden]{display:none}
+.helm{position:absolute;left:var(--gut);right:var(--gut);bottom:14px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}.helm p{margin:0;padding:9px 16px;border-radius:8px;background:#071a26e6;color:#F3EADF;font-size:16px;max-width:none}.helm .btn{background:#071a26e6}
+.zero{position:absolute;left:50%;top:4%;width:clamp(170px,19vw,250px);translate:-50% 0;opacity:0;scale:.4;transition:opacity 400ms,scale 700ms cubic-bezier(.16,1,.3,1);pointer-events:none}.zero.up{opacity:1;scale:1}.zero img{display:block;width:100%;height:auto}
+.dock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 56px;align-items:center}.flip{direction:rtl}.flip>*{direction:ltr}
+.inbox{border-radius:14px;background:#0c1d26;border:1px solid #ffffff1c;padding:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.tabs button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;border-radius:22px;border:1px solid #ffffff2b;background:none;color:var(--bone);font:600 15px var(--sans);cursor:pointer}.tabs i{width:11px;height:11px;border-radius:50%;background:var(--c)}.tabs button[aria-pressed=true]{background:#F3EADF;color:#14242b}
+.rows{list-style:none;margin:0;padding:0;max-width:none;position:relative;min-height:372px}.rows li{position:absolute;left:0;right:0;top:0;margin:0;height:56px;padding:7px 14px 7px 20px;border-radius:8px;background:#132a35;transition:transform 520ms cubic-bezier(.16,1,.3,1),opacity 260ms}.rows li::before{content:"";position:absolute;left:7px;top:9px;bottom:9px;width:5px;border-radius:3px;background:var(--c)}.rows b{display:block;font-size:16px;line-height:1.3}.rows span{display:block;font-size:15px;line-height:1.3;color:#b9ccd2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dive{position:relative;border-radius:14px;overflow:hidden;touch-action:pan-x;cursor:ns-resize;user-select:none;--w:80%}.dive>div{padding:24px 26px}.dive .top-side{background:#FBF8F2;color:#14242b}.dive .under{position:absolute;inset:0;background:#0A4A5C;color:#fff}.dive dl{margin:0;display:grid;gap:12px}.dive dl>div{height:78px}.dive dt{font-size:14px;color:#49616a}.under dt{color:#bfe6ec!important}.dive dd{margin:2px 0 0;font:400 23px/1.2 var(--serif)}.dive small{display:block;font:15px/1.3 var(--sans);margin-top:3px}.under dd{color:#FFC3A6}.under small{color:#fff}.level{width:100%;height:44px;accent-color:#FF8A5B;margin:10px 0 0}
+.rope{border-radius:14px;overflow:hidden;background:linear-gradient(#123244 0 58%,#0D6B82 58%);border:1px solid #ffffff1c}.rope svg{display:block;width:100%;height:auto}.rope .cap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px 18px;background:#0c1d26}.rope .cap p{margin:0;max-width:none;flex:1 1 220px}
+.route svg{display:block;width:100%;height:auto;overflow:hidden;border-radius:14px;background:#0c1d26}.route .run{offset-path:var(--d);animation:sail 5s linear infinite}.route .run.b{animation-delay:-2.5s}.route .run.c{animation-direction:reverse}@keyframes sail{to{offset-distance:100%}}.route .cloudy{transition:transform 1900ms cubic-bezier(.5,0,.75,0),opacity 500ms 1500ms;transform-box:fill-box;transform-origin:center}.route.sunk .cloudy{transform:translateY(190px) rotate(24deg);opacity:0}
+.stop .run{animation-play-state:paused}
+.crew{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px 60px;align-items:center}.crew .stage{height:310px;display:grid;place-items:end center}.crew .stage img{max-width:100%;max-height:300px;width:auto;height:auto}.hop{animation:hop 620ms cubic-bezier(.16,1,.3,1)}@keyframes hop{0%{transform:translateY(46px) rotate(-9deg) scale(.86)}55%{transform:translateY(-16px) rotate(4deg)}100%{transform:none}}.moods{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.moods .btn[aria-pressed=true]{background:#FF8A5B;color:#1d0d06;border-color:transparent}.crew blockquote{margin:0;font:400 clamp(24px,2.6vw,34px)/1.2 var(--serif);min-height:2.4em}
+@media(max-width:860px){.sea .v,.dock,.crew{grid-template-columns:minmax(0,1fr)}.flip{direction:ltr}.water{height:520px}.mail{width:158px;padding:8px 10px 9px 16px}.mail,.mail b{font-size:14px}.crew .stage{height:250px}.crew .stage img{max-height:240px}}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:10px}.week span{padding:8px 4px;border-radius:8px;background:#12313d;font-size:14px;line-height:1.25;text-align:center;min-height:62px;display:grid;align-content:center;transition:background-color 200ms}.week span.hit{background:#7a2f1c}.week span.ok{background:#14503f}#mail200{display:block;width:100%;height:150px}@media(max-width:600px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:860px){.top,.out,.three,.desk{grid-template-columns:minmax(0,1fr)!important}.three p{min-height:0}.feat,.oops,.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat,.oops,.stack{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/vocalina/">Vocalina</a><a href="/quillby/">Quillby</a><a href="/steelcut/">SteelCut</a><a href="/ferry/" aria-current="page">Ferry</a><a href="/ripcord/">Ripcord</a><a href="/porchlight/">Porchlight</a></nav></header>
+<main>
+<section class="sea" id="sea"><canvas aria-hidden="true"></canvas><div class="v"><p class="brand"><img src="/ferry/ferry-icon.webp" alt="" width="240" height="240"><span>fer<span class="r">ry</span></span></p>
+  <h1>Clear the harbor. Watch the sun come up.</h1>
+  <p class="lead">I have too many inboxes and not enough patience. So I built Ferry, an email app for my Mac and my iPhone that brings every account to one dock. No ads, no AI reading over my shoulder. Go on, pick up the mail.</p></div>
+  <div class="water" id="water"><div class="zero" id="zero"><img src="/ferry/otter-zero.webp" alt="" width="480" height="385"></div>
+    <div class="helm"><p id="tell" role="status">Five emails in the water. Click one and I'll go get it.</p><button class="btn" type="button" id="refill" hidden>Throw them back in</button><button class="btn" type="button" id="calm" aria-pressed="false">Calm the sea</button></div></div></section>
+<section class="band moment"><div class="v"><p>It's late. I'm looking for one email. I know I read it. I just don't know which of my addresses I read it in.</p><p>So I open a tab. Then another tab. Then the one that signed me out.</p><p class="end">By then I've forgotten what the email was about.</p></div></section>
+<section class="band t" style="background:linear-gradient(120deg,#0b3440,#0c1a22)"><div class="v crew"><div class="stage"><img id="otter" src="/ferry/otter-welcome.webp" alt="The Ferry otter, a sea otter in a teal captain's cap" width="302" height="480"></div>
+  <div><h2>Meet Otis. Otis runs the harbor.</h2><p>Otis lives in the app and turns up when something happens. It's hard to be mad at a lost connection when an otter tells you about it.</p>
+  <div class="moods" id="moods" role="group" aria-label="Pick a moment"></div><blockquote id="says" role="status">“Welcome aboard. Mind the wet floor.”</blockquote><p class="dim">The poses are from the app. The lines are me being silly.</p></div></div></section>
+<section class="band t"><div class="v dock"><div><h2>Every account, one dock</h2>
+  <p>The band has an address. So do the books, and the show. I used to have a tab open for each one, and I'd still answer from the wrong place.</p>
+  <p>Now it's one list. Every account wears its own color, and a reply leaves from the address it came to.</p></div>
+  <div class="inbox"><div class="tabs" id="tabs" role="group" aria-label="Show mail from"></div><ul class="rows" id="rows"></ul></div></div></section>
+<section class="band t warm"><div class="v dock flip"><div><h2>Look under the water</h2>
+  <p>On the surface it's your bank. Underneath it's some guy with a zero where the O should be.</p>
+  <p>Ferry checks who really sent an email, where a link really goes, and what a file really is. Then it says so in plain words, right above the message. Drag the water up and see.</p>
+  <label for="level" class="dim">Water level</label><input class="level" type="range" id="level" min="0" max="100" value="12"></div>
+  <div class="dive" id="dive"><div class="top-side"><dl><div><dt>From</dt><dd>Harbor Bank<small>Your friendly local bank</small></dd></div><div><dt>Subject</dt><dd>Your account is locked<small>Please act within the hour</small></dd></div><div><dt>Button</dt><dd>Unlock my account<small>harborbank.example</small></dd></div><div><dt>Attached</dt><dd>Statement.pdf<small>Just a PDF, honest</small></dd></div></dl></div>
+    <div class="under" aria-label="What is really there"><dl><div><dt>Really from</dt><dd>harb0rbank.example<small>That's a zero. It looks like your bank, but it's a different site.</small></dd></div><div><dt>The sender check</dt><dd>Failed<small>Nobody can prove this came from the bank.</small></dd></div><div><dt>Really goes to</dt><dd>free-boats.example<small>The words say one place, the link goes to another.</small></dd></div><div><dt>Really is</dt><dd>Statement.pdf.exe<small>A program in a PDF costume.</small></dd></div></dl></div></div></div></section>
+<section class="band t"><div class="v dock"><div><h2>Every email leaves on a rope</h2>
+  <p>You know that feeling, one second after you hit Send? I built a rope for it.</p>
+  <p>The email waits on my side for a few seconds, five to thirty, my choice. If I spot the typo, I pull it back in and nobody ever knows.</p></div>
+  <div class="rope" id="rope"><svg viewBox="0 0 640 300" role="img" aria-label="An email on a rope, floating away from a dock"><path id="wave2" fill="#0a5669"/><path d="M0 176h86v14H0zM18 190h10v110H18zM62 190h10v110H62z" fill="#8a5a3c"/><path id="line" fill="none" stroke="#EBDDB5" stroke-width="3"/><g id="env"><rect x="-38" y="-46" width="76" height="50" rx="5" fill="#FBF8F2"/><path d="M-37 -43 0 -14 37 -43" fill="none" stroke="#c9b9a2" stroke-width="3"/><circle cy="-13" r="8" fill="#FF8A5B"/></g><path id="wave1" fill="#0D6B82"/><text id="secs" x="600" y="66" text-anchor="end" font-size="54" fill="#F3EADF" font-family="Redaction,serif"></text></svg>
+    <div class="cap"><p id="ropesay" role="status">“Hi Sam, Friday works. See you at the habor.”</p><button class="btn main" type="button" id="send">Send</button></div></div></div></section>
+<section class="band t" style="background:linear-gradient(180deg,#0c1a22,#110D0C)"><div class="v dock flip"><div><h2>Not now. Try me at high tide.</h2>
+  <p>Some emails are important, just not at eleven at night. I push those back out to sea and tell them when to come home. Until then, I don't see them and I don't think about them.</p>
+  <p class="act needs-js" id="tides" style="margin-bottom:18px"><button class="btn" type="button" data-n="1">Tomorrow morning</button><button class="btn" type="button" data-n="3">Monday</button><button class="btn" type="button" data-n="7">Next week</button></p>
+  <p class="dim">Emails I send can wait too. I write it at midnight, and it leaves at nine like a normal person wrote it.</p></div>
+  <div class="rope tide" id="tide"><svg viewBox="0 0 640 300" role="img" aria-label="An email drifts out to sea while days pass, then comes back"><rect id="tsky" width="640" height="300"/><circle id="tsun" r="24" fill="#FFCE8C"/><circle id="tmoon" r="17" fill="#e8eef5"/><path id="twave2" fill="#0a5669"/><g id="tenv"><rect x="-38" y="-46" width="76" height="50" rx="5" fill="#FBF8F2"/><path d="M-37 -43 0 -14 37 -43" fill="none" stroke="#c9b9a2" stroke-width="3"/><circle cy="-13" r="8" fill="#5FC9D6"/></g><path id="twave1" fill="#0D6B82"/></svg>
+    <div class="cap"><p id="tsay" role="status">From the tax office. It's 11 at night. When should it come back?</p></div></div></div></section>
+<section class="band t wine" style="background:linear-gradient(120deg,#0b3440,#0c1a22)"><div class="v dock flip"><div><h2>Nobody in the middle</h2>
+  <p>Most mail apps I tried wanted my emails to pass through their computers first. I didn't love that.</p>
+  <p>With Ferry, mail goes from Google to my Mac and my iPhone. A small helper on my own Mac does the work a company's server would do. And it won't load those invisible pictures that tell a sender you opened the email.</p>
+  <p class="act needs-js"><button class="btn main" type="button" id="sink">Sink the middleman</button></p></div>
+  <div class="route" id="route"><svg viewBox="0 0 640 380" role="img" aria-label="Mail travels straight between Google and my Mac and iPhone. A boat named Somebody Else's Cloud sits in between, and can be sunk."><path d="M118 172C230 120 380 100 512 100M118 208C230 260 380 280 512 280" fill="none" stroke="#5FC9D6" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <g fill="#FBF8F2"><g class="run" style="--d:path('M118 172C230 120 380 100 512 100')"><rect x="-13" y="-9" width="26" height="18" rx="3"/></g><g class="run b" style="--d:path('M118 208C230 260 380 280 512 280')"><rect x="-13" y="-9" width="26" height="18" rx="3"/></g><g class="run c" style="--d:path('M118 172C230 120 380 100 512 100')"><rect x="-13" y="-9" width="26" height="18" rx="3" fill="#FF8A5B"/></g></g>
+    <g font-family="Schibsted Grotesk,sans-serif" font-size="20" font-weight="600" fill="#F3EADF" text-anchor="middle"><circle cx="82" cy="190" r="54" fill="#12313d" stroke="#5FC9D6" stroke-width="3"/><text x="82" y="197">Google</text><rect x="498" y="58" width="118" height="84" rx="9" fill="#12313d" stroke="#FF8A5B" stroke-width="3"/><text x="557" y="107">My Mac</text><rect x="516" y="226" width="82" height="118" rx="14" fill="#12313d" stroke="#FF8A5B" stroke-width="3"/><text x="557" y="281">My</text><text x="557" y="305">iPhone</text>
+    <g class="cloudy"><path d="M206 214h216l-30 42H236z" fill="#7a2434"/><path d="M262 210c-26 0-30-34-4-38 0-30 42-38 54-14 24-12 46 8 40 26 22 4 18 26-2 26z" fill="#cfd8dc"/><text x="314" y="238" font-size="15">Somebody Else's Cloud</text></g></g></svg></div></div></section>
+<section class="band t warm"><div class="v"><h2>Small things that save my day</h2>
+  <ul class="feat"><li><h3>“See attached.” Attached what?</h3><p>If I write “attached” and forget the file, it stops me before I look silly.</p></li><li><h3>Did they ever write back?</h3><p>I pick a day. If there's no answer by then, the email floats back up.</p></li><li><h3>Only some people may ring</h3><p>My people get a sound. Everyone else can wait for the summary.</p></li><li><h3>Yes, no, maybe</h3><p>Invites show the time and the place, and I answer right there.</p></li><li><h3>One click and I'm out</h3><p>Unsubscribe, right above the newsletter. It offers to clear out the old ones too.</p></li><li><h3>It finds it on a plane</h3><p>Search runs on the Mac, so it works with no internet at all.</p></li><li><h3>Too big to mail? Fine</h3><p>A giant file goes up to my Google Drive, and the link goes in the email.</p></li><li><h3>Inbox at a glance</h3><p>A widget on the phone, a small envelope in the Mac's menu bar. I peek and move on.</p></li><li><h3>Command-K</h3><p>I type a few letters of whatever I want to do, and it teaches me the shortcut on the way.</p></li></ul></div></section>
+<section class="band t care"><div class="v dock2"><div><h2>I gave it the worst week I could think of</h2><p>Lost mail is the one thing I couldn't live with. So before I trusted Ferry with mine, I faked a whole week and made everything go wrong in it.</p><ul class="did"><li>The full plan was on paper before the first line of code.</li><li>Otis sat for six portraits, two tries each. I'm picky.</li><li>One day I went through the whole app looking for trouble. I found 53 things. Then I fixed 53 things.</li></ul></div><div class="panel"><p class="big" id="weeksay" role="status">200 emails to snooze and send. Seven days. Good luck.</p><div class="week" id="week"></div><canvas id="mail200" aria-hidden="true"></canvas><p class="act needs-js"><button class="btn main" type="button" id="badweek">Start the bad week</button></p></div></div></section>
+<section class="band t"><div class="v"><h2>What's below deck</h2>
+  <dl class="stack"><div><dt>The boat</dt><dd><b>Swift and SwiftUI</b>A real Mac app and a real iPhone app. Not a website in a box.</dd></div><div><dt>The route</dt><dd><b>Straight to Gmail</b>Real labels, real search, for Gmail and Google Workspace.</dd></div><div><dt>The logbook</dt><dd><b>SQLite, on my Mac</b>That's why search answers while I'm still typing.</dd></div><div><dt>The night shift</dt><dd><b>A helper on my own Mac</b>It snoozes, sends and watches for mail while Ferry is closed.</dd></div><div><dt>The shipyard</dt><dd><b>Claude Code and Codex</b>They typed a lot of it. I steered.</dd></div><div><dt>The sea trials</dt><dd><b>Over 1,200 tests</b>All on made-up mail.</dd></div></dl>
+  <p class="dim">Started November 20, 2026. I built it for myself. The emails on this page are made up. The bank isn't real either.</p></div></section>
+</main>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script>
+{
+  // Headings light up word by word, once, when they come into view.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!calm) {
+    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); eye.unobserve(e.target); } }), { threshold: .9 });
+    document.querySelectorAll('main h1,main h2').forEach(h => { h.replaceChildren(...h.textContent.split(' ').flatMap((w, n) => { const x = document.createElement('span'); x.className = 'w'; x.style.setProperty('--n', n); x.textContent = w; return n ? [' ', x] : [x]; })); h.classList.add('sing'); eye.observe(h); });
+  }
+  // Less motion switched on or off while the page is open: start over in the right mode.
+  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', () => location.reload());
+  const here = document.querySelector('.bar nav [aria-current]'); if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
+  // The opening story lights up as you scroll through it.
+  const told = [...document.querySelectorAll('.moment')].map(m => [m, [...m.querySelectorAll('p')].flatMap(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...p.children]; })]);
+  const tell = () => told.forEach(([m, ws]) => { const r = m.getBoundingClientRect(), k = calm ? 1 : (innerHeight * .82 - r.top) / (r.height * .8 + innerHeight * .12); ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < k)); });
+  addEventListener('scroll', tell, { passive: true }); tell();
+
+}
+</script>
+<script src="/ferry/ferry.js"></script>
+<script src="/assets/site.js"></script>
+</body></html>

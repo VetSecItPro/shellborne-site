@@ -19,7 +19,6 @@
   --gut:max(4vw,16px)}
 [data-app=steelcut]{--accent:var(--brass)}
 [data-app=lab]{--accent:var(--celadon)}
-[data-app=novel-studio]{--accent:var(--champagne)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--shell);color:var(--bone);font:17px/1.6 var(--sans);overflow-x:clip}
@@ -162,3 +161,5 @@ main.legal h2{font-size:clamp(24px,2.6vw,32px);margin:28px 0 8px}
 .path{margin:16px 0}
 .path .chip{cursor:default;display:inline-flex;align-items:center}
 .shots+p{margin:22px 0 0;font-size:15px}
+/* Phones: the menu is one row that slides sideways and starts at the current page (site.js). */
+@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}.bar nav::after{content:"";flex:0 0 13%}}

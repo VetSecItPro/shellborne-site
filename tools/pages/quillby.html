@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillby · shellborne</title>
+<meta name="description" content="The Mac app I built to write my novels in: every book, every chapter and an AI that has to ask first.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="Quillby · shellborne">
+<meta property="og:description" content="The Mac app I built to write my novels in: every book, every chapter and an AI that has to ask first.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/quillby/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Shared Shellborne page pieces, from the Vocalina page. */
+.v{width:min(1160px,100%);margin-inline:auto}
+.bar,.foot{padding-inline:max(var(--gut),calc((100% - 1160px)/2))}
+.band.t{padding-block:clamp(32px,4vw,56px)}
+.v h2{font-size:clamp(28px,3vw,38px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 52px;align-items:center}
+.top h1{font-size:clamp(40px,4.9vw,64px);line-height:1;margin-bottom:16px;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:400 30px/1 var(--serif)}.brand img{width:44px;height:44px}.brand .r{font-family:var(--raw)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0;max-width:none}a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.main{background:var(--wine);border-color:var(--wine);color:#F7EFE6}.btn.main:hover{background:#95293f}
+.v h2{text-wrap:balance}.v>p{max-width:86ch}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 52px;align-items:center}
+.stack{margin:18px 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}.stack dt{font-size:14px;color:var(--accent)}.stack dd{margin:2px 0 0;font-size:15px;color:var(--ash)}.stack b{display:block;font:400 22px/1.2 var(--serif);color:var(--bone);margin-bottom:3px}
+.top .lead{font-size:18px;max-width:46ch}
+.facts{list-style:none;padding:0;margin:20px 0 22px;display:flex;gap:26px;flex-wrap:wrap}
+.facts li{margin:0;color:var(--ash);font-size:14px}.facts b{display:block;font:400 30px/1.1 var(--serif);color:var(--bone)}
+.btn{font:600 15px var(--sans);min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--hull);color:var(--bone);cursor:pointer}.btn:hover{background:var(--raised)}
+.three{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.three li{margin:0}.three .n{display:flex;align-items:center;gap:12px;margin-bottom:6px}.three .n img{width:52px;height:52px;border-radius:50%}
+.three h3{margin:0;font-size:25px}.three p{font-size:16px;min-height:4.8em;margin:0 0 14px}
+.idea{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 44px;align-items:center}.idea img{width:200px;height:200px;border-radius:14px}
+/* Motion. One idea runs through the page: things light up when their turn comes, the way the words do. */
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.sing .w{display:inline-block;color:transparent;--p:0%;background:linear-gradient(90deg,var(--bone) var(--p),#75675F var(--p));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em;margin-bottom:-.12em;transition:--p 300ms linear calc(var(--n)*170ms)}.sing.lit .w{--p:100%}
+.hero{background:linear-gradient(100deg,#110D0C 30%,#2a1410)}.hero figcaption{color:#cbbdb0}.warm{background:linear-gradient(180deg,#1d1210,#110D0C)}.wine{background:linear-gradient(120deg,#3b1420,#1f0f14)}
+.btn{transition:transform 180ms cubic-bezier(.2,.75,.25,1),background 180ms}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.main{background:linear-gradient(100deg,#A8344F,#C2461F);border-color:transparent;color:#fff}.btn.main:hover{background:linear-gradient(100deg,#b93b58,#c94a21)}
+.act a.btn{padding:12px 22px;gap:12px;border-color:transparent}.act a.btn b{font:400 24px/1 var(--serif)}
+.ui{position:relative;display:block;max-width:360px;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:transform 180ms cubic-bezier(.2,.75,.25,1),border-color 180ms}.ui img{display:block;width:100%;height:auto}
+.three li:hover .ui{transform:translateY(-6px);border-color:var(--accent)}.three .n img{transition:transform 300ms cubic-bezier(.16,1,.3,1)}.three li:hover .n img{transform:rotate(-10deg) scale(1.14)}
+.ui i{position:absolute;opacity:0;pointer-events:none}.ui.listen i{top:0;bottom:0;left:0;width:2px;background:#fff}.ui.time i{left:12%;top:40.5%;width:16%;height:10.5%;border:2px solid var(--brass);border-radius:6px}.ui.watch i{left:3%;right:3%;top:66%;height:21.5%;border:2px solid #7fc28f;border-radius:8px}
+.feat,.oops{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}.feat li,.oops li{margin:0}.feat h3{margin:0 0 6px;font-size:24px}.feat p,.oops p{margin:0;font-size:16px;color:var(--ash)}
+.feat li{position:relative;padding-top:16px;border-top:2px solid var(--line)}.feat li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),var(--brass));transform:scaleX(0);transform-origin:left;transition:transform 520ms cubic-bezier(.16,1,.3,1)}.feat li:hover::before{transform:none}
+.oops .q{font:italic 400 19px/1.3 var(--serif);color:#F0A9B6}.oops h3{margin:6px 0 10px;font-size:26px;line-height:1.12}.oops p:last-child{color:#d3c3b8}
+.idea img{transition:transform 440ms cubic-bezier(.16,1,.3,1)}.idea:hover img{transform:rotate(-4deg) scale(1.05)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* The moment that started it, and the care that went in: shared by the app pages. */
+.moment{padding-block:clamp(56px,10vh,120px)}.moment .v p{font:400 clamp(27px,3.7vw,48px)/1.2 var(--serif);max-width:24em;margin:0 0 .7em}.moment .v .end{margin:0}.moment p span{color:#94887e;transition:color 260ms}.moment p span.on{color:var(--bone)}.moment .end span.on{color:var(--accent)}.moment .end{margin:0}
+.dock2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.did{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;max-width:58ch}.did li{margin:0;padding-left:34px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);rotate:-45deg}
+.panel{border-radius:16px;background:#0f0d0df2;border:1px solid #ffffff24;padding:24px 26px}.panel .big{font:400 clamp(23px,2.3vw,30px)/1.2 var(--serif);min-height:2.4em;margin:0 0 14px;max-width:none}
+@media(max-width:860px){.dock2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}.bar nav::after{content:"";flex:0 0 13%}}
+:root{--accent:#EBDDB5}
+.hero{background:linear-gradient(100deg,#110D0C 30%,#2b1216)}.btn.main{background:linear-gradient(100deg,#EBDDB5,#D8A85A);color:#24170a}.btn.main:hover{background:linear-gradient(100deg,#f3e8c8,#e2b56b)}
+.leaf{margin:0;background:#12100d;border:1px solid var(--line);border-radius:12px;padding:26px clamp(18px,3vw,40px) 22px;transition:background-color 440ms}.leaf .t{font:400 clamp(20px,2.3vw,28px)/1.1 var(--serif);letter-spacing:.2em;text-align:center;color:#d9c9a4;margin:0 0 4px;text-transform:uppercase;max-width:none}.leaf .c{text-align:center;color:#C9A45C;font:400 18px var(--serif);margin:0 0 16px;max-width:none}
+.leaf button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 0;margin:0;cursor:pointer;font:400 17px/1.62 var(--serif);color:#cfc3b0;transition:color 260ms}.leaf.lamp{background:#1d1710}.leaf.lamp button{color:#8d8173}.leaf.lamp button.on{color:#fff6e0}
+.leaf + figcaption{margin-top:10px;font-size:14px;color:#cbbdb0}
+.desk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 52px;align-items:center}
+.edit{border:1px solid var(--line);border-radius:12px;background:#0e0b0a;padding:22px 24px}.edit p{max-width:none;margin:0;font:400 19px/1.6 var(--serif)}.edit .was{color:#b9958f;text-decoration:line-through;text-decoration-color:#b0505f}.edit .now{color:#bfe0c6;margin-top:10px}.edit .act{margin-top:16px}.edit [hidden]{display:none}
+.edit .say{font:15px/1.5 var(--sans);color:var(--ash);margin-top:14px;min-height:3em}.btn.keep{background:#1f5b3a;border-color:transparent;color:#fff}.btn.keep:hover{background:#26704a}.btn.back{background:#7a2434;border-color:transparent;color:#fff}.btn.back:hover{background:#8f2b3e}
+.shots{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.shelf{list-style:none;padding:0 0 12px;margin:112px 0 0;max-width:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;border-bottom:10px solid #4a2a1c}.shelf li{margin:0}
+.bk{position:relative;display:block;transition:transform 260ms cubic-bezier(.16,1,.3,1),opacity 260ms}.bk img{display:block;width:100%;height:auto;border-radius:3px 5px 5px 3px;box-shadow:0 6px 14px #0009}.shelf:has(.bk:is(:hover,:focus-visible)) .bk:not(:hover,:focus-visible){opacity:.45}.shelf .bk:is(:hover,:focus-visible){opacity:1;transform:translateY(-16px) rotate(-1.5deg) scale(1.08);z-index:2}
+.tip{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 6px;width:max-content;max-width:200px;padding:9px 13px;border-radius:8px;background:var(--bone);color:#4a3f3a;font:13px/1.4 var(--sans);text-align:center;opacity:0;pointer-events:none;transition:opacity 180ms,translate 180ms}.tip b{display:block;font:400 18px/1.15 var(--serif);color:#110D0C}.bk:is(:hover,:focus-visible) .tip{opacity:1;translate:-50% 0}.shelf li:first-child .tip{left:0;translate:0 0}.shelf li:last-child .tip{left:auto;right:0;translate:0 0}
+
+.case{border:1px solid var(--line);border-radius:14px;background:#15100e;padding:24px 26px}.case .ask{font:400 clamp(22px,2.2vw,28px)/1.25 var(--serif);margin:0 0 16px;max-width:none;color:#fff6e0}.case ol{list-style:none;margin:0;padding:0;max-width:none;display:grid;gap:10px}.case li{margin:0;padding:12px 16px;border-radius:8px;background:#211915;font:400 18px/1.5 var(--serif)}.case li b{display:block;font:600 13px var(--sans);color:#D8B26A;margin-bottom:2px}.case .say{font:15px/1.5 var(--sans);color:var(--ash);margin:14px 0 0;min-height:3em;max-width:none}.case .n{font:14px var(--sans);color:var(--ash);margin:0 0 8px;max-width:none}
+.map{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 44px;align-items:center;margin-top:24px}.plot{border:1px solid var(--line);border-radius:14px;background:#0e0b0a;padding:18px 20px}.plot svg{display:block;width:100%;height:auto}.plot .key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 6px;font:14px var(--sans);color:#cbbdb0;max-width:none}.plot .key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:7px;vertical-align:middle;background:var(--c)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.cols button{border:1px solid var(--line);background:#1a1411;color:var(--bone);border-radius:9px;padding:10px 8px;font:600 15px/1.25 var(--sans);cursor:pointer;transition:background-color 180ms,border-color 180ms}.cols button small{display:block;font:13px var(--sans);color:#cbbdb0}.cols button[aria-pressed=true]{border-color:#D8B26A;background:#33260f}
+.plot .band-on{fill:#D8B26A;opacity:.16;transition:x 260ms cubic-bezier(.16,1,.3,1)}.beat{min-height:12.5em}.beat h3{margin:0 0 8px;font:400 28px/1.1 var(--serif)}.beat blockquote{margin:12px 0 0;padding:12px 16px;border-radius:8px;background:#211915;font:400 19px/1.45 var(--serif)}
+.pitch{list-style:none;margin:24px 0 0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pitch li{margin:0}.pitch button{width:100%;height:100%;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:20px 22px;color:var(--bone);background:var(--bg);font:16px/1.5 var(--sans);transition:transform 260ms cubic-bezier(.16,1,.3,1),border-color 180ms}.pitch button:is(:hover,:focus-visible){transform:translateY(-6px);border-color:#EBDDB5}.pitch button[aria-pressed=true]{border-color:#D8A85A;box-shadow:inset 0 0 0 2px #D8A85A}.pitch b{display:block;font:400 30px/1.1 var(--serif);margin-bottom:8px}.pitch span{display:block}.pitch .cost{color:#F0A9B6;margin-top:8px}
+.paper{position:relative;border-radius:10px;overflow:hidden;background:#1d1710;padding:14px 18px}.paper label{font-size:14px}.paper textarea{display:block;width:100%;border:0;background:none;color:#fff6e0;font:400 20px/1.5 var(--serif);resize:none;padding:6px 0}.paper .black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}.paper.off .black{opacity:1}
+main{position:relative;overflow-x:clip}main>.band>.v{position:relative;z-index:1}#ink{position:absolute;left:0;top:0;pointer-events:none;z-index:0}#ink path{fill:none;stroke:#D8A85A;stroke-width:2.5;stroke-linecap:round;opacity:.75}#nib{position:absolute;left:0;top:0;width:58px;height:58px;margin:-56px 0 0 -4px;pointer-events:none;z-index:0;will-change:transform}@media(max-width:700px){#nib{width:26px;height:26px;margin:-25px 0 0 -2px}}
+.plot path.draw{stroke-dashoffset:var(--o,0);transition:stroke-dashoffset 1800ms cubic-bezier(.4,0,.2,1)}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.map,.pitch{grid-template-columns:minmax(0,1fr)}.beat{min-height:0}}
+@media(max-width:860px){.shelf{margin-top:26px;grid-template-columns:repeat(4,minmax(0,1fr))}.tip{display:none}}
+@media(max-width:860px){.top,.out,.three,.desk{grid-template-columns:minmax(0,1fr)!important}.three p{min-height:0}.feat,.oops,.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat,.oops,.stack{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/vocalina/">Vocalina</a><a href="/quillby/" aria-current="page">Quillby</a><a href="/steelcut/">SteelCut</a><a href="/ferry/">Ferry</a><a href="/ripcord/">Ripcord</a><a href="/porchlight/">Porchlight</a></nav></header>
+<main>
+<section class="band t hero"><div class="v top">
+  <div><p class="brand"><img src="/quillby/quillby-icon.webp" alt="" width="240" height="240" style="border-radius:10px"><span>quill<span class="r">by</span></span></p>
+    <h1>My books needed a better desk.</h1>
+    <p class="lead">I write novels with AI agents beside me, and for a while my desk was a terminal and a pile of folders. So I built Quillby. All 29 books, every chapter and the AI, in one quiet Mac window. My iPhone and iPad get a reader to match.</p>
+    <p class="act needs-js"><button class="btn main" type="button" id="lamp" aria-pressed="false">Turn on the lamp</button></p></div>
+  <figure style="margin:0"><div class="leaf" id="leaf"><p class="t">The Reckoner</p><p class="c">Within Range</p><button type="button">The man across the table had been lying to me for going on an hour, and he was good at it. Good enough that I let him keep going, because there's a particular pleasure in watching a craftsman work, even when the craft is aimed at you.</button><button type="button">His name was Cade Prewitt. He owned nineteen HVAC-and-plumbing shops across three states, he wore a sport coat that had been bought for a thinner man, and he wanted Meridian Hollis to pay him eleven times what his shops threw off in a year, a number he was calling twelve point four million dollars. To get to twelve point four he'd done what everybody does. He'd taken what the shops actually earned and dressed it up for church.</button></div>
+    <figcaption>The real first page of my novel <em>The Reckoner</em>. The lamp is focus mode: the paragraph you're on stays bright and the rest steps back.</figcaption></figure>
+</div></section>
+<section class="band moment"><div class="v"><p>Chapter 31. She's standing at the door with a key in her hand, and I stop typing. Did I ever give her a key?</p><p>It's in there somewhere. One of 246 chapters, in one of too many folders, in a window I closed an hour ago.</p><p class="end">By the time I find the key, I've lost the scene.</p></div></section>
+<section class="band t"><div class="v desk">
+  <div><h2>The AI suggests. I decide.</h2>
+    <p>It can rewrite any chapter I let it near. But every change shows up on the page with two buttons, and the old version is saved before it touches a thing. Go ahead, try one.</p>
+    <p class="dim">The first line is real. The edit is one I made up, and yes, it's bad on purpose.</p></div>
+  <div class="edit" id="edit"><p class="was">The man across the table had been lying to me for going on an hour, and he was good at it.</p><p class="now">The man at the table was a liar. He had lied for one hour.</p>
+    <p class="act needs-js"><button class="btn keep" type="button" data-e="keep">Keep</button><button class="btn back" type="button" data-e="back">Revert</button><button class="btn" type="button" data-e="again" hidden>Try again</button></p><p class="say" role="status">Your move.</p></div>
+</div></section>
+<section class="band t warm"><div class="v desk">
+  <div><h2>It asks the awkward questions</h2>
+    <p>Who has the key? How old is she, again? Quillby reads the chapters side by side and points at the two lines that don't agree. It never fixes them behind my back, because sometimes I did it on purpose.</p>
+    <p class="dim">I test new parts on a made-up book called <em>The Tidelight Stair</em>, so none of my real plots get spoiled. These are three things it caught in there. You be the author.</p></div>
+  <div class="case" id="case"><p class="n"></p><p class="ask">Mira gave the key to Jon. So how is she using it?</p><ol><li><b>Chapter 1</b><span>The ferry docked. Mira gave the brass key to Jon.</span></li><li><b>Chapter 2</b><span>The bell rang. Mira used the brass key.</span></li></ol>
+    <p class="act needs-js"><button class="btn keep" type="button" data-c="fix">Oops, fix it</button><button class="btn" type="button" data-c="mean">I meant that</button><button class="btn main" type="button" data-c="next" hidden>Next one</button></p><p class="say" role="status">Mistake, or on purpose?</p></div>
+</div></section>
+<section class="band t"><div class="v"><h2>I can see the whole story at once</h2>
+  <p>I score each chapter for tension and feeling, and Quillby draws it. Underneath, it tracks every promise I made the reader and whether I kept it. Pick a chapter.</p>
+  <div class="map"><div class="plot"><p class="key"><span><i style="--c:#E0A94A"></i>Tension</span><span><i style="--c:#8FA8DC"></i>Feeling</span></p>
+    <svg viewBox="0 0 600 270" role="img" aria-label="Story map of three chapters. Tension climbs from 1 to 5, then eases to 3. Feeling dips from 3 to 2, then rises to 5. The promise is set up in chapter 1 and paid off in chapter 3."><rect class="band-on" id="mark" x="0" y="0" width="200" height="270" rx="8"/>
+      <g stroke="#ffffff14"><path d="M0 20H600"/><path d="M0 50H600"/><path d="M0 80H600"/><path d="M0 110H600"/><path d="M0 140H600"/></g>
+      <path d="M100 140 300 20 500 80" fill="none" stroke="#E0A94A" stroke-width="4"/><path d="M100 80 300 110 500 20" fill="none" stroke="#8FA8DC" stroke-width="4" stroke-dasharray="9 7"/>
+      <g fill="#E0A94A"><circle cx="100" cy="140" r="7"/><circle cx="300" cy="20" r="7"/><circle cx="500" cy="80" r="7"/></g><g fill="#8FA8DC"><circle cx="100" cy="80" r="7"/><circle cx="300" cy="110" r="7"/><circle cx="500" cy="20" r="7"/></g>
+      <g font-family="Schibsted Grotesk,sans-serif" font-size="17" font-weight="600" fill="#110D0C" text-anchor="middle"><rect x="12" y="172" width="176" height="36" rx="7" fill="#8FA8DC"/><text x="100" y="196">Promise made</text><rect x="212" y="172" width="176" height="36" rx="7" fill="#F08A70"/><text x="300" y="196">Cliffhanger</text><rect x="412" y="172" width="176" height="36" rx="7" fill="#5FC3A6"/><text x="500" y="196">Promise kept</text><rect x="12" y="220" width="176" height="36" rx="7" fill="#E0A94A"/><text x="100" y="244">Reveal</text><rect x="412" y="220" width="176" height="36" rx="7" fill="#E0A94A"/><text x="500" y="244">Reveal</text></g></svg>
+    <div class="cols" id="cols"><button type="button" aria-pressed="true">The Brass Key<small>Chapter 1</small></button><button type="button" aria-pressed="false">The Lighthouse<small>Chapter 2</small></button><button type="button" aria-pressed="false">The Harbor<small>Chapter 3</small></button></div></div>
+  <div class="beat" id="beat" aria-live="polite"><h3>I make a promise</h3><p>Quiet start. But this line goes on the list, and it stays there until I pay it off.</p><blockquote>She promised to bring the silver watch home.</blockquote></div></div></div></section>
+<section class="band t wine"><div class="v"><h2>It pitches. I pick.</h2>
+  <p>A new book starts with one sentence. Quillby comes back with a few ways the story could go, and it tells me what each one costs. Go on, pick one.</p>
+  <ul class="pitch" id="pitch"><li><button type="button" aria-pressed="false" style="--bg:linear-gradient(150deg,#1d2c36,#14110f)" data-s="Harbor it is. Mira has until sunrise to get the watch back, and next we plan the world."><b>Harbor</b><span>A puzzle, in three acts.</span><span class="cost">The catch: less action.</span></button></li><li><button type="button" aria-pressed="false" style="--bg:linear-gradient(150deg,#20321f,#14110f)" data-s="Island. A lost watch and nowhere to run. Next we plan the world."><b>Island</b><span>Also a puzzle, but with water on every side.</span><span class="cost">The catch: less action.</span></button></li><li><button type="button" aria-pressed="false" style="--bg:linear-gradient(150deg,#3a2a10,#14110f)" data-s="Lighthouse. The clock is already running. Next we plan the world."><b>Lighthouse</b><span>A rescue, told as a countdown.</span><span class="cost">The catch: less mystery.</span></button></li></ul>
+  <p class="dim" id="picked" role="status" style="margin-top:16px;min-height:1.6em">Nothing gets written, and no folder gets made, until I say so.</p>
+  <h3 style="margin-top:34px;font:400 28px/1.2 var(--serif)">Then we do the rest together</h3>
+  <ul class="feat"><li><h3>Plan it</h3><p>The world, the people, the voice, the outline. I approve each one before we move on.</p></li><li><h3>Write it</h3><p>The page on the left, the chat on the right. Codex, Claude or Gemini, and I can swap them in the middle of a conversation.</p></li><li><h3>Let four readers at it</h3><p>An editor, a genre fan, a fellow writer and somebody reading it cold. They all get the same questions. It tells me roughly how much reading that is before I say yes.</p></li><li><h3>Finish it</h3><p>Seven steps from first idea to files ready to print. If I change a chapter after the last check, it makes me check again.</p></li><li><h3>Compare the versions</h3><p>Type one sentence and see it in my draft, in the ebook and on the printed page.</p></li><li><h3>Publish it</h3><p>Nope. That button is mine. Quillby gets everything ready and stops there.</p></li></ul></div></section>
+<section class="band t warm"><div class="v"><h2>It knows my people better than I do</h2>
+  <p>The Prophet series has 834 names in 246 chapters. I can't keep all of them in my head. Quillby counts every one, shows where they come and go, and opens the exact chapter.</p>
+  <ol class="shots"><li><h3>Who's who</h3><p>Noah shows up 4,672 times. Paolo gets one stretch of one book. Now I can see that at a glance.</p><span class="ui"><img src="/quillby/close-names.webp" alt="Close-up of the Names list: Noah, Boone, Elena, Calloway, Eli and Paolo, each with a small chart of where they appear." width="462" height="306"></span></li>
+  <li><h3>What's where</h3><p>Every chapter with its word count, so the one that ran long can't hide from me.</p><span class="ui"><img src="/quillby/close-chapters.webp" alt="Close-up of the chapter list of The Reckoner with word counts." width="480" height="318"></span></li></ol></div></section>
+<section class="band t"><div class="v"><h2>The little things I care about</h2>
+  <ul class="feat"><li><h3>It keeps my place</h3><p>I stop on a paragraph on the Mac and pick it up on my phone.</p></li><li><h3>It tells me whose turn it is</h3><p>One list called Your Move: everything across all the books that's waiting on me.</p></li><li><h3>It counts today's words</h3><p>A small ring fills up as I write. Some days it's a very small ring.</p></li><li><h3>It shows me before it swaps</h3><p>Replace a word across a whole book, and I see every single change first.</p></li><li><h3>It finds that one line</h3><p>I search every book at once and land on the paragraph.</p></li><li><h3>It reads the book out loud</h3><p>It records an audiobook line by line, then checks every line against the page.</p></li></ul></div></section>
+<section class="band t care"><div class="v dock2"><div><h2>I'd rather lose my car keys</h2><p>A lost sentence never comes back the same. So Quillby is a little obsessive about keeping mine.</p><ul class="did"><li>It keeps a safety copy while I type, even if I never stop to breathe.</li><li>Only Save touches the real chapter. Everything before that is a draft.</li><li>Every edit, every save and every change of heart has a way back.</li><li>New parts get tried on a made-up book first. My real ones wait their turn.</li></ul></div>
+  <div class="panel"><p class="big" id="inksay" role="status">Write something. Then crash it.</p><div class="paper" id="paper"><label for="write" class="dim">Your page</label><textarea id="write" rows="5">It was a dark and stormy night, and the app was about to</textarea><span class="black" aria-hidden="true"></span></div><p class="act needs-js"><button class="btn back" type="button" id="crash">Crash the app</button></p></div></div></section>
+<section class="band t wine"><div class="v"><h2>It didn't always go well</h2>
+  <p>I write fiction. This part isn't.</p>
+  <ul class="oops"><li><p class='q'>The iPad reader</p><h3>It trapped me inside my own book.</h3><p>I closed the sidebar, and the only way back to the library went with it. Now every screen has a way out, always.</p></li><li><p class='q'>The audiobook checker</p><h3>It failed the narrator for saying “forty percent.”</h3><p>The checker had written down “40%” and decided the two didn't match. It took a while to teach it that they're the same thing.</p></li><li><p class='q'>The narrator</p><h3>I gave the poor thing fake breaths.</h3><p>Exactly 0.55 seconds of silence after every sentence. It sounded like somebody holding their breath. The natural take won, so I threw the clever code out.</p></li></ul></div></section>
+<section class="band t"><div class="v"><h2>A few from the shelf</h2>
+  <p>Same disclosure as my music page: I'm the author. These are eight of the 29 books that live in Quillby.</p>
+  <ul class="shelf"><li><span class="bk" tabindex="0"><img src="/quillby/book-1.webp" alt="Cover of The Reckoner" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>The Reckoner</b>The Reckoner series</span></span></li><li><span class="bk" tabindex="0"><img src="/quillby/book-2.webp" alt="Cover of The Instrument" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>The Instrument</b>The Prophet series</span></span></li><li><span class="bk" tabindex="0"><img src="/quillby/book-3.webp" alt="Cover of The Fifth Column" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>The Fifth Column</b>The Prophet series</span></span></li><li><span class="bk" tabindex="0"><img src="/quillby/book-4.webp" alt="Cover of Dark Water" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>Dark Water</b>The Prophet series</span></span></li><li><span class="bk" tabindex="0"><img src="/quillby/book-5.webp" alt="Cover of The Twelfth Chair" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>The Twelfth Chair</b>The Prophet series</span></span></li><li><span class="bk" tabindex="0"><img src="/quillby/book-6.webp" alt="Cover of The Nowhere Traveler" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>The Nowhere Traveler</b>The Nowhere Traveler series</span></span></li><li><span class="bk" tabindex="0"><img src="/quillby/book-7.webp" alt="Cover of Become No One" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>Become No One</b>The Nowhere Traveler series</span></span></li><li><span class="bk" tabindex="0"><img src="/quillby/book-8.webp" alt="Cover of Slack Water" width="320" height="512" loading="lazy"><span class="tip" aria-hidden="true"><b>Slack Water</b>The Nowhere Traveler series</span></span></li></ul></div></section>
+<section class="band t"><div class="v"><h2>What's under the hood</h2>
+  <dl class="stack"><div><dt>The desk</dt><dd><b>Swift and SwiftUI</b>A real Mac app, dark only. My eyes thank me.</dd></div><div><dt>The second chair</dt><dd><b>T3 Code, built right in</b>Codex, Claude or Gemini. Every book keeps its own conversation.</dd></div><div><dt>The pocket copy</dt><dd><b>iPhone and iPad reader</b>iCloud carries my place and my bookmarks.</dd></div><div><dt>The narrator</dt><dd><b>A rented GPU</b>It records the book, checks itself, and shuts the machine off.</dd></div><div><dt>The books</dt><dd><b>Their own private home</b>The app can come and go. The books stay put.</dd></div><div><dt>The safety net</dt><dd><b>A copy before every change</b>Every save, every edit and every revert.</dd></div></dl>
+  <p class="dim">Started December 1, 2026, as Novel Studio. I built it with Claude Code and Codex. It isn't for sale and it isn't on the App Store. It's just where I write.</p></div></section>
+</main>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script>
+{
+  // Headings light up word by word, once, when they come into view.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!calm) {
+    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); eye.unobserve(e.target); } }), { threshold: .9 });
+    document.querySelectorAll('main h1,main h2').forEach(h => { h.replaceChildren(...h.textContent.split(' ').flatMap((w, n) => { const x = document.createElement('span'); x.className = 'w'; x.style.setProperty('--n', n); x.textContent = w; return n ? [' ', x] : [x]; })); h.classList.add('sing'); eye.observe(h); });
+  }
+  // Less motion switched on or off while the page is open: start over in the right mode.
+  matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', () => location.reload());
+  const here = document.querySelector('.bar nav [aria-current]'); if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
+  // The opening story lights up as you scroll through it.
+  const told = [...document.querySelectorAll('.moment')].map(m => [m, [...m.querySelectorAll('p')].flatMap(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...p.children]; })]);
+  const tell = () => told.forEach(([m, ws]) => { const r = m.getBoundingClientRect(), k = calm ? 1 : (innerHeight * .82 - r.top) / (r.height * .8 + innerHeight * .12); ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < k)); });
+  addEventListener('scroll', tell, { passive: true }); tell();
+  // The lamp is the app's focus mode: one paragraph bright, the rest dimmed.
+  const leaf = document.getElementById('leaf'), lamp = document.getElementById('lamp'), ps = [...leaf.querySelectorAll('button')];
+  function light(on, p) { leaf.classList.toggle('lamp', on); ps.forEach(x => x.classList.toggle('on', on && x === p)); lamp.textContent = on ? 'Turn it off' : 'Turn on the lamp'; lamp.setAttribute('aria-pressed', on); }
+  lamp.onclick = () => light(!leaf.classList.contains('lamp'), ps[0]);
+  ps.forEach(p => { p.onclick = p.onfocus = () => light(true, p); p.onpointerenter = () => leaf.classList.contains('lamp') && light(true, p); });
+  const edit = document.getElementById('edit'), was = edit.querySelector('.was'), now = edit.querySelector('.now'), say = edit.querySelector('.say'), real = was.textContent;
+  edit.onclick = e => {
+    const k = e.target.dataset.e; if (!k) return;
+    const done = k !== 'again';
+    edit.querySelectorAll('[data-e]').forEach(b => { b.hidden = (b.dataset.e === 'again') !== done; });
+    was.hidden = k === 'keep'; now.hidden = k === 'back'; was.style.textDecoration = k === 'back' ? 'none' : ''; was.style.color = k === 'back' ? 'var(--bone)' : '';
+    say.textContent = k === 'keep' ? 'Really? OK, kept. The old line is still in History when you change your mind.' : k === 'back' ? 'Good call. Every word is back where it was.' : 'Your move.';
+    edit.querySelector(done ? '[data-e=again]' : '[data-e=keep]').focus({ preventScroll: true });
+  };
+
+  // Three catches from the made-up test book. The author decides; the app never rewrites on its own.
+  const box = document.getElementById('case'), cases = [
+    ['Mira gave the key to Jon. So how is she using it?', 'Chapter 1', 'The ferry docked. Mira gave the brass key to Jon.', 'Chapter 2', 'The bell rang. Mira used the brass key.', 'Off to chapter 2 to get that key back from Jon.', 'Fine. Jon gave it back and nobody needs to know. It won\'t ask about this one again.'],
+    ['Is Mira 20 or 23? And where was she born?', 'Chapter 1', 'Mira was 20 years old. Mira was born in Paris.', 'Chapter 2', 'Mira was 23 years old. Mira was born in London.', 'Three years and one country. Easy fix, embarrassing email avoided.', 'So Mira lies about her age. I like her already.'],
+    ['Do these two sound like the same person?', 'Mira', '“I don\'t know why the ferry left.”', 'Tom', '“I don\'t know why we bother.”', 'Tom gets his own way of talking.', 'They grew up together. They\'re allowed to sound alike.']];
+  let at = 0;
+  function show() {
+    const c = cases[at]; box.querySelector('.n').textContent = `Catch ${at + 1} of ${cases.length}`; box.querySelector('.ask').textContent = c[0];
+    box.querySelectorAll('li').forEach((l, n) => { l.children[0].textContent = c[1 + n * 2]; l.children[1].textContent = c[2 + n * 2]; });
+    box.querySelector('.say').textContent = 'Mistake, or on purpose?'; flip(false);
+  }
+  function flip(done) { box.querySelectorAll('[data-c]').forEach(b => { b.hidden = (b.dataset.c === 'next') !== done; }); }
+  box.onclick = e => {
+    const k = e.target.dataset.c; if (!k) return;
+    if (k === 'next') { at = (at + 1) % cases.length; show(); box.querySelector('[data-c=fix]').focus({ preventScroll: true }); return; }
+    box.querySelector('.say').textContent = cases[at][k === 'fix' ? 5 : 6]; flip(true);
+    const n = box.querySelector('[data-c=next]'); n.textContent = at === cases.length - 1 ? 'Start over' : 'Next one'; n.focus({ preventScroll: true });
+  };
+  show();
+  const beats = [['I make a promise', 'Quiet start. But this line goes on the list, and it stays there until I pay it off.', 'She promised to bring the silver watch home.'], ['I leave you hanging', 'Tension at the top, feeling at the bottom. That gap is me being mean on purpose.', ''], ['I keep my word', 'The promise comes home right where the feeling peaks. If it didn\'t, I\'d see it here.', 'The silver watch was finally returned.']];
+  const cols = [...document.querySelectorAll('#cols button')], beat = document.getElementById('beat');
+  cols.forEach((b, n) => { b.onclick = b.onpointerenter = b.onfocus = () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    cols.forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('mark').setAttribute('x', n * 200); document.getElementById('mark').style.x = n * 200 + 'px';
+    beat.children[0].textContent = beats[n][0]; beat.children[1].textContent = beats[n][1]; beat.children[2].textContent = beats[n][2]; beat.children[2].hidden = !beats[n][2]; }; });
+  const pitch = document.getElementById('pitch');
+  pitch.onclick = e => { const b = e.target.closest('button'); if (!b) return; pitch.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); document.getElementById('picked').textContent = b.dataset.s; };
+
+  // Crash it: the words come back.
+  const paper = document.getElementById('paper'), ink = document.getElementById('write'), isay = document.getElementById('inksay');
+  document.getElementById('crash').onclick = () => { if (paper.classList.contains('off')) return; const kept = ink.value; ink.value = ''; ink.readOnly = true; paper.classList.add('off'); isay.textContent = 'Oh no. Everything went dark.'; setTimeout(() => { paper.classList.remove('off'); ink.value = kept; ink.readOnly = false; const n = kept.trim() ? kept.trim().split(/\s+/).length : 0; isay.textContent = n ? `And back. All ${n} words, right where you left them.` : 'Back. You wrote nothing, and I kept that too.'; }, 1300); };
+  // One line of ink runs down the whole page, and the pen follows as you read.
+  const main = document.querySelector('main'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), line = document.createElementNS('http://www.w3.org/2000/svg', 'path'), nib = document.createElement('div'); svg.id = 'ink'; svg.setAttribute('aria-hidden', 'true'); svg.append(line); nib.id = 'nib'; nib.setAttribute('aria-hidden', 'true');
+  nib.innerHTML = '<svg viewBox="0 0 58 58"><path d="M4 56C10 34 26 8 56 2 54 28 34 44 12 48z" fill="#F3EADF"/><path d="M4 56C16 40 32 22 52 6" stroke="#a88753" stroke-width="2" fill="none"/><path d="M30 24l14 2M22 34l14 2" stroke="#cdbfa8" stroke-width="2"/></svg>'; main.append(svg, nib);
+  let len = 1, tall = 1, at2 = 0, want2 = 0; const marks = [];
+  function lay() {
+    const W = main.clientWidth, H = tall = main.scrollHeight, secs = [...main.children].filter(x => x.tagName === 'SECTION').map(x => x.offsetTop).slice(1), pad = Math.max(7, Math.min(46, (W - 1160) / 4)); svg.setAttribute('width', W); svg.setAttribute('height', H);
+    let d = `M${W - pad} ${secs[0] - 70}`, side = 1; secs.forEach((y, i) => { const a = side > 0 ? W - pad : pad, b = side > 0 ? pad : W - pad, prev = i ? secs[i - 1] : secs[0] - 70, m = (prev + y) / 2; if (i) d += `C${a + side * -14} ${m - 60} ${a + side * 5} ${m + 60} ${a} ${y - 30}`; const c = W / 2; d += `C${a} ${y + 14} ${c + side * 150} ${y + 9} ${c + side * 30} ${y}C${c - side * 10} ${y - 24} ${c - side * 34} ${y - 14} ${c - side * 20} ${y}C${c - side * 120} ${y + 12} ${b} ${y - 16} ${b} ${y + 40}`; side = -side; });
+    d += `L${side > 0 ? W - pad : pad} ${H - 40}`; line.setAttribute('d', d); len = line.getTotalLength(); line.style.strokeDasharray = len; marks.length = 0; for (let i = 0; i <= 240; i++) { const p = line.getPointAtLength(len * i / 240); marks.push(p.y); } aim(); at2 = want2; ink2();
+  }
+  const aim = () => { const y = scrollY + innerHeight * .62 - main.offsetTop; let i = marks.findIndex(m => m > y); if (i < 0) i = 240; want2 = calm ? len : len * i / 240; };
+  const ink2 = () => { line.style.strokeDashoffset = len - at2; const p = line.getPointAtLength(at2); nib.style.transform = `translate(${Math.min(p.x, main.clientWidth - nib.offsetWidth + 2)}px,${p.y}px) rotate(${calm ? 0 : Math.sin(at2 / 40) * 6}deg)`; };
+  addEventListener('scroll', aim, { passive: true }); new ResizeObserver(lay).observe(main); lay();
+  if (!calm) requestAnimationFrame(function go() { if (Math.abs(want2 - at2) > .5) { at2 += (want2 - at2) * .09; ink2(); } requestAnimationFrame(go); });
+  // The story map draws itself the first time you see it.
+  if (!calm) { const plot = document.querySelector('.plot'), solid = plot.querySelector('svg path[stroke="#E0A94A"]'); solid.classList.add('draw'); solid.style.strokeDasharray = 460; solid.style.setProperty('--o', 460); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { solid.style.setProperty('--o', 0); o.disconnect(); } }, { threshold: .6 }).observe(plot); }
+}
+</script>
+<script src="/assets/site.js"></script>
+</body></html>
