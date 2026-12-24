@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shellborne</title>
+<meta name="description" content="I make music, write novels and host a show, and I build my own tools for all of it. This is where they live.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="shellborne">
+<meta property="og:description" content="I make music, write novels and host a show, and I build my own tools for all of it. This is where they live.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Shared Shellborne page pieces, from the Vocalina page. */
+.v{width:min(1160px,100%);margin-inline:auto}
+.bar,.foot{padding-inline:max(var(--gut),calc((100% - 1160px)/2))}
+.band.t{padding-block:clamp(32px,4vw,56px)}
+.v h2{font-size:clamp(28px,3vw,38px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 52px;align-items:center}
+.top h1{font-size:clamp(40px,4.9vw,64px);line-height:1;margin-bottom:16px;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:400 30px/1 var(--serif)}.brand img{width:44px;height:44px}.brand .r{font-family:var(--raw)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0;max-width:none}a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.main{background:var(--wine);border-color:var(--wine);color:#F7EFE6}.btn.main:hover{background:#95293f}
+.v h2{text-wrap:balance}.v>p{max-width:86ch}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 52px;align-items:center}
+.stack{margin:18px 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}.stack dt{font-size:14px;color:var(--accent)}.stack dd{margin:2px 0 0;font-size:15px;color:var(--ash)}.stack b{display:block;font:400 22px/1.2 var(--serif);color:var(--bone);margin-bottom:3px}
+.top .lead{font-size:18px;max-width:46ch}
+.facts{list-style:none;padding:0;margin:20px 0 22px;display:flex;gap:26px;flex-wrap:wrap}
+.facts li{margin:0;color:var(--ash);font-size:14px}.facts b{display:block;font:400 30px/1.1 var(--serif);color:var(--bone)}
+.btn{font:600 15px var(--sans);min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--hull);color:var(--bone);cursor:pointer}.btn:hover{background:var(--raised)}
+.three{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.three li{margin:0}.three .n{display:flex;align-items:center;gap:12px;margin-bottom:6px}.three .n img{width:52px;height:52px;border-radius:50%}
+.three h3{margin:0;font-size:25px}.three p{font-size:16px;min-height:4.8em;margin:0 0 14px}
+.idea{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 44px;align-items:center}.idea img{width:200px;height:200px;border-radius:14px}
+/* Motion. One idea runs through the page: things light up when their turn comes, the way the words do. */
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.sing .w{display:inline-block;color:transparent;--p:0%;background:linear-gradient(90deg,var(--bone) var(--p),#75675F var(--p));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em;margin-bottom:-.12em;transition:--p 300ms linear calc(var(--n)*170ms)}.sing.lit .w{--p:100%}
+.hero{background:linear-gradient(100deg,#110D0C 30%,#2a1410)}.hero figcaption{color:#cbbdb0}.warm{background:linear-gradient(180deg,#1d1210,#110D0C)}.wine{background:linear-gradient(120deg,#3b1420,#1f0f14)}
+.btn{transition:transform 180ms cubic-bezier(.2,.75,.25,1),background 180ms}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.main{background:linear-gradient(100deg,#A8344F,#C2461F);border-color:transparent;color:#fff}.btn.main:hover{background:linear-gradient(100deg,#b93b58,#c94a21)}
+.act a.btn{padding:12px 22px;gap:12px;border-color:transparent}.act a.btn b{font:400 24px/1 var(--serif)}
+.ui{position:relative;display:block;max-width:360px;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:transform 180ms cubic-bezier(.2,.75,.25,1),border-color 180ms}.ui img{display:block;width:100%;height:auto}
+.three li:hover .ui{transform:translateY(-6px);border-color:var(--accent)}.three .n img{transition:transform 300ms cubic-bezier(.16,1,.3,1)}.three li:hover .n img{transform:rotate(-10deg) scale(1.14)}
+.ui i{position:absolute;opacity:0;pointer-events:none}.ui.listen i{top:0;bottom:0;left:0;width:2px;background:#fff}.ui.time i{left:12%;top:40.5%;width:16%;height:10.5%;border:2px solid var(--brass);border-radius:6px}.ui.watch i{left:3%;right:3%;top:66%;height:21.5%;border:2px solid #7fc28f;border-radius:8px}
+.feat,.oops{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}.feat li,.oops li{margin:0}.feat h3{margin:0 0 6px;font-size:24px}.feat p,.oops p{margin:0;font-size:16px;color:var(--ash)}
+.feat li{position:relative;padding-top:16px;border-top:2px solid var(--line)}.feat li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),var(--brass));transform:scaleX(0);transform-origin:left;transition:transform 520ms cubic-bezier(.16,1,.3,1)}.feat li:hover::before{transform:none}
+.oops .q{font:italic 400 19px/1.3 var(--serif);color:#F0A9B6}.oops h3{margin:6px 0 10px;font-size:26px;line-height:1.12}.oops p:last-child{color:#d3c3b8}
+.idea img{transition:transform 440ms cubic-bezier(.16,1,.3,1)}.idea:hover img{transform:rotate(-4deg) scale(1.05)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* The moment that started it, and the care that went in: shared by the app pages. */
+.moment{padding-block:clamp(56px,10vh,120px)}.moment .v p{font:400 clamp(27px,3.7vw,48px)/1.2 var(--serif);max-width:24em;margin:0 0 .7em}.moment .v .end{margin:0}.moment p span{color:#94887e;transition:color 260ms}.moment p span.on{color:var(--bone)}.moment .end span.on{color:var(--accent)}.moment .end{margin:0}
+.dock2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.did{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;max-width:58ch}.did li{margin:0;padding-left:34px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);rotate:-45deg}
+.panel{border-radius:16px;background:#0f0d0df2;border:1px solid #ffffff24;padding:24px 26px}.panel .big{font:400 clamp(23px,2.3vw,30px)/1.2 var(--serif);min-height:2.4em;margin:0 0 14px;max-width:none}
+@media(max-width:860px){.dock2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}}
+.seam{margin:0 0 30px}.seam .word{font-size:clamp(60px,12.4vw,164px)}
+.hello{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 52px;align-items:end}.hello h1{font-size:clamp(38px,4.6vw,60px);line-height:1.02;text-wrap:balance}.hello p{margin:0;font-size:18px;max-width:54ch}
+.doors{list-style:none;padding:0;margin:24px 0 0;max-width:none;display:grid;gap:20px}.doors li{margin:0}
+.door{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px 44px;align-items:center;padding:28px 30px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--bone);text-decoration:none;transition:transform 260ms cubic-bezier(.16,1,.3,1),border-color 180ms}.door:is(:hover,:focus-visible){transform:translateY(-6px);border-color:var(--c)}
+.door .nm{display:flex;align-items:center;gap:14px;font:400 36px/1 var(--serif);margin:0 0 12px}.door .nm img{width:52px;height:52px;border-radius:12px;transition:transform 300ms cubic-bezier(.16,1,.3,1)}.door:hover .nm img{transform:rotate(-8deg) scale(1.12)}.door p{margin:0 0 12px;font-size:17px;max-width:46ch}.door .go{color:var(--c);font-weight:600;font-size:16px}.door .go::after{content:"\2192";display:inline-block;margin-left:7px;transition:transform 180ms}.door:hover .go::after{transform:translateX(5px)}
+.pane{border-radius:10px;border:1px solid #ffffff1c;overflow:hidden;min-height:190px;display:grid;align-content:end;background:#0b0808}
+.p1{background:#000 url(/vocalina/crown-of-flame.webp) center 30%/cover;padding:18px;text-align:center;font:500 clamp(16px,1.9vw,23px)/1.3 "Helvetica Neue",Arial,sans-serif}.p1 i{font-style:normal;color:transparent;--p:100%;background:linear-gradient(90deg,#fff var(--p),#ffffff80 var(--p));-webkit-background-clip:text;background-clip:text}.door:hover .p1 i{animation:sung 420ms linear calc(var(--n)*420ms) both}@keyframes sung{from{--p:0%}to{--p:100%}}
+.p2{align-content:center;padding:20px 24px;font:400 16px/1.6 var(--serif);background:#1a140d}.p2 span{transition:color 300ms;color:#cfc3b0}.door:hover .p2 span{color:#8d8173}.door:hover .p2 .a{color:#fff6e0}
+.p3{align-content:center;gap:12px;padding:22px 24px;font:14px var(--sans);color:#cbbdb0}.trk{display:flex;gap:4px;height:34px}.trk b{border-radius:4px;background:#6d5a33;flex:var(--f);transition:flex 440ms cubic-bezier(.16,1,.3,1),opacity 300ms,background 300ms}.trk b.x{background:repeating-linear-gradient(135deg,#8f2b3e 0 6px,#5c1b28 6px 12px)}.door:hover .trk b.x{flex:0 0 0;opacity:0;margin-left:-4px}.door:hover .trk b:not(.x){background:#D8B26A}
+ul.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{height:100%;grid-template-columns:minmax(0,1fr);align-content:start;gap:20px;padding:20px 20px 24px}.door .pane{order:-1;height:210px}.door>div:not(.pane){padding-inline:8px}
+.p4 svg,.p6 svg{display:block;width:100%;height:210px}.p4 .bt{transform:translate(150px,128px)}.door:is(:hover,:focus-visible) .bt{animation:sail 2.6s cubic-bezier(.4,0,.3,1) forwards}@keyframes sail{30%{transform:translate(200px,122px) rotate(-6deg)}65%{transform:translate(270px,130px) rotate(5deg)}100%{transform:translate(320px,126px)}}.sunup{transition:transform 1.6s cubic-bezier(.16,1,.3,1)}.door:is(:hover,:focus-visible) .sunup{transform:translateY(-62px)}.w1,.w2{animation:roll 7s linear infinite}.w2{animation-duration:5s}@keyframes roll{to{transform:translateX(80px)}}
+.p5{background:linear-gradient(#0b1140,#27539a);align-content:center;justify-items:center}.p5 canvas{width:180px;height:180px}.lt{fill:#15162b;transition:fill 220ms calc(var(--n)*130ms)}.door:is(:hover,:focus-visible) .lt{fill:#F6D27A}.hs:nth-of-type(4) .lt{fill:#F6D27A}
+.crew4{list-style:none;padding:0;margin:26px 0 0;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.crew4 li{margin:0}.crew4 button{width:100%;border:1px solid var(--line);border-radius:18px;background:#1a1310;color:var(--bone);padding:20px 14px 18px;cursor:pointer;font:16px/1.4 var(--sans);transition:border-color 180ms,background-color 180ms}.crew4 button:hover,.crew4 button[aria-pressed=true]{border-color:var(--c);background:#241a15}.crew4 .who{display:grid;place-items:end center;height:210px;margin-bottom:14px}.crew4 img{display:block;max-width:100%;max-height:210px;width:auto;height:auto;transition:transform 400ms cubic-bezier(.16,1,.3,1)}.crew4 canvas{width:200px;height:200px;max-width:100%}.crew4 button:hover img{transform:translateY(-6px) rotate(-3deg)}.crew4 b{display:block;font:400 27px/1.1 var(--serif);color:var(--c)}.crew4 small{font-size:15px;color:#cbbdb0}.hop{animation:hop 560ms cubic-bezier(.16,1,.3,1)}@keyframes hop{0%{translate:0 0}35%{translate:0 -26px;rotate:5deg}100%{translate:0 0}}.bubble{font:400 clamp(25px,3vw,38px)/1.2 var(--serif);margin:24px 0 0!important;min-height:2.4em}
+.path{list-style:none;counter-reset:n;margin:28px 0 0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}.path li{margin:0;padding-top:22px;border-top:3px solid #4a3a34;position:relative;transition:border-color 300ms}.path li:hover{border-color:var(--accent)}.path li::before{content:"";position:absolute;left:0;top:-10px;width:17px;height:17px;border-radius:50%;background:var(--accent)}.path b{display:block;font:400 25px/1.12 var(--serif);margin-bottom:8px}.path p{margin:0;font-size:16px;color:var(--ash)}
+@media(max-width:1000px){.path{grid-template-columns:minmax(0,1fr);gap:16px}.path li{border-top:0;border-left:3px solid #4a3a34;padding:0 0 6px 24px}.path li::before{left:-10px;top:4px}.crew4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){ul.doors{grid-template-columns:minmax(0,1fr)}.crew4 .who{height:150px}.crew4 img{max-height:150px}.crew4 canvas{width:140px;height:140px}}
+@media(max-width:600px){.seam{margin:26px 0 74px}}
+@media(max-width:860px){.hello,.door{grid-template-columns:minmax(0,1fr)}.door{padding:22px 20px}}
+@media(max-width:860px){.top,.out,.three,.desk{grid-template-columns:minmax(0,1fr)!important}.three p{min-height:0}.feat,.oops,.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat,.oops,.stack{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/vocalina/">Vocalina</a><a href="/quillby/">Quillby</a><a href="/steelcut/">SteelCut</a><a href="/ferry/">Ferry</a><a href="/ripcord/">Ripcord</a><a href="/porchlight/">Porchlight</a></nav></header>
+<main>
+<section class="band t"><div class="v"><div class="seam" id="seam"><div class="word" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div><div class="word raw" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div><div class="cut"></div>
+  <div class="grip" role="slider" tabindex="0" aria-label="Seam between how it was made and how it shipped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">&lt;&gt;</div><span class="tag l">how it was made</span><span class="tag r">how it shipped</span></div>
+  <div class="hello"><h1>I build the tools I wish I had.</h1>
+  <p>I'm Anouar. I make music, I write novels and I host a show. I kept running into apps that almost did what I needed, so I started building my own, with AI coding agents doing a lot of the typing. This is where they live. Go ahead, pull the handle on the name up there.</p></div></div></section>
+<section class="band t"><div class="v"><h2>Come on in, pick a door</h2>
+  <ul class="doors">
+  <li><a class="door" href="/vocalina/" style="--c:#F08A70;--bg:linear-gradient(160deg,#33131a,#1c0f0d)"><div><h3 class="nm"><img src="/vocalina/vocalina-icon.webp" alt="" width="104" height="104">Vocalina</h3><p>Turns my songs into lyric videos where the words land right when they are sung. 427 songs so far, and a paper bird named Lina.</p><span class="go">Hear it</span></div><div class="pane p1"><span><i style="--n:0">I’m</i> <i style="--n:1">The</i> <i style="--n:2">Fire</i> <i style="--n:3">You’ll</i> <i style="--n:4">Never</i> <i style="--n:5">Control</i></span></div></a></li>
+  <li><a class="door" href="/quillby/" style="--c:#EBDDB5;--bg:linear-gradient(160deg,#2c1a10,#17110b)"><div><h3 class="nm"><img src="/quillby/quillby-icon.webp" alt="" width="104" height="104">Quillby</h3><p>The desk where I write my novels. It remembers who has the key, so I can stay in the scene.</p><span class="go">Turn on the lamp</span></div><div class="pane p2"><p style="margin:0;max-width:none"><span class="a">The man across the table had been lying to me for going on an hour, and he was good at it.</span> <span>Good enough that I let him keep going, because there&#x27;s a particular pleasure in watching a craftsman work.</span></p></div></a></li>
+  <li><a class="door" href="/ferry/" style="--c:#5FC9D6;--bg:linear-gradient(160deg,#0b3440,#0c1a22)"><div><h3 class="nm"><img src="/ferry/ferry-icon.webp" alt="" width="104" height="104">Ferry</h3><p>All my email at one dock, on my Mac and my iPhone. Clear the harbor and the sun comes up.</p><span class="go">Pick up the mail</span></div><div class="pane p4"><svg viewBox="0 0 480 190" preserveAspectRatio="xMidYMid slice"><rect width="480" height="190" fill="#10294a"/><circle class="sunup" cx="330" cy="128" r="34" fill="#FFCE8C"/><path class="w1" d="M-80 120q40-14 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0v80H-80z" fill="#135266"/><g class="bt"><path d="M-2-78h4v62h-4z" fill="#E56F43"/><rect x="-32" y="-72" width="64" height="42" rx="4" fill="#FBF8F2"/><path d="M-30-70 0-46 30-70" fill="none" stroke="#d2c3ae" stroke-width="2.5"/><path d="M-46-16q46 6 92-4-6 28-24 30h-48q-14-6-20-26z" fill="#FF8A5B"/></g><path class="w2" d="M-80 146q40-14 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0v60H-80z" fill="#0b3a4b"/></svg></div></a></li>
+  <li><a class="door" href="/ripcord/" style="--c:#FFA43A;--bg:linear-gradient(160deg,#151a4a,#0d0d24)"><div><h3 class="nm"><img src="/ripcord/ripcord-icon.webp" alt="" width="104" height="104">Ripcord</h3><p>I say it, and my Mac does it. A small orange blob named Dee does the clicking, and asks before anything big.</p><span class="go">Jump</span></div><div class="pane p5"><canvas id="falling"></canvas></div></a></li>
+  <li><a class="door" href="/porchlight/" style="--c:#C5DC7A;--bg:linear-gradient(160deg,#26301a,#14130e)"><div><h3 class="nm"><img src="/porchlight/porchlight-icon.webp" alt="" width="104" height="104">Porchlight</h3><p>Helps me meet new customers the polite way. Find the right door, knock once, see who answers.</p><span class="go">Go knock</span></div><div class="pane p6"><svg viewBox="0 0 480 190" preserveAspectRatio="xMidYMax slice"><rect width="480" height="190" fill="#12132a"/><g class="hs" style="--n:0" transform="translate(44 0)"><path d="M-36 172V100L0 66l36 34v72z" fill="#30294a"/><rect class="lt" x="-24" y="108" width="16" height="16"/><rect class="lt" x="8" y="108" width="16" height="16"/><rect class="lt" x="-8" y="136" width="16" height="36"/></g><g class="hs" style="--n:1" transform="translate(142 0)"><path d="M-36 172V100L0 56l36 34v72z" fill="#2a2c4c"/><rect class="lt" x="-24" y="108" width="16" height="16"/><rect class="lt" x="8" y="108" width="16" height="16"/><rect class="lt" x="-8" y="136" width="16" height="36"/></g><g class="hs" style="--n:2" transform="translate(240 0)"><path d="M-36 172V100L0 66l36 34v72z" fill="#30294a"/><rect class="lt" x="-24" y="108" width="16" height="16"/><rect class="lt" x="8" y="108" width="16" height="16"/><rect class="lt" x="-8" y="136" width="16" height="36"/></g><g class="hs" style="--n:3" transform="translate(338 0)"><path d="M-36 172V100L0 56l36 34v72z" fill="#2a2c4c"/><rect class="lt" x="-24" y="108" width="16" height="16"/><rect class="lt" x="8" y="108" width="16" height="16"/><rect class="lt" x="-8" y="136" width="16" height="36"/></g><g class="hs" style="--n:4" transform="translate(436 0)"><path d="M-36 172V100L0 66l36 34v72z" fill="#30294a"/><rect class="lt" x="-24" y="108" width="16" height="16"/><rect class="lt" x="8" y="108" width="16" height="16"/><rect class="lt" x="-8" y="136" width="16" height="36"/></g><rect y="170" width="480" height="20" fill="#0c0d1c"/></svg></div></a></li>
+  <li><a class="door" href="/steelcut/" style="--c:#D8B26A;--bg:linear-gradient(160deg,#26200f,#14110b)"><div><h3 class="nm"><img src="/steelcut/steelcut-icon.webp" alt="" width="104" height="104">SteelCut</h3><p>Edits my show. It finds the parts to cut and makes the clips. I say yes or no to every one of them.</p><span class="go">See the cut</span></div><div class="pane p3"><span>A conversation, with the bits it wants to cut</span><span class="trk"><b style="--f:5"></b><b class=x style="--f:1.4"></b><b style="--f:7"></b><b class=x style="--f:2"></b><b style="--f:4"></b><b class=x style="--f:1"></b><b style="--f:6"></b></span></div></a></li>
+  </ul></div></section>
+<section class="band t warm"><div class="v"><h2>Meet the crew</h2>
+  <p>Some of my apps came with a coworker. I didn't plan it. Now I can't imagine the place without them. Say hi.</p>
+  <ul class="crew4" id="crew"><li><button type="button" style="--c:#F08A70"><span class="who"><img src="/lina-cut.webp" alt="" width="349" height="420" loading="lazy"></span><b>Lina</b><small>Vocalina's paper songbird</small></button></li><li><button type="button" style="--c:#5FC9D6"><span class="who"><img src="/ferry/otter-welcome.webp" alt="" width="302" height="480" loading="lazy"></span><b>Otis</b><small>Runs the harbor at Ferry</small></button></li><li><button type="button" style="--c:#FFA43A"><span class="who"><canvas id="dee"></canvas></span><b>Dee</b><small>Does the clicking in Ripcord</small></button></li><li><button type="button" style="--c:#C5DC7A"><span class="who"><img src="/porchlight/meerkat.webp" alt="" width="349" height="669" loading="lazy"></span><b>Pip</b><small>Keeps watch at Porchlight</small></button></li></ul>
+  <p class="bubble" id="bubble" role="status">Go on, they don't bite.</p></div></section>
+<section class="band t"><div class="v"><h2>I'm slow on purpose</h2>
+  <p>AI can write an app in an afternoon. A good one still takes somebody who cares about the last two percent. Here's how every one of these gets made.</p>
+  <ol class="path"><li><b>I live with it first</b><p>Every app here started with me muttering at my screen. If it doesn't bug me for real, I don't build it.</p></li><li><b>I plan it on paper</b><p>What it does, what it never does, and how I'll know it's right. Porchlight had 16 holes fixed before it had any code.</p></li><li><b>I break it</b><p>I pull the plug, lose the internet, feed it nonsense. Better me than a Tuesday.</p></li><li><b>A second pair of eyes</b><p>One AI builds, another one checks its work, and neither gets the last word.</p></li><li><b>I use it</b><p>It has to earn its spot in my Dock. That's the only review that counts.</p></li></ol></div></section>
+</main>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script src="/ripcord/dee.js"></script>
+<script>
+{
+  // Headings light up word by word, once, when they come into view.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!calm) {
+    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); eye.unobserve(e.target); } }), { threshold: .9 });
+    document.querySelectorAll('main h1,main h2').forEach(h => { h.replaceChildren(...h.textContent.split(' ').flatMap((w, n) => { const x = document.createElement('span'); x.className = 'w'; x.style.setProperty('--n', n); x.textContent = w; return n ? [' ', x] : [x]; })); h.classList.add('sing'); eye.observe(h); });
+  }
+  const here = document.querySelector('.bar nav [aria-current]'); if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
+  // The opening story lights up as you scroll through it.
+  const told = [...document.querySelectorAll('.moment')].map(m => [m, [...m.querySelectorAll('p')].flatMap(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...p.children]; })]);
+  const tell = () => told.forEach(([m, ws]) => { const r = m.getBoundingClientRect(), k = calm ? 1 : (innerHeight * .82 - r.top) / (r.height * .8 + innerHeight * .12); ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < k)); });
+  addEventListener('scroll', tell, { passive: true }); tell();
+  const fall = new Dee(document.getElementById('falling'), 'working'), dee = new Dee(document.getElementById('dee'), 'idle'), crew = document.getElementById('crew'), said = document.getElementById('bubble');
+  fall.canvas.closest('.door').onpointerenter = () => fall.set('done'); fall.canvas.closest('.door').onpointerleave = () => fall.set('working');
+  const LINES = [['Shh. The good part is coming.', 'I know every word. Every single one.', 'Is that a new song? Play it again.'], ['Welcome aboard. Mind the wet floor.', 'No mail. I checked under the seats.', 'I do not fetch. I ferry.'], ['Did you need something clicked?', 'I would wave, but look at me.', 'Say please. I am kidding. Mostly.'], ['Lights on, third house. I see them.', 'I have been standing for six hours. Worth it.', 'Knock once. We are not animals. Well.']], turn = [0, 0, 0, 0], bs = [...crew.querySelectorAll('button')];
+  bs.forEach((b, i) => { b.setAttribute('aria-pressed', 'false'); b.onclick = () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); said.textContent = `“${LINES[i][turn[i]++ % 3]}”`; const w = b.querySelector('.who'); w.classList.remove('hop'); void w.offsetWidth; if (!calm) w.classList.add('hop'); if (i === 2) { dee.set('idle'); dee.set(['asking', 'listening', 'done'][turn[2] % 3]); dee.poke(); } }; });
+}
+</script>
+<script src="/assets/site.js"></script>
+</body></html>

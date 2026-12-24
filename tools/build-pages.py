@@ -2,13 +2,16 @@
 """Build shellborne.dev's pages from one shared head, bar and footer.
 
 Run from the repo root: python3 tools/build-pages.py
-Writes index.html, vocalina/, novel-studio/, steelcut/, lab/, privacy/ and terms/ (generic legal pages, operator 2026-12-12).
+Writes index.html, one folder per app, privacy/ and terms/ (generic legal pages, operator 2026-12-12).
 """
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAV = [("/", "Home"), ("/vocalina/", "Vocalina"), ("/novel-studio/", "Novel Studio"), ("/steelcut/", "SteelCut"), ("/lab/", "Lab")]
+NAV = [("/", "Home"), ("/vocalina/", "Vocalina"), ("/quillby/", "Quillby"), ("/ferry/", "Ferry"), ("/ripcord/", "Ripcord"),
+       ("/porchlight/", "Porchlight"), ("/steelcut/", "SteelCut")]
+# Pages drawn as one file each in tools/pages/; only the menu is shared with them.
+WHOLE = {"home": "/", "vocalina": "/vocalina/", "quillby": "/quillby/", "ferry": "/ferry/", "ripcord": "/ripcord/", "porchlight": "/porchlight/"}
 
 
 def head(title, desc, path, extra_head=""):
@@ -45,17 +48,6 @@ FOOT = """<footer class="foot"><span>shellborne.dev, built and used by Anouar Be
 """
 
 
-def seam(sid, word, split=5, raw_label="how it was made", fin_label="how it shipped"):
-    # Both cuts get the same box for the first part, wide enough for the pixel cut plus a gap, so the second part
-    # starts at the same x in both and the seam can rest in the gap without clipping a letter.
-    parts = f'<span class="a">{word[:split]}</span><span class="b">{word[split:]}</span>'
-    return f"""<div class="seam" id="{sid}">
-  <div class="word" aria-hidden="true">{parts}</div><div class="word raw" aria-hidden="true">{parts}</div><div class="cut"></div>
-  <div class="grip" role="slider" tabindex="0" aria-label="Seam between {raw_label} and {fin_label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">&lt;&gt;</div>
-  <span class="tag l">{raw_label}</span><span class="tag r">{fin_label}</span>
-</div>"""
-
-
 def page(path, title, desc, body, app=None, extra_head="", extra_foot="", page_id=None):
     attrs = ""
     if app:
@@ -65,364 +57,6 @@ def page(path, title, desc, body, app=None, extra_head="", extra_foot="", page_i
     foot = FOOT.replace("</body>", f"{extra_foot}</body>") if extra_foot else FOOT
     return head(title, desc, path, extra_head) + f"\n<body{attrs}>\n" + bar(path) + "\n<main>\n" + body + "\n</main>\n" + foot
 
-
-HOME = """<section class="band h-hero" aria-labelledby="hero-heading">
-  <div class="h-ruler" aria-hidden="true">
-    <div class="h-ruler-scale">
-      <span>00</span><span>25</span><span>50</span><span>75</span><span>100</span>
-    </div>
-    <div class="h-ruler-track">
-      <div class="h-ruler-gap" id="hero-gap-mark"></div>
-      <div class="h-ruler-needle" id="hero-needle"></div>
-    </div>
-  </div>
-
-  <div class="h-seam" id="hero-seam">
-    <div class="h-word" id="hero-word" aria-hidden="true"><span class="a">shell</span><span class="b">borne</span></div>
-    <div class="h-word h-word-raw" aria-hidden="true">
-      <div class="h-guides">
-        <span class="h-guide h-g-cap"><i>R100</i></span>
-        <span class="h-guide h-g-mid"></span>
-        <span class="h-guide h-g-base"><i>base</i></span>
-      </div>
-      <span class="a">shell</span><span class="b">borne</span>
-    </div>
-    <div class="h-cut" aria-hidden="true"></div>
-    <div class="h-grip" role="slider" tabindex="0" aria-label="Seam between how it was made and how it shipped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38" aria-valuetext="38 percent raw">&lt;&gt;</div>
-    <div class="h-seam-tags" aria-hidden="true">
-      <span class="h-tag-l">how it was made</span>
-      <span class="h-tag-c" id="hero-state">38% raw, 62% finished</span>
-      <span class="h-tag-r">how it shipped</span>
-    </div>
-  </div>
-
-  <div class="h-hero-foot">
-    <div class="h-thesis">
-      <h1 id="hero-heading">Born in the shell,<br> finished by hand.</h1>
-      <p class="h-lead">I build my own tools with AI coding agents. Pull the seam to see how they were built and what shipped.</p>
-    </div>
-    <div class="h-controls">
-      <p class="dim h-hint needs-js">Drag the seam across the word, or focus the handle and use the arrow keys.</p>
-      <div class="chips h-presets needs-js" role="group" aria-label="Hero seam positions">
-        <button type="button" class="chip" data-hseam="hero-seam" data-pos="100">all raw</button>
-        <button type="button" class="chip is-active" data-hseam="hero-seam" data-pos="gap">at the gap</button>
-        <button type="button" class="chip" data-hseam="hero-seam" data-pos="0">all finished</button>
-      </div>
-      <div class="h-jump">
-        <a class="h-btn-primary" href="#workbench">Inspect the tools</a>
-        <a class="h-text-link" href="#field-notes">Read field notes</a>
-      </div>
-    </div>
-  </div>
-  <dl class="h-ledger" aria-label="Project counts">
-    <div style="--c:var(--rose)"><dt>Songs with a lyric video, across 27 albums</dt><dd><span data-count="427" aria-hidden="true">427</span><span class="h-sr-only">427</span></dd></div>
-    <div style="--c:var(--champagne)"><dt>Books in Novel Studio</dt><dd><span data-count="29" aria-hidden="true">29</span><span class="h-sr-only">29</span></dd></div>
-    <div style="--c:var(--brass)"><dt>SteelCut journal entries</dt><dd><span data-count="3" aria-hidden="true">3</span><span class="h-sr-only">3</span></dd></div>
-    <div style="--c:var(--celadon)"><dt>Open questions in the Lab</dt><dd><span data-count="3" aria-hidden="true">3</span><span class="h-sr-only">3</span></dd></div>
-  </dl>
-</section>
-
-<section class="band h-bench-band" id="workbench" aria-labelledby="tools-heading">
-  <div class="h-section-head">
-    <h2 id="tools-heading">The tools</h2>
-    <p class="h-sub">Choose a tool, then pull the seam to compare the build sheet with the finished view.</p>
-  </div>
-
-  <div class="h-bench" id="specimen-bench" data-active="vocalina">
-    <div class="h-rail needs-js" role="tablist" aria-label="Tools built on shellborne.dev">
-      <button type="button" class="h-tool-btn" role="tab" id="tab-lyric" aria-selected="true" aria-controls="panel-stage" data-select="vocalina" style="--c:var(--rose)">Vocalina</button>
-      <button type="button" class="h-tool-btn" role="tab" id="tab-novel" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="novel-studio" style="--c:var(--champagne)">Novel Studio</button>
-      <button type="button" class="h-tool-btn h-cut-50" role="tab" id="tab-steelcut" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="steelcut" style="--c:var(--brass)">SteelCut</button>
-      <button type="button" class="h-tool-btn h-cut-100" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-stage" tabindex="-1" data-select="lab" style="--c:var(--celadon)">Lab</button>
-    </div>
-
-    <div class="h-stage-wrap" id="panel-stage" role="tabpanel" aria-labelledby="tab-lyric" style="--c:#E07A8E">
-      <div class="h-stage-bar">
-        <div class="h-stage-id">
-          <strong id="stage-title">Vocalina</strong>
-          <span class="mono" id="stage-meta">started 2026-09-06 · 2,347 tests</span>
-        </div>
-        <div class="h-view-tabs needs-js" id="stage-views" role="group" aria-label="App screenshots">
-          <button type="button" class="h-vtab is-active" aria-pressed="true" data-tool="vocalina" data-src="/vocalina/vocalina-editor.jpg" data-alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." data-cap="The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.">Editor</button>
-          <button type="button" class="h-vtab" aria-pressed="false" data-tool="vocalina" data-src="/vocalina/vocalina-player-songs.jpg" data-alt="The Vocalina player: the album's songs on the left, the video in the middle, its timed lyrics on the right, and a strip of every song's artwork below." data-cap="The player: every song is watched end to end, with its timed lyrics beside it, before release.">Player</button>
-          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-library.jpg" data-alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." data-cap="The library: 29 books on their series shelves, with Your Move, Names and Sessions one click away." hidden>Library</button>
-          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-workbench.jpg" data-alt="A book open in the Workbench: 61 chapters with word counts on the left, and the chapter opening set in the book's typography." data-cap="The Workbench: 61 chapters with word counts, and the page set as the reader will see it." hidden>Workbench</button>
-          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-names.jpg" data-alt="The Names index over the library: characters ranked by use with a strip of where each falls across the series." data-cap="Names: every character in a series, how often and where they appear, chapter by chapter." hidden>Names</button>
-          <button type="button" class="h-vtab" aria-pressed="false" data-tool="novel-studio" data-src="/novel-studio/novel-studio-audiobook.jpg" data-alt="The Audiobook panel: 40 of 40 chapters recorded, with failed transcript lines waiting for a listen and a Use take button." data-cap="Audiobook panel: 40 of 40 chapters recorded; lines that missed the script wait for a listen." hidden>Audiobook</button>
-        </div>
-      </div>
-
-      <div class="h-specimen" id="specimen-seam">
-        <div class="h-spec-layer h-spec-shipped">
-          <div class="h-spec-pane is-visible" data-pane="vocalina">
-            <img id="img-vocalina" src="/vocalina/vocalina-editor.jpg" alt="The Vocalina editor: the album's track list on the left, the video frame in the middle, the timed lyric lines on the right, and the song's waveform with every sung word along the bottom." width="1600" height="1000">
-          </div>
-          <div class="h-spec-pane" data-pane="novel-studio">
-            <img id="img-novel-studio" src="/novel-studio/novel-studio-library.jpg" alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf." width="1600" height="1040" loading="lazy">
-          </div>
-          <div class="h-spec-pane h-plate-steel" data-pane="steelcut">
-            <div class="h-plate-inner">
-              <div class="h-plate-top">
-                <span class="h-plate-title">SteelCut · local stage pipeline</span>
-                <span class="mono">no guest screenshots</span>
-              </div>
-              <div class="h-tracks" aria-label="Diagram of separate voice tracks and host-approved cut markers">
-                <div class="h-track"><span class="mono">Track 01 · Host</span><div class="h-wave"><i style="--w:18%"></i><i style="--w:28%"></i><i class="is-cut" style="--w:11%"></i><i style="--w:34%"></i></div></div>
-                <div class="h-track"><span class="mono">Track 02 · Guest</span><div class="h-wave"><i style="--w:12%"></i><i style="--w:36%"></i><i style="--w:22%"></i><i style="--w:20%"></i></div></div>
-                <div class="h-track"><span class="mono">Captions · 4K</span><div class="h-wave"><i style="--w:26%"></i><i style="--w:30%"></i><i style="--w:32%"></i></div></div>
-              </div>
-              <ol class="h-pipe">
-                <li><span>01</span>Import</li>
-                <li><span>02</span>Neural Engine transcript</li>
-                <li><span>03</span>Audio cleanup</li>
-                <li><span>04</span>Cut proposals</li>
-                <li><span>05</span>4K render</li>
-                <li><span>06</span>Quality check</li>
-                <li><span>07</span>Clips</li>
-                <li><span>08</span>Guest kit</li>
-              </ol>
-              <p class="h-plate-note">One rule runs through it: the AI proposes, the host decides. Screenshots will come from a demo episode, never from a guest's recording.</p>
-            </div>
-          </div>
-          <div class="h-spec-pane h-plate-lab" data-pane="lab">
-            <div class="h-plate-inner">
-              <div class="h-plate-top">
-                <span class="h-plate-title">Live material &amp; resolution bench</span>
-                <span class="mono">2026-12-12</span>
-              </div>
-              <div class="h-lab-ladder" aria-label="Four cuts of Redaction">
-                <div><span class="mono">Redaction 100 · raw</span><b class="h-cut-100">Resolve</b></div>
-                <div><span class="mono">Redaction 50 · in progress</span><b class="h-cut-50">Resolve</b></div>
-                <div><span class="mono">Redaction 20 · nearly there</span><b class="h-cut-20">Resolve</b></div>
-                <div><span class="mono">Redaction · shipped</span><b>Resolve</b></div>
-              </div>
-              <div class="h-pearl-bar">
-                <div class="h-pearl-ring" aria-hidden="true"></div>
-                <p>Pearl is a conic blend of Pearl, Celadon and Champagne whose angle follows your pointer. On this site it lives only on thin edges and the seam.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="h-spec-layer h-spec-raw" role="group" aria-label="How the selected tool is built">
-          <div class="h-raw-sheet is-visible" data-raw="vocalina">
-            <h3 class="h-raw-title">Build sheet</h3>
-            <p class="h-raw-idea">Ask the recording first.</p>
-            <ol class="h-raw-steps">
-              <li><span aria-hidden="true">01</span>Split the vocal with Demucs.</li>
-              <li><span aria-hidden="true">02</span>Transcribe what was sung.</li>
-              <li><span aria-hidden="true">03</span>Map the lyrics and keep manual fixes.</li>
-              <li><span aria-hidden="true">04</span>Render with ffmpeg and libass.</li>
-            </ol>
-          </div>
-          <div class="h-raw-sheet" data-raw="novel-studio">
-            <h3 class="h-raw-title">Edit safety</h3>
-            <p class="h-raw-idea">Every book gets its own Claude Code session.</p>
-            <ol class="h-raw-steps">
-              <li><span aria-hidden="true">01</span>Copy the chapter to History.</li>
-              <li><span aria-hidden="true">02</span>Review each paragraph with Keep or Revert.</li>
-              <li><span aria-hidden="true">03</span>Check paragraph count on writeback.</li>
-            </ol>
-          </div>
-          <div class="h-raw-sheet" data-raw="steelcut">
-            <h3 class="h-raw-title">Build log</h3>
-            <p class="h-raw-idea">One stage per tested command.</p>
-            <ol class="h-raw-steps">
-              <li><span aria-hidden="true">01</span>Dec 10: Record each voice separately.</li>
-              <li><span aria-hidden="true">02</span>Dec 11: Test commands before screens.</li>
-              <li><span aria-hidden="true">03</span>Dec 12: Measure sandbox protections.</li>
-            </ol>
-          </div>
-          <div class="h-raw-sheet" data-raw="lab">
-            <h3 class="h-raw-title">Lab questions</h3>
-            <ol class="h-raw-steps">
-              <li><span aria-hidden="true">01</span>Will people pull the seam unprompted?</li>
-              <li><span aria-hidden="true">02</span>Can type show the stage of work?</li>
-              <li><span aria-hidden="true">03</span>Will pearl read as a material on a thin edge?</li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="h-cut" aria-hidden="true"></div>
-        <div class="h-grip" role="slider" tabindex="0" aria-label="Specimen seam between raw build sheet and finished view" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" aria-valuetext="42 percent raw build sheet">&lt;&gt;</div>
-        <span class="h-spec-tag h-spec-tag-l" aria-hidden="true">raw build</span>
-        <span class="h-spec-tag h-spec-tag-r" aria-hidden="true">finished</span>
-      </div>
-
-      <div class="h-stage-foot">
-        <p class="dim h-stage-cap" id="stage-caption">The editor: Keep the Fire, from Rise &amp; Break by Iron Pulse. Waveform and sung words sit under the video.</p>
-        <div class="h-stage-actions">
-          <div class="chips needs-js" role="group" aria-label="Specimen seam positions">
-            <button type="button" class="chip" data-hseam="specimen-seam" data-pos="100">raw</button>
-            <button type="button" class="chip is-active" data-hseam="specimen-seam" data-pos="42">split</button>
-            <button type="button" class="chip" data-hseam="specimen-seam" data-pos="0">shipped</button>
-          </div>
-          <a class="h-btn-primary" id="stage-cta" href="/vocalina/">Open Vocalina</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band h-notes-band" id="field-notes" aria-labelledby="notes-heading">
-  <div class="h-section-head">
-    <h2 id="notes-heading">Field notes</h2>
-    <p class="h-sub">What broke, what caught it, and what changed.</p>
-  </div>
-
-  <div class="h-notes">
-    <article class="h-note" style="--c:#D8B26A">
-      <div class="h-note-date">
-        <time datetime="2026-12-12">2026-12-12</time>
-        <span class="h-note-app">SteelCut</span>
-      </div>
-      <div class="h-note-body">
-        <h3 class="h-resolve-target" data-resolve-to="0">Trying to break it</h3>
-        <p>SteelCut's assistant now runs in a tested sandbox that blocks network access, writes outside the library, and changes to raw recordings.</p>
-        <div class="h-note-actions">
-          <button type="button" class="h-note-toggle needs-js" aria-expanded="false" aria-controls="note-1">What the test caught</button>
-          <a class="h-text-link" href="/steelcut/">Read SteelCut journal</a>
-        </div>
-        <div class="h-note-drawer" id="note-1" hidden>
-          <p>One reviewer's suggested fix would have switched a protection off. Every fix shipped with a test shown failing without it.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="h-note" style="--c:#EBDDB5">
-      <div class="h-note-date">
-        <time datetime="2026-12-01">2026-12-01</time>
-        <span class="h-note-app">Novel Studio</span>
-      </div>
-      <div class="h-note-body">
-        <h3>A tool that never came back</h3>
-        <p>A novels tool call could hang after its process had already exited. The runner now waits for the process's own end signal.</p>
-        <div class="h-note-actions">
-          <a class="h-text-link" href="/novel-studio/">Read Novel Studio</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="h-note" style="--c:#E07A8E">
-      <div class="h-note-date">
-        <time datetime="2026-09-06">2026-09-06</time>
-        <span class="h-note-app">Vocalina</span>
-      </div>
-      <div class="h-note-body">
-        <h3>Ask the recording before the lyric sheet</h3>
-        <p>An opening ad-lib can throw off the timing of an entire verse. Transcribing the separated vocal first lets words that were never sung go unmatched.</p>
-        <div class="h-note-actions">
-          <a class="h-text-link" href="/vocalina/">Read Vocalina</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="band h-rules-band" aria-labelledby="rules-heading">
-  <div class="h-lab-strip" style="--c:var(--celadon)">
-    <div class="h-lab-copy">
-      <h2 id="rules-heading">How the tools are built</h2>
-      <ul class="h-rules">
-        <li><strong>Work locally.</strong> SteelCut renders 4K episodes on one Mac.</li>
-        <li><strong>Leave decisions to the user.</strong> Novel Studio lets me keep or revert each paragraph.</li>
-        <li><strong>Test the guardrails.</strong> SteelCut measures what its assistant's sandbox blocks.</li>
-      </ul>
-    </div>
-    <div class="h-lab-copy h-lab-invite">
-      <h3>Keep experimenting in the Lab</h3>
-      <p class="dim">Try the seam, the four cuts of Redaction, and pearl on a thin edge.</p>
-      <a class="h-btn-outline" href="/lab/">Open the Lab</a>
-    </div>
-  </div>
-</section>"""
-
-NOVEL = """<section class="band">
-  <div class="apphead"><div><p class="stage">novel studio, in daily use</p><h1>novel <span class="r">studio</span></h1></div>
-  <div><p class="lead">Novel Studio is my own Mac app for writing novels with Claude Code. Every book gets its own window, its own Claude Code terminal and its own publishing steps, with an iPhone and iPad reader beside it.</p>
-  <p class="dim">Started December 1, 2026. Mac app plus an iPhone and iPad reader on internal TestFlight builds. Not on the App Store.</p></div></div>
-</section>
-<section class="band">
-  <figure class="studio" aria-label="Drawing of the Novel Studio window">
-    <div class="win">
-      <div class="chrome"><i></i><i></i><i></i><span class="tabs"><b>Library</b><b class="on">Book one &middot; workbench <em class="busy" title="Claude is working"></em></b><b>Book two &middot; reader</b></span></div>
-      <div class="panes">
-        <div class="chapters"><p class="lbl">Chapters</p><span class="row"><u style="--w:82%"></u></span><span class="row"><u style="--w:64%"></u></span><span class="row on"><u style="--w:91%"></u></span><span class="row"><u style="--w:47%"></u></span><span class="row"><u style="--w:72%"></u></span><span class="ring" title="Words today against the daily goal"></span></div>
-        <div class="page"><p class="lbl">The page</p><span class="ln" style="--w:96%"></span><span class="ln" style="--w:88%"></span><span class="ln" style="--w:93%"></span><div class="chg"><span class="ln" style="--w:90%"></span><span class="ln" style="--w:70%"></span><span class="acts"><b>Keep</b><b>Revert</b></span></div><span class="ln" style="--w:85%"></span><span class="ln" style="--w:60%"></span></div>
-        <div class="term"><p class="lbl">Claude Code &middot; this book</p><code>&rsaquo; /draft</code><code class="d">read chapter notes and outline</code><code class="d">edited this chapter, 2 paragraphs</code><code class="ok">finished, waiting for you</code></div>
-      </div>
-    </div>
-    <figcaption class="dim">A drawing of the Studio window: the library and two books as tabs, a chapter under review, and the book's Claude Code session.</figcaption>
-  </figure>
-</section>
-<section class="band">
-  <figure class="shot"><img src="/novel-studio/novel-studio-library.jpg" alt="The Novel Studio library: a Continue reading card for the book in progress, then every book's cover on its series shelf, with search, New Book, Your Move, Names, Sessions and Workspace along the top." width="1600" height="1040" loading="lazy">
-    <figcaption>The library. 29 books on their series shelves, the book in progress up top, and search, Your Move, Names and Sessions one click away.</figcaption></figure>
-</section>
-<section class="band"><div class="grid shots">
-  <figure class="shot"><img src="/novel-studio/novel-studio-workbench.jpg" alt="A book open in the Workbench: the chapter list with word counts on the left, and the chapter's title page and opening set in the book's own typography." width="1600" height="1040" loading="lazy">
-    <figcaption>The Workbench: 61 chapters with their word counts, and the page as the reader will see it.</figcaption></figure>
-  <figure class="shot"><img src="/novel-studio/novel-studio-names.jpg" alt="The Names index over the library: characters ranked by use, each with a strip of where it falls across the series, and every chapter it appears in." width="1600" height="1040" loading="lazy">
-    <figcaption>Names: every character in a series, how often and where they appear, chapter by chapter.</figcaption></figure>
-</div>
-<p class="dim">Screenshots from the app itself, on the current build.</p>
-</section>
-<section class="band">
-  <h2>How an edit stays safe</h2>
-  <p class="dim">Claude can change any chapter. Nothing it changes is final until I say so.</p>
-  <ol class="flow">
-    <li><b>Copy first.</b> The chapter is saved to History before every Claude command, every save and every revert.</li>
-    <li><b>Claude edits.</b> In the book's own terminal, and the page follows it to the chapter it touched.</li>
-    <li><b>I decide.</b> The Changes view shows each paragraph it changed, with Keep and Revert.</li>
-    <li><b>Written back safely.</b> Through the book's codec, with a paragraph-count guard that refuses a lost paragraph.</li>
-    <li><b>Checked.</b> The book's own gate check runs and its findings show in the app.</li>
-  </ol>
-</section>
-<section class="band">
-  <h2>From draft to Kindle</h2>
-  <div class="chips path" aria-label="The steps a book goes through"><span class="chip">draft</span><span class="chip">style lens</span><span class="chip">proof</span><span class="chip">author read</span><span class="chip">cover</span><span class="chip">pre-release</span><span class="chip">build</span><span class="chip">KDP upload</span><span class="chip">reader</span><span class="chip">audiobook</span></div>
-  <p class="dim">Each step shows in the Workbench as the novels toolkit measures it, and an upload is recorded with the book.</p>
-</section>
-<section class="band"><div class="grid">
-  <div><h2>What it does</h2><ul>
-    <li><strong>One Studio window.</strong> A tab strip holds the library and every open book, each as a reader or a workbench, with a dot while its Claude session is working.</li>
-    <li><strong>A terminal per book.</strong> Each book gets its own interactive Claude Code session, and past sessions can be searched and resumed where they left off.</li>
-    <li><strong>Session awareness.</strong> The app knows when Claude finished or is waiting on me, and tells me even from another app.</li>
-    <li><strong>Names.</strong> Every character and place in a book or a whole series, where it appears, and a strip of where it falls across the books.</li>
-    <li><strong>Your Move.</strong> Every item across the books and the app that is waiting on me, in one list.</li>
-  </ul></div>
-  <div><h2>For the writing itself</h2><ul>
-    <li>Focus mode dims every paragraph but the one I am in; typewriter scrolling keeps the line still.</li>
-    <li>A words-today ring per book against a daily goal, and word targets per chapter.</li>
-    <li>Find and replace across a whole book, with a preview of every change before it is written.</li>
-    <li>Search the prose of every book, a series or one book, and open the reader at the paragraph.</li>
-  </ul></div>
-</div></section>
-<section class="band"><div class="grid">
-  <div><h2>The reader</h2><ul>
-    <li>An iPhone and iPad reader with the real covers, series shelves and each book in its own typography.</li>
-    <li>The reading place and bookmarks travel between the Mac and the phone through iCloud, and Handoff opens the same paragraph on the other device.</li>
-  </ul></div>
-  <div><h2>Audiobooks</h2><ul>
-    <li>A recording harness rents a GPU, narrates the book line by line with a pinned text-to-speech model, checks every line against the script with speech recognition, retakes the failures, and shuts the machine down.</li>
-    <li>Each series keeps one approved, frozen set of voices, reused for every book.</li>
-  </ul></div>
-</div></section>
-<section class="band">
-  <figure class="shot"><img src="/novel-studio/novel-studio-audiobook.jpg" alt="The Audiobook panel for a finished recording: 40 of 40 chapters recorded, the run buttons, and the lines waiting for a listen, each with the book's text, what every take actually said, and a Use take button." width="1600" height="1040" loading="lazy">
-    <figcaption>The Audiobook panel. Every chapter is recorded; the few lines whose takes never matched the book wait here, with what each take actually said, for me to listen and pick one.</figcaption></figure>
-</section>
-<section class="band"><div class="grid">
-  <div><h2>What broke</h2><ul>
-    <li><strong>A tool that never came back.</strong> Running a novels tool could hang forever: the app waited for a process that had already exited. It now waits on the process's own end signal.</li>
-    <li><strong>Save that forgot where I was.</strong> Saving threw away the caret, the scroll position and the undo history. Fixed, with the editor no longer jumping back to the caret on unrelated updates.</li>
-  </ul></div>
-  <div><h2>How it is built</h2><ul>
-    <li>A native SwiftUI app, dark only, with the terminal built on SwiftTerm.</li>
-    <li>The books live in their own repository; the app and the books talk through versioned JSON, so neither breaks the other.</li>
-    <li>Its own CI runs on a Mac runner, and the main branch accepts only squash-merged changes that pass its gate check.</li>
-  </ul></div>
-</div></section>"""
 
 STEEL = """<section class="band">
   <div class="apphead"><div><p class="stage">steelcut, in development</p><h1>steel<span class="r">cut</span></h1></div>
@@ -454,24 +88,6 @@ STEEL = """<section class="band">
   </div>
   <p class="dim">New entries as the work ships. Screenshots will come from a demo episode, never from a guest's recording.</p>
 </section>"""
-
-LAB = """<section class="band">
-  <div class="apphead"><div><p class="stage">lab, ongoing</p><h1>the <span class="r">lab</span></h1></div>
-  <p class="lead">Small experiments that run on this site. Each one states its question and what would count as an answer.</p></div>
-</section>
-<section class="band"><div class="grid">
-  <article class="exp"><time datetime="2026-12-12">2026-12-12</time><p class="q">Can one gesture show both the finished work and how it was made?</p>
-    <p>The seam on the home page. Drag it and the same word changes from the raw pixel cut to the finished serif. An answer: people pull it without being told, and the journal behind each app gets read.</p>
-    <a href="/">Try it on the home page</a></article>
-  <article class="exp"><time datetime="2026-12-12">2026-12-12</time><p class="q">Can type say how finished something is?</p>
-    <div class="ladder"><div><span>Redaction 100, raw</span><b style="font-family:var(--raw)">shellborne</b></div><div><span>Redaction 50, in progress</span><b style="font-family:var(--r50)">shellborne</b></div><div><span>Redaction 20, nearly there</span><b style="font-family:var(--r20)">shellborne</b></div><div><span>Redaction, shipped</span><b>shellborne</b></div></div>
-    <label for="res" class="dim">Typeface resolution</label><input id="res" type="range" min="0" max="3" step="1" value="1" style="accent-color:#E07A8E;height:44px">
-    <output id="resOut" for="res" class="mono"></output><p id="resWord" style="font-size:clamp(32px,5vw,60px);line-height:1;margin:0">A cut left one word hanging</p></article>
-  <article class="exp"><time datetime="2026-12-12">2026-12-12</time><p class="q">Can a color behave like a material?</p>
-    <p>Pearl is the inside of a shell. Here it is a conic blend whose angle follows your pointer. On the site it lives on thin things, the seam and selected edges, so the question is whether the shift still reads on a 2 px line. An answer: it does on the home seam without anyone pointing it out.</p>
-    <div class="disc" aria-hidden="true"></div></article>
-</div></section>"""
-
 
 PRIVACY = """<h1>Privacy policy</h1>
 <p class="dim">Applies to shellborne.dev and the tools listed on it. Last updated December 12, 2026.</p>
@@ -505,35 +121,18 @@ def legal(path, title):
     return head(title, desc, path) + "\n<body>\n" + bar(path) + f'\n<main class="legal">\n{body}\n</main>\n' + FOOT
 
 
-def vocalina():
-    """Vocalina's page is written by hand in tools/vocalina.html (master copy: 22.music-videos docs/showcase/vocalina).
-    Only the bar is shared, so a new page in NAV reaches it too."""
-    html = (ROOT / "tools/vocalina.html").read_text()
-    html, n = re.subn(r'<header class="bar">.*?</header>', lambda m: bar("/vocalina/"), html, flags=re.S)
-    assert n == 1
+def whole(name, path):
+    """A page kept as one file in tools/pages/. A new page in NAV reaches its menu too."""
+    html = (ROOT / f"tools/pages/{name}.html").read_text()
+    html, n = re.subn(r'<header class="bar">.*?</header>', lambda m: bar(path), html, flags=re.S)
+    assert n == 1, name
     return html
 
 
 def main():
-    home_head = (
-        '<link rel="preload" href="/fonts/redaction-100-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
-        '<link rel="stylesheet" href="/assets/home.css">\n'
-    )
-    home_foot = '<script src="/assets/home.js" defer></script>\n'
-    pages = {
-        "index.html": page(
-            "/",
-            "shellborne",
-            "Tools I build with AI coding agents: Vocalina, Novel Studio, SteelCut and small lab experiments.",
-            HOME,
-            extra_head=home_head,
-            extra_foot=home_foot,
-            page_id="home",
-        ),
-        "vocalina/index.html": vocalina(),
-        "novel-studio/index.html": page("/novel-studio/", "Novel Studio", "Novel Studio: my Mac app for writing novels with Claude Code, with an iPhone and iPad reader.", NOVEL, app="novel-studio"),
+    pages = {f"{path.strip('/')}/index.html".lstrip("/"): whole(name, path) for name, path in WHOLE.items()}
+    pages |= {
         "steelcut/index.html": page("/steelcut/", "SteelCut", "SteelCut build journal: a podcast and video studio for one Mac.", STEEL, app="steelcut"),
-        "lab/index.html": page("/lab/", "Lab", "Small live experiments on shellborne.dev, each with its question.", LAB, app="lab"),
         "privacy/index.html": legal("/privacy/", "Privacy policy"),
         "terms/index.html": legal("/terms/", "Terms of service"),
     }

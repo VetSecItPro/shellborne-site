@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porchlight · shellborne</title>
+<meta name="description" content="A Mac app for meeting new customers politely: find the right door, knock once, and see who answers.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="Porchlight · shellborne">
+<meta property="og:description" content="A Mac app for meeting new customers politely: find the right door, knock once, and see who answers.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/porchlight/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Shared Shellborne page pieces, from the Vocalina page. */
+.v{width:min(1160px,100%);margin-inline:auto}
+.bar,.foot{padding-inline:max(var(--gut),calc((100% - 1160px)/2))}
+.band.t{padding-block:clamp(32px,4vw,56px)}
+.v h2{font-size:clamp(28px,3vw,38px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 52px;align-items:center}
+.top h1{font-size:clamp(40px,4.9vw,64px);line-height:1;margin-bottom:16px;text-wrap:balance}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 20px;font:400 30px/1 var(--serif)}.brand img{width:44px;height:44px}.brand .r{font-family:var(--raw)}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0;max-width:none}a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.main{background:var(--wine);border-color:var(--wine);color:#F7EFE6}.btn.main:hover{background:#95293f}
+.v h2{text-wrap:balance}.v>p{max-width:86ch}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 52px;align-items:center}
+.stack{margin:18px 0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px}.stack dt{font-size:14px;color:var(--accent)}.stack dd{margin:2px 0 0;font-size:15px;color:var(--ash)}.stack b{display:block;font:400 22px/1.2 var(--serif);color:var(--bone);margin-bottom:3px}
+.top .lead{font-size:18px;max-width:46ch}
+.facts{list-style:none;padding:0;margin:20px 0 22px;display:flex;gap:26px;flex-wrap:wrap}
+.facts li{margin:0;color:var(--ash);font-size:14px}.facts b{display:block;font:400 30px/1.1 var(--serif);color:var(--bone)}
+.btn{font:600 15px var(--sans);min-height:44px;padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:var(--hull);color:var(--bone);cursor:pointer}.btn:hover{background:var(--raised)}
+.three{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.three li{margin:0}.three .n{display:flex;align-items:center;gap:12px;margin-bottom:6px}.three .n img{width:52px;height:52px;border-radius:50%}
+.three h3{margin:0;font-size:25px}.three p{font-size:16px;min-height:4.8em;margin:0 0 14px}
+.idea{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 44px;align-items:center}.idea img{width:200px;height:200px;border-radius:14px}
+/* Motion. One idea runs through the page: things light up when their turn comes, the way the words do. */
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.sing .w{display:inline-block;color:transparent;--p:0%;background:linear-gradient(90deg,var(--bone) var(--p),#75675F var(--p));-webkit-background-clip:text;background-clip:text;padding-bottom:.12em;margin-bottom:-.12em;transition:--p 300ms linear calc(var(--n)*170ms)}.sing.lit .w{--p:100%}
+.hero{background:linear-gradient(100deg,#110D0C 30%,#2a1410)}.hero figcaption{color:#cbbdb0}.warm{background:linear-gradient(180deg,#1d1210,#110D0C)}.wine{background:linear-gradient(120deg,#3b1420,#1f0f14)}
+.btn{transition:transform 180ms cubic-bezier(.2,.75,.25,1),background 180ms}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.main{background:linear-gradient(100deg,#A8344F,#C2461F);border-color:transparent;color:#fff}.btn.main:hover{background:linear-gradient(100deg,#b93b58,#c94a21)}
+.act a.btn{padding:12px 22px;gap:12px;border-color:transparent}.act a.btn b{font:400 24px/1 var(--serif)}
+.ui{position:relative;display:block;max-width:360px;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:transform 180ms cubic-bezier(.2,.75,.25,1),border-color 180ms}.ui img{display:block;width:100%;height:auto}
+.three li:hover .ui{transform:translateY(-6px);border-color:var(--accent)}.three .n img{transition:transform 300ms cubic-bezier(.16,1,.3,1)}.three li:hover .n img{transform:rotate(-10deg) scale(1.14)}
+.ui i{position:absolute;opacity:0;pointer-events:none}.ui.listen i{top:0;bottom:0;left:0;width:2px;background:#fff}.ui.time i{left:12%;top:40.5%;width:16%;height:10.5%;border:2px solid var(--brass);border-radius:6px}.ui.watch i{left:3%;right:3%;top:66%;height:21.5%;border:2px solid #7fc28f;border-radius:8px}
+.feat,.oops{list-style:none;padding:0;margin:22px 0 0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}.feat li,.oops li{margin:0}.feat h3{margin:0 0 6px;font-size:24px}.feat p,.oops p{margin:0;font-size:16px;color:var(--ash)}
+.feat li{position:relative;padding-top:16px;border-top:2px solid var(--line)}.feat li::before{content:"";position:absolute;left:0;top:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),var(--brass));transform:scaleX(0);transform-origin:left;transition:transform 520ms cubic-bezier(.16,1,.3,1)}.feat li:hover::before{transform:none}
+.oops .q{font:italic 400 19px/1.3 var(--serif);color:#F0A9B6}.oops h3{margin:6px 0 10px;font-size:26px;line-height:1.12}.oops p:last-child{color:#d3c3b8}
+.idea img{transition:transform 440ms cubic-bezier(.16,1,.3,1)}.idea:hover img{transform:rotate(-4deg) scale(1.05)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* The moment that started it, and the care that went in: shared by the app pages. */
+.moment{padding-block:clamp(56px,10vh,120px)}.moment .v p{font:400 clamp(27px,3.7vw,48px)/1.2 var(--serif);max-width:24em;margin:0 0 .7em}.moment .v .end{margin:0}.moment p span{color:#94887e;transition:color 260ms}.moment p span.on{color:var(--bone)}.moment .end span.on{color:var(--accent)}.moment .end{margin:0}
+.dock2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.did{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;max-width:58ch}.did li{margin:0;padding-left:34px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);rotate:-45deg}
+.panel{border-radius:16px;background:#0f0d0df2;border:1px solid #ffffff24;padding:24px 26px}.panel .big{font:400 clamp(23px,2.3vw,30px)/1.2 var(--serif);min-height:2.4em;margin:0 0 14px;max-width:none}
+@media(max-width:860px){.dock2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}}
+:root{--accent:#C5DC7A}
+.btn.main{background:#C5DC7A;color:#17200a}.btn.main:hover{background:#d5ea90}
+.street{position:absolute;left:0;right:0;bottom:-1px;height:15px;pointer-events:none;display:flex;justify-content:space-between;padding:0 10px}.street i{width:16px;height:13px;background:#3a322c;clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);transition:background-color 260ms}.street i.on{background:#F6D27A}
+.night{position:relative;overflow:hidden;isolation:isolate;background:#0b0d1a;padding:clamp(28px,4vw,52px) var(--gut) 0}.night canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.night .v{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 56px;align-items:end}.night .brand{grid-column:1/-1;margin:0}.night .brand img{border-radius:10px}.night h1{font-size:clamp(42px,5.4vw,74px);line-height:1;margin:0;text-wrap:balance}.night .lead{margin:0;font-size:18px;max-width:52ch}
+.row{position:relative;height:clamp(400px,54vh,500px);margin-inline:calc(var(--gut)*-1)}.door1{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}.door1:focus-visible{outline:3px solid #F6D27A;outline-offset:2px}
+.kat{position:absolute;right:3%;bottom:0;width:clamp(110px,12vw,170px);translate:0 72%;transition:translate 700ms cubic-bezier(.16,1,.3,1);pointer-events:none}.kat.up{translate:0 8%}.kat img{display:block;width:100%;height:auto}
+.helm{position:absolute;left:var(--gut);right:calc(var(--gut) + 170px);bottom:16px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}.helm p{margin:0;padding:10px 16px;border-radius:8px;background:#0b0d1af0;font-size:17px;max-width:none}
+.dock{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:center}.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.field{position:relative;border-radius:16px;background:#12130d;border:1px solid #ffffff1c;overflow:hidden}.field canvas{display:block;width:100%;height:420px}.field p{position:absolute;left:20px;bottom:16px;margin:0;padding:6px 14px;border-radius:8px;background:#12130def;font:400 26px/1.2 var(--serif)}.steps{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.steps .btn[aria-pressed=true]{background:#C5DC7A;color:#17200a;border-color:transparent}
+.clock{border-radius:16px;background:#12130d;border:1px solid #ffffff1c;padding:22px 24px}.clock .now{font:400 clamp(26px,3vw,38px)/1.1 var(--serif);margin:0 0 14px;max-width:none}.lane{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;align-items:center;margin:0 0 14px;font-size:16px}.lane .bar1{height:16px;border-radius:8px;background:#2b2c22;position:relative}.lane .bar1 i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:#8d8a78}.lane.yes .bar1 i{background:#C5DC7A}.lane.none .bar1 i{background:#C25A4A}.lane small{grid-column:2;font-size:15px;color:#cbbdb0;min-height:1.4em}.clock input{width:100%;height:44px;accent-color:#C5DC7A}
+.proof{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}.letter{border-radius:12px;background:#FBF8F2;padding:22px 24px;color:#1c1a14}.letter button{display:block;width:100%;text-align:left;border:0;background:none;border-radius:7px;padding:8px 10px;margin:0 0 4px;font:400 19px/1.42 var(--serif);color:#1c1a14;cursor:pointer;transition:background-color 180ms,transform 900ms cubic-bezier(.6,0,.9,.4),opacity 700ms 200ms}.letter button.on{background:#dfeab8}.letter button.bad{background:#f6c9c0}.letter button.gone{transform:translateY(320px) rotate(14deg);opacity:0;pointer-events:none}.src{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:none}.src li{margin:0;border-radius:10px;background:#1d1f14;border:1px solid #ffffff1c;padding:12px 16px;font-size:16px;line-height:1.45;transition:transform 300ms cubic-bezier(.16,1,.3,1),border-color 200ms}.src b{display:block;color:#C5DC7A;font-size:14px}.src li.on{transform:translateX(-10px) scale(1.03);border-color:#C5DC7A}.src .no b{color:#F0A08F}
+.watch{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px 60px;align-items:center}.watch .kid{position:relative;width:260px}.watch img{display:block;width:100%;height:auto;transform-origin:50% 100%}.peek{animation:peek 6s ease-in-out infinite}@keyframes peek{0%,40%,100%{transform:none}46%,64%{transform:translateX(8px) rotate(4deg)}72%,90%{transform:translateX(-8px) rotate(-4deg)}}
+@media(max-width:860px){.night .v,.dock,.flip,.proof,.watch{grid-template-columns:minmax(0,1fr)}.row{height:560px}.lane{grid-template-columns:minmax(0,1fr)}.lane small{grid-column:1}.helm{right:120px;left:16px}.field canvas{height:340px}.watch .kid{width:180px}.street i:nth-child(2n){display:none}}
+.tiny{position:relative;border-radius:12px;background:#1d1f14;overflow:hidden;min-height:236px}.tiny ul{list-style:none;margin:0;padding:14px;display:grid;gap:8px;max-width:none}.tiny li{margin:0;padding:10px 16px;border-radius:8px;background:#2b2e1e;display:flex;justify-content:space-between;font-size:16px}.tiny li em{font-style:normal;color:#C5DC7A}.tiny .dark{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}.tiny.off .dark{opacity:1}.tiny.off{animation:zap 260ms steps(3)}@keyframes zap{0%{filter:brightness(4)}50%{transform:scaleY(.04)}100%{transform:none}}
+@media(max-width:860px){.top,.out,.three,.desk{grid-template-columns:minmax(0,1fr)!important}.three p{min-height:0}.feat,.oops,.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat,.oops,.stack{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/vocalina/">Vocalina</a><a href="/quillby/">Quillby</a><a href="/steelcut/">SteelCut</a><a href="/ferry/">Ferry</a><a href="/ripcord/">Ripcord</a><a href="/porchlight/" aria-current="page">Porchlight</a></nav></header>
+<main>
+<section class="night" id="night"><canvas aria-hidden="true"></canvas><div class="v"><p class="brand"><img src="/porchlight/porchlight-icon.webp" alt="" width="240" height="240"><span>porch<span class="r">light</span></span></p>
+  <h1>Who's home? Go knock and find out.</h1>
+  <p class="lead">When the porch light is on, somebody's home and you're welcome to knock. That's how I want to meet a new customer. Porchlight is my Mac app for finding the right door, knocking once, politely, and seeing who answers.</p></div>
+  <div class="row" id="street"><div class="kat" id="kat"><img src="/porchlight/meerkat.webp" alt="" width="420" height="860"></div><div class="helm"><p id="who" role="status">Seven houses, one street. Pick a door.</p><button class="btn main" type="button" id="dusk" hidden>New night, new street</button></div></div></section>
+<section class="band moment"><div class="v"><p>You know the email. “Hi there! I love what you're doing.” No, you don't. You've never seen what I'm doing.</p><p>It went to a thousand people. I was number six hundred and something.</p><p class="end">I didn't want to send that email. Ever. To anybody.</p></div></section>
+<section class="band t wine" style="background:linear-gradient(120deg,#26301a,#14130e)"><div class="v watch"><div class="kid"><img class="peek" src="/porchlight/meerkat.webp" alt="A meerkat standing up, holding green binoculars" width="420" height="860"></div>
+  <div><h2>Meet Pip. Pip stays up.</h2><p style="font-size:19px">When meerkats eat, one of them stands up and keeps watch. That's Pip. Pip watches my inbox, tells me who wrote back, and stops the follow-ups the second they do.</p><p style="font-size:19px">And Pip stays quiet the rest of the time. I have enough apps that wave at me.</p></div></div></section>
+<section class="band t"><div class="v dock"><div><h2>A whole city, down to one door</h2>
+  <p>I pick a trade and a town, and it builds the list from a free, open map. Then it gets picky, because I am. On the first pass around Dallas-Fort Worth, almost half a million dots came down to about seven thousand small home service companies.</p>
+  <p>Go ahead, get picky. The dots are just for show, the idea is real.</p><div class="steps" id="picky" role="group" aria-label="Narrow it down"></div></div>
+  <div class="field"><canvas id="dots" aria-hidden="true"></canvas><p id="count" role="status">1,500 dots. Now what?</p></div></div></section>
+<section class="band t warm"><div class="v dock flip"><div class="clock"><p class="now" id="now">Tuesday, 10:00 AM</p><div id="lanes"></div><label for="hours" class="dim">Drag the clock</label><input type="range" id="hours" min="0" max="48" step="0.5" value="0"></div>
+  <div><h2>One small question, one very patient clock</h2><p>I write to a company through its own form and ask what a customer would ask, under my real name. Yes, it's a test, and a kind one. Then Porchlight starts the clock and waits.</p><p>“Thanks for reaching out!” doesn't stop it. Robots don't count. It stops when a person writes back. Now I know who's home.</p></div></div></section>
+<section class="band t"><div class="v"><h2>No fact, no email</h2>
+  <p>It helps me write one short letter. Every line has to show where it came from: the page, the words, the date. If a line can't, it's out, even if it sounds lovely. Tap a line to check it.</p>
+  <div class="proof" style="margin-top:22px"><div class="letter" id="letter"></div><ul class="src" id="src"></ul></div><p id="proofsay" role="status" class="dim" style="min-height:1.6em;margin-top:14px">Four lines. One of them is making things up.</p></div></section>
+<section class="band t"><div class="v"><h2>Good manners, built in</h2>
+  <ul class="feat"><li><h3>One knock</h3><p>One question per company, then I leave them alone for 90 days.</p></li><li><h3>Stop means stop</h3><p>If somebody says no thanks, they come off every list I have, for good.</p></li><li><h3>I read it before it goes</h3><p>It writes, I fix, I approve. The exact letter I approved is the one that leaves.</p></li><li><h3>It knows when to hush</h3><p>If my mailbox disconnects, it won't tell anyone “you never answered.” Maybe they did.</p></li><li><h3>It remembers for me</h3><p>I said I'd call back in March? In March, there it is on my list.</p></li><li><h3>It starts with one sentence</h3><p>No big wall of numbers in the morning. It tells me the next thing to do.</p></li></ul></div></section>
+<section class="band t care"><div class="v dock2"><div><h2>I kept pulling the plug on it</h2><p>If it says “saved,” it has to be saved. The only way I know to be sure is to be mean about it.</p><ul class="did"><li>Two reviews found 16 holes in my plan before there was any code. Best day of the project.</li><li>I killed the app 20 times in the middle of a save. It lost nothing.</li><li>I made a drive vanish while the library was moving onto it. Still nothing.</li><li>I gave it a made-up list of 1,000 “stop” requests. Not one of those companies shows up on a list again.</li></ul></div><div class="panel"><p class="big" id="plugsay" role="status">Three names, safe and sound.</p><div class="tiny" id="tiny"><ul id="names"></ul><span class="dark" aria-hidden="true"></span></div><p class="act needs-js"><button class="btn main" type="button" id="addn">Add a name</button><button class="btn" type="button" id="plug">Pull the plug</button></p></div></div></section>
+<section class="band t warm"><div class="v"><h2>What's inside the house</h2>
+  <dl class="stack"><div><dt>The house</dt><dd><b>Swift and SwiftUI</b>A real Mac app. Dark, calm, and small.</dd></div><div><dt>The address book</dt><dd><b>One library on my Mac</b>No server of mine to look after. I can pick it up and move it.</dd></div><div><dt>The map</dt><dd><b>Overture Maps</b>Free and open. Thank you, map people.</dd></div><div><dt>The helpers</dt><dd><b>Claude, Codex, Antigravity</b>They do the reading and the writing, and they never get to touch my files.</dd></div><div><dt>The builders</dt><dd><b>Claude Code builds, Codex checks</b>Codex said no eleven times in a row once. The twelfth was a yes.</dd></div><div><dt>The neighbors</dt><dd><b>Left out of it</b>I never show a real company here. The street is made up.</dd></div></dl>
+  <p class="dim">Started December 23, 2026. I'm building it for myself first.</p></div></section>
+</main>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script>
+{
+  // Headings light up word by word, once, when they come into view.
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!calm) {
+    const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); eye.unobserve(e.target); } }), { threshold: .9 });
+    document.querySelectorAll('main h1,main h2').forEach(h => { h.replaceChildren(...h.textContent.split(' ').flatMap((w, n) => { const x = document.createElement('span'); x.className = 'w'; x.style.setProperty('--n', n); x.textContent = w; return n ? [' ', x] : [x]; })); h.classList.add('sing'); eye.observe(h); });
+  }
+  const here = document.querySelector('.bar nav [aria-current]'); if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
+  // The opening story lights up as you scroll through it.
+  const told = [...document.querySelectorAll('.moment')].map(m => [m, [...m.querySelectorAll('p')].flatMap(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...p.children]; })]);
+  const tell = () => told.forEach(([m, ws]) => { const r = m.getBoundingClientRect(), k = calm ? 1 : (innerHeight * .82 - r.top) / (r.height * .8 + innerHeight * .12); ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < k)); });
+  addEventListener('scroll', tell, { passive: true }); tell();
+
+}
+</script>
+<script src="/porchlight/porchlight.js"></script>
+<script src="/assets/site.js"></script>
+</body></html>

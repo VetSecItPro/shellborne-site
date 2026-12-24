@@ -85,4 +85,8 @@
     };
     res.addEventListener("input", show); show();
   }
+
+  // On phones the menu slides sideways: start it at the current page.
+  const here = document.querySelector(".bar nav [aria-current]");
+  if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
 }
