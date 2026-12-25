@@ -120,6 +120,19 @@ def whole(name, path):
     return html.replace("<!-- covers -->", music_pages.strip()).replace("<!-- books -->", book_pages.row())
 
 
+STORE = re.compile(r'<a\b(?=[^>]*href="https://(?:www\.youtube\.com|youtu\.be|open\.spotify\.com|music\.apple\.com)/)([^>]*)>(.*?)</a>', re.S)
+
+
+def new_tab(html):
+    """YouTube, Spotify and Apple Music open beside the site, not over it. A screen reader is told so."""
+    def one(m):
+        attrs, words = m.groups()
+        name = re.search(r'aria-label="([^"]*)"', attrs)
+        said = name[1] if name else " ".join(re.sub(r"<[^>]*>", " ", words).split())
+        return f'<a{re.sub(r" aria-label=\"[^\"]*\"", "", attrs)} aria-label="{said} (new tab)" target="_blank" rel="noopener">{words}</a>'
+    return STORE.sub(one, html)
+
+
 def main():
     pages = {f"{path.strip('/')}/index.html".lstrip("/"): whole(name, path) for name, path in WHOLE.items()}
     pages |= {
@@ -135,7 +148,7 @@ def main():
         assert "—" not in html and "–" not in html, rel
         out = ROOT / rel
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(html)
+        out.write_text(new_tab(html))
     print("wrote", len(pages), "pages")
 
 
