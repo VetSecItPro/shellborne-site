@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody home · shellborne</title>
+<meta name="description" content="This page isn't here.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#110D0C">
+<link rel="icon" href="/mark/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/mark/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/mark/icon-180.png">
+<meta property="og:title" content="Nobody home · shellborne">
+<meta property="og:description" content="This page isn't here.">
+<meta property="og:image" content="https://shellborne.dev/mark/og-image.png">
+<meta property="og:url" content="https://shellborne.dev/404.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/travel.js"></script>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
+<nav aria-label="Site"><a href="/">Home</a><details class="apps-menu"><summary>Apps</summary><ul><li><a href="/vocalina/"><img src="/vocalina/vocalina-icon.webp" alt="" width="104" height="104"><span><b>Vocalina</b><small>Edit lyrics, play albums, make the videos</small></span></a></li><li><a href="/quillby/"><img src="/quillby/quillby-icon.webp" alt="" width="104" height="104"><span><b>Quillby</b><small>Plan, write, check, listen</small></span></a></li><li><a href="/steelcut/"><img src="/steelcut/steelcut-icon.webp" alt="" width="104" height="104"><span><b>SteelCut</b><small>One call in, a whole show out</small></span></a></li><li><a href="/ferry/"><img src="/ferry/ferry-icon.webp" alt="" width="104" height="104"><span><b>Ferry</b><small>Every inbox, minus the fakes</small></span></a></li><li><a href="/ripcord/"><img src="/ripcord/ripcord-icon.webp" alt="" width="104" height="104"><span><b>Ripcord</b><small>Clicks, types, finds, answers</small></span></a></li><li><a href="/porchlight/"><img src="/porchlight/porchlight-icon.webp" alt="" width="104" height="104"><span><b>Porchlight</b><small>Finds, reads up, asks nicely</small></span></a></li></ul></details><a href="/music/">Music</a><a href="/books/">Books</a></nav></header>
+<main class="lost"><div class="lost-in">
+<div class="lost-say"><h1>Nobody home.</h1>
+<p class="lead">This page isn't here. Either the address has a typo, or I moved something and didn't leave a note. Probably the second one.</p>
+<p class="lost-bubble" id="lost" role="status">“I checked under the seats. Nothing but fish.”</p>
+<ul class="lost-ways"><li><a href="/">Take me home</a></li><li><a href="/music/">Play me something</a></li><li><a href="/books/">Read me something</a></li></ul></div>
+<button type="button" class="lost-otis" aria-label="Ask Otis to look again"><img src="/ferry/otter-search.webp" alt="Otis, an otter in a teal captain's hat, peering through a magnifying glass" width="320" height="480"></button>
+</div></main>
+<script>
+{ // Ask Otis again and he looks somewhere else.
+  const said = document.getElementById('lost'), otis = document.querySelector('.lost-otis'); let n = 0;
+  const LINES = ['I checked under the seats. Nothing but fish.', 'Checked the hold. Found a sandwich.', 'I looked in my hat. It is just my head.', 'Still no page. The sandwich was good, though.'];
+  otis.onclick = () => { said.textContent = `“${LINES[++n % LINES.length]}”`; otis.classList.remove('look'); void otis.offsetWidth; otis.classList.add('look'); };
+}
+</script>
+<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
+<nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+<script src="/assets/site.js"></script>
+</body></html>
