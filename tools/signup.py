@@ -44,4 +44,4 @@ def links(rel, html):
     else:
         return html
     assert html.count(end) == 1, rel
-    return html.replace(end, f'{end}<p class="needs-js"><a href="{form}">{line}</a></p>')
+    return html.replace(end, f'{end}<p class="needs-js letter"><a href="{form}">{line}</a></p>')
