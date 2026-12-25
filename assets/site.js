@@ -18,6 +18,27 @@
     });
   }, { passive: true });
 
+  // The phone menu is a strip that scrolls. It stays where it was left from page to page, and only moves
+  // when the current page's name would be out of sight.
+  const strip = document.querySelector(".bar nav");
+  if (strip) {
+    const store = v => { try { if (v === undefined) return sessionStorage.getItem("menu"); sessionStorage.setItem("menu", v); } catch { return null; } };
+    const [left, tapped] = (store() || "0").split(" ");
+    strip.scrollLeft = Number(left) || 0;
+    let tap = "";
+    strip.addEventListener("click", e => { if (e.target.closest("a")) tap = " tapped"; });
+    const here = strip.querySelector("[aria-current]");
+    const show = () => {
+      // The strip fades out over its last 12 percent, so a name in there counts as out of sight. Move only as far as needed.
+      const a = here.getBoundingClientRect(), b = strip.getBoundingClientRect();
+      const end = strip.scrollWidth > strip.clientWidth ? b.right - b.width * .12 : b.right;
+      if (a.left < b.left) strip.scrollLeft += Math.floor(a.left - b.left); else if (a.right > end) strip.scrollLeft += Math.ceil(a.right - end);
+    };
+    // Somebody who came by tapping the menu saw the name to tap it, so the menu does not move for them at all.
+    if (here && !tapped) { show(); document.fonts?.ready.then(show); } // again once the font is in, because the names get wider
+    addEventListener("pagehide", () => store(strip.scrollLeft + tap));
+  }
+
   const seams = [];
   for (const seam of document.querySelectorAll(".seam")) {
     const grip = seam.querySelector(".grip");
@@ -86,7 +107,4 @@
     res.addEventListener("input", show); show();
   }
 
-  // On phones the menu slides sideways: start it at the current page.
-  const here = document.querySelector(".bar nav [aria-current]");
-  if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
 }

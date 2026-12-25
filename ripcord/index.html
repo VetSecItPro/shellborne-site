@@ -17,7 +17,6 @@
 <style>
 /* Shared Shellborne page pieces, from the Vocalina page. */
 .v{width:min(1160px,100%);margin-inline:auto}
-.bar,.foot{padding-inline:max(var(--gut),calc((100% - 1160px)/2))}
 .band.t{padding-block:clamp(32px,4vw,56px)}
 .v h2{font-size:clamp(28px,3vw,38px)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 52px;align-items:center}
@@ -56,7 +55,6 @@
 .dock2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.did{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;max-width:58ch}.did li{margin:0;padding-left:34px;position:relative}.did li::before{content:"";position:absolute;left:0;top:.28em;width:18px;height:10px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);rotate:-45deg}
 .panel{border-radius:16px;background:#0f0d0df2;border:1px solid #ffffff24;padding:24px 26px}.panel .big{font:400 clamp(23px,2.3vw,30px)/1.2 var(--serif);min-height:2.4em;margin:0 0 14px;max-width:none}
 @media(max-width:860px){.dock2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}.bar nav::after{content:"";flex:0 0 13%}}
 :root{--accent:#FFA43A;--ash:#d9dce8;--line:#ffffff2e}
 html{background:#070716}body{background:none}.bar{background:#0a0a1ceb}.foot{background:#0a0a1ceb;position:relative}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
@@ -137,7 +135,6 @@ html{background:#070716}body{background:none}.bar{background:#0a0a1ceb}.foot{bac
   }
   // Less motion switched on or off while the page is open: start over in the right mode.
   matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change', () => location.reload());
-  const here = document.querySelector('.bar nav [aria-current]'); if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.clientWidth / 2 + here.offsetWidth / 2;
   // The opening story lights up as you scroll through it.
   const told = [...document.querySelectorAll('.moment')].map(m => [m, [...m.querySelectorAll('p')].flatMap(p => { p.innerHTML = p.textContent.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...p.children]; })]);
   const tell = () => told.forEach(([m, ws]) => { const r = m.getBoundingClientRect(), k = calm ? 1 : (innerHeight * .82 - r.top) / (r.height * .8 + innerHeight * .12); ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < k)); });
