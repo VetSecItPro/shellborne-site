@@ -70,7 +70,7 @@ def books_home():
     assert shelves.count('<li><a href="/books/') == len(ENGLISH), "a book is missing from the shelves"
     lines = json.dumps([[BOOKS[k]["first"], BOOKS[k]["title"], url(BOOKS[k]), BOOKS[k]["path"], BOOKS[k]["color"], BOOKS[k]["edge"]] for k in ENGLISH], ensure_ascii=False).replace("</", "<\\/")
     b = BOOKS["reckoner1"]
-    return f"""<main>
+    return f"""<main><script>document.documentElement.classList.add('js')</script>
 <section class="band t opening" id="opening" style="--c:{b['color']}"><div class="v"><div class="say"><h1>Go on, open one.</h1><p class="lead">I write novels. There are {len(ENGLISH)} of them so far, and they aren't in the stores yet. So here are the first two chapters of every one.</p>
 <figure><blockquote id="line" aria-live="polite">{e(b['first'])}</blockquote><figcaption>That's how <a id="which" href="{url(b)}">{e(b['title'])}</a> starts.</figcaption></figure>
 <p class="act"><a class="btn main" id="go" href="{url(b)}#read">Keep reading</a><button class="btn needs-js" type="button" id="another">Give me another first line</button></p></div>

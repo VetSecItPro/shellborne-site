@@ -2,6 +2,10 @@
 {
   const $ = id => document.getElementById(id), less = matchMedia('(prefers-reduced-motion:reduce)'), calm = () => less.matches;
 
+  // ---- A bookcase's picture loads when the case is close to the screen.
+  const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('loadpic'); eye.unobserve(e.target); } }), { rootMargin: '1200px 0px' });
+  document.querySelectorAll('.bay').forEach(b => eye.observe(b));
+
   // ---- A first line, and the book it came from.
   const another = $('another');
   if (another) {
