@@ -48,6 +48,14 @@
    ]
   },
   {
+   "path": "sans-suite",
+   "name": "Sans Suite",
+   "line": "Six French officers nobody knows what to do with, and the cases nobody closed.",
+   "books": [
+    "suite1"
+   ]
+  },
+  {
    "path": "morocco",
    "name": "The Morocco novels",
    "line": "One country, a few centuries apart. Each story stands alone.",
@@ -67,7 +75,6 @@
     "titan",
     "manifest",
     "origin",
-    "suite1",
     "sunday"
    ]
   }
@@ -82,8 +89,8 @@
    "other": "",
    "kind": "Espionage",
    "count": 40,
-   "color": "#C99B6A",
-   "edge": "#110C07",
+   "color": "#D8C094",
+   "edge": "#110C08",
    "blurb": [
     "Three years ago, Noah Rennick disappeared into a small town and a smaller life. A van, a toolbox, a careful distance from everyone. It was almost a kind of peace.",
     "He used to belong to a program that officially did not exist. He told himself that was finished.",
@@ -477,8 +484,8 @@
    "other": "",
    "kind": "Espionage",
    "count": 40,
-   "color": "#BF9F81",
-   "edge": "#221A13",
+   "color": "#BF9D7D",
+   "edge": "#1D160F",
    "blurb": [
     "A chemist with no history of heart disease dies of a heart attack. Then a man, in another city. No marks. No questions.",
     "Only a pattern, for anyone left who can read one.",
@@ -985,7 +992,7 @@
    "other": "",
    "kind": "Espionage",
    "count": 46,
-   "color": "#D49352",
+   "color": "#C99458",
    "edge": "#040301",
    "blurb": [
     "For nine months a woman in Vienna has been building a case no court was meant to see. The proof of who ordered her father’s death. The name at the bottom of the order.",
@@ -1701,8 +1708,8 @@
    "other": "",
    "kind": "Espionage",
    "count": 40,
-   "color": "#C99561",
-   "edge": "#1B1917",
+   "color": "#D6B387",
+   "edge": "#1B1919",
    "blurb": [
     "There is a man who is never at the scene of anything.",
     "He moves freight. He signs paper. People die.",
@@ -2206,8 +2213,8 @@
    "other": "",
    "kind": "Espionage",
    "count": 40,
-   "color": "#83A3BF",
-   "edge": "#192128",
+   "color": "#BFB9A3",
+   "edge": "#162028",
    "blurb": [
     "Nineteen men have been waiting seven months on a ship that belongs to no one.",
     "She lies fourteen miles off Malta, outside the island’s water, with no flag, no wages, and the diesel and the rice running down by the day.",
@@ -3247,8 +3254,8 @@
    "other": "",
    "kind": "Legal",
    "count": 40,
-   "color": "#BFA16F",
-   "edge": "#0D0C09",
+   "color": "#BFAB87",
+   "edge": "#0B0A08",
    "blurb": [
     "Orville Vest went up to his log landing every evening God sent, to count what he had. One evening in April somebody was there before him.",
     "The county has a man for it: a mill hand Vest ran off with a plate in his hip, who said in front of a whole breakfast counter where he would put him. It has a careful sergeant, twenty-six years on the job, whose paperwork no one has ever questioned. It has a receipt, a camera and a clock.",
@@ -4134,8 +4141,8 @@
    "other": "",
    "kind": "Suspense",
    "count": 61,
-   "color": "#E88458",
-   "edge": "#452A25",
+   "color": "#E88558",
+   "edge": "#3E2420",
    "blurb": [
     "Cole Bannister reads money the way a tracker reads ground. Handed his firm’s healthcare portfolio to make audit-ready, he finds forty-one hospices that never miss: one number inside a two-tenths-of-a-percent band for eleven quarters, and not one shift in two years a nurse short.",
     "Proving what it hides will cost him everything, and the careful life that kept the money in one room and his soul in another.",
@@ -4706,8 +4713,8 @@
    "other": "",
    "kind": "Suspense",
    "count": 54,
-   "color": "#E5AB78",
-   "edge": "#5A4845",
+   "color": "#D7B590",
+   "edge": "#4C3837",
    "blurb": [
     "A farmer is found dead beside his own well, and his widow does not believe it was his heart.",
     "Cole Bannister came to the drought country to build a life out of the wreckage of his last one. Instead he finds a number that will not fall, a river being sold after everyone has already drunk it, and a family that has owned the water here for a century and learned you can dry a man out slow and legal instead of killing him.",
@@ -5134,8 +5141,8 @@
    "other": "",
    "kind": "Suspense",
    "count": 62,
-   "color": "#DE8756",
-   "edge": "#503B36",
+   "color": "#C98F6D",
+   "edge": "#46312C",
    "blurb": [
     "A dead man who never used. A fund the whole world applauds. A coast going quietly under.",
     "When a carbon scientist turns up dead in a sinking Louisiana bayou parish, called an overdose by everyone but the widow who knew he never touched the stuff, forensic investigator Cole Bannister flies in from Arizona to read the one thing nobody down there wants added up.",
@@ -5584,8 +5591,8 @@
    "other": "",
    "kind": "Suspense",
    "count": 58,
-   "color": "#F3855C",
-   "edge": "#48363B",
+   "color": "#DE856A",
+   "edge": "#342630",
    "blurb": [
     "A thumb drive nobody admits sending. A campus that exists only on a sign. A widow’s well that every buyer in the West Valley suddenly needs.",
     "At a spring-training game outside Phoenix, a man who only carries envelopes stands a drive on the armrest beside Cole Bannister and walks away. On it are a data-center developer’s own diligence files, the data room’s mark stripped off them one file at a time, setting what the company has told its investors about its power, its tenants, and the water for six hundred acres of old alfalfa it has promised to fill with machines against what the paper underneath says. Cole writes two questions on a legal pad, WHO and WHY ME. It is the second that will not let him go.",
@@ -6228,8 +6235,8 @@
    "other": "",
    "kind": "Suspense",
    "count": 39,
-   "color": "#B3B8BF",
-   "edge": "#666567",
+   "color": "#CCC2AE",
+   "edge": "#616265",
    "blurb": [
     "He rode in to wait out an ice storm. He should have ridden on.",
     "For five years Colter has kept a motorcycle between himself and the work he walked away from. The storm that strands him in a dying Oklahoma town uncovers a secret it has buried for thirty-two years, and Colter was raised to read what nobody says aloud. Some silences a man cannot ride past, and some are kept by men who will kill to keep them. He will learn what every nowhere town knows: the kindness it shows a stranger is a debt it pays after he is gone."
@@ -6861,8 +6868,8 @@
    "other": "",
    "kind": "Suspense",
    "count": 40,
-   "color": "#BFAC98",
-   "edge": "#454341",
+   "color": "#E8DEBB",
+   "edge": "#3C3A3A",
    "blurb": [
     "He stopped for a part. He stayed for the boy who answered to the wrong name.",
     "Colter has spent years learning to be nobody.",
@@ -7294,8 +7301,8 @@
    "other": "",
    "kind": "Suspense",
    "count": 39,
-   "color": "#BFB9B1",
-   "edge": "#242221",
+   "color": "#BFB69B",
+   "edge": "#232120",
    "blurb": [
     "He rode in to rest a week. He found a grave the mountain never made.",
     "Colter has spent years learning to read a place the way other men read weather.",
@@ -7695,8 +7702,8 @@
    "other": "",
    "kind": "Sagas",
    "count": 51,
-   "color": "#D4956B",
-   "edge": "#2B2627",
+   "color": "#D48F76",
+   "edge": "#272327",
    "blurb": [
     "The summer the government came to Truett County and shot the cattle it had just paid for, Virgil Hargrave stood at the pens with his back to the fence and let the town watch him do it.",
     "By October he had a well. It came in on the worst ground he owned, and it made a hundred and eighty barrels a day, and it stood a hundred and fifty feet from the line his father and the German’s father had built together, one post and one post, so that neither man could ever call the fence his.",
@@ -8418,8 +8425,8 @@
    "other": "",
    "kind": "Sagas",
    "count": 52,
-   "color": "#D49759",
-   "edge": "#583D21",
+   "color": "#CE9962",
+   "edge": "#573A1F",
    "blurb": [
     "Five months after her wedding, Nell Hargrave Reinholt took her father-in-law’s coat off its hook to look up four ewes, and opened the book he kept in the pocket.",
     "She could read a ledger better than any man in Truett County. She had kept her own family’s since she was sixteen, and there was not a column in that country she could not follow. But on a page dated 1937 there were four numbers, and a line ruled under them the whole width of the paper, and nothing at all written where a sum goes.",
@@ -9277,8 +9284,8 @@
    "other": "",
    "kind": "Sagas",
    "count": 50,
-   "color": "#BFA687",
-   "edge": "#19191C",
+   "color": "#BF9D7E",
+   "edge": "#17171B",
    "blurb": [
     "Jack Hargrave could hold nine figures in his head at once and put them in order. By November of 1982 the family’s drilling company owed twenty-two million dollars, and every dollar of it had been borrowed for a reason he could give you in a sentence.",
     "There was not a reckless dollar in it. He had defended every part of it and been right each time. He was wrong about nothing at all except the one thing that does not go in a column.",
@@ -10368,8 +10375,8 @@
    "other": "",
    "kind": "Sagas",
    "count": 51,
-   "color": "#BFAC95",
-   "edge": "#1F1E1F",
+   "color": "#BFB49C",
+   "edge": "#1C1B1D",
    "blurb": [
     "Josie Reinholt read paper for a living, and her own family sat on both sides of the fence.",
     "She wrote title opinions from a one-room office in Midland with a card table for plats, because a plat will not fit on a desk, and she could catch a division order that was off by fifty-nine millionths. When anybody in the family needed a paper read, she drove the ninety-five miles out to Haskett.",
@@ -11567,8 +11574,8 @@
    "other": "",
    "kind": "Sagas",
    "count": 57,
-   "color": "#BF9769",
-   "edge": "#473C31",
+   "color": "#C19D73",
+   "edge": "#483B30",
    "blurb": [
     "Sam Hargrave had kept a notebook since he was sixteen, and there was almost nothing in it about him. It was what people said, and the date, and where they were standing when they said it, and he had never read the whole of it back. The last entry in the first one was his grandmother asking whether anybody had seen the small colander.",
     "In August of 2013 his great-uncle started to say something in a shed and did not finish it.",
@@ -12346,6 +12353,583 @@
     }
    ]
   },
+  "suite1": {
+   "path": "stay-behind",
+   "title": "Stay Behind",
+   "shelf": "sans-suite",
+   "number": 1,
+   "lang": "en",
+   "other": "",
+   "kind": "Spy thriller",
+   "count": 37,
+   "color": "#88A5BF",
+   "edge": "#2B2F33",
+   "blurb": [
+    "The French State keeps a cupboard for the intelligence officers nobody knows what to do with. Six of them, lent by two services that do not speak to each other, in a building one of those services is moving out of.",
+    "In March a coastal path gives way above a small Breton harbor and opens a Cold War arms cache that was marked for recovery in 1990 and never recovered.",
+    "An eighty-nine-year-old retired harbor pilot tells the gendarmes it is his, and that there is a second one.",
+    "The file says every man in the network was told, long ago, that it was over.",
+    "The cupboard goes: a chief who writes everything down, a gendarme who keeps a tide table face down on his desk, an officer who counts the ways out of every room, and the young man the coordinator’s office has sent to write a report on all of them, every evening by nine.",
+    "Somebody else wants the second cache more. And somebody is reading the report."
+   ],
+   "first": "Hugo de Mérac typed the date, and under it Subject:, and then took his hands off the keys.",
+   "chapters": [
+    {
+     "number": "Chapter One",
+     "title": "Initial Observations",
+     "dateline": "Levallois-Perret · March 3",
+     "text": [
+      [
+       "p",
+       "Hugo de Mérac typed the date, and under it <em>Subject:</em>, and then took his hands off the keys. He had spent a whole day inside the unit, and nobody in it had told him what it was called."
+      ],
+      [
+       "p",
+       "The café stood on the building’s side of the rue de Villiers, toward the corner, with a laminated menu in a stand by the door and a waiter who had set an espresso in front of Hugo before he had finished sitting down. The slip was already under the saucer: 2,60&nbsp;€, in faint purple print. Hugo had not ordered. He had been placed, on sight, among the people from up the street, who were brought the same thing every afternoon and asked nothing, and he found that he minded it less than his mother would have."
+      ],
+      [
+       "p",
+       "Across the road there were no cafés at all. There were railings, a row of plane trees not yet in leaf, a lawn, and behind the lawn the long glass front of a corporate campus letting its people go home. They came out through the gate in twos and threes and took off their lanyards as they reached the sidewalk, and put them in their pockets, and became people again. None of them would be in his report."
+      ],
+      [
+       "p",
+       "The laptop had come from the coordinator’s office on Friday, with an inventory number on a sticker underneath and a page of instructions he had read on the métro. The report was due by nine. It need not be long, the man who had asked for it had said; it need only come every evening. He had said so over a lunch near the Élysée that Hugo had not been allowed to pay for, in the kindest voice anyone had used with him since the minister’s travel note had found its way to a newspaper from Hugo’s inbox. Hugo had not sent it. He had not stopped it, either. The man at lunch had not asked which."
+      ],
+      [
+       "p",
+       "He left the subject line empty, went down two lines, and typed the first sentence he had been sure of all day."
+      ],
+      [
+       "p",
+       "<em>I took up my post at 08:40.</em>"
+      ],
+      [
+       "p",
+       "On the street it had sounded right. On the screen it was his father’s. His father had taken up his post in four prefectures and been photographed on the steps of each one in the embroidered uniform, for the regional paper, and nobody had photographed Hugo on a step. He deleted <em>took up my post</em>. <em>I arrived at 08:40</em> was a schoolboy’s letter home. He deleted that as well. His lips went on moving a little after the words were gone, which Capucine said made him look like a man praying in a bank, and the morning came back to him in the order he had lived it. It began with a crowd."
+      ],
+      [
+       "p",
+       "Line 3 ended at Pont de Levallois-Bécon, and the whole car had been on its feet before the doors opened. They went out together onto the white tile and into one corridor at one pace, people who did this every morning and had no need to look up, and Hugo was carried along at the speed of the slowest coat. Behind them the train sat at the platform with its lights on and nobody in it. Up the stairs it was Paris still, to look at, the same bakeries and the same green pharmacy crosses, but the <em>périphérique</em> was behind him, on the far side of the town, and the city had stopped at it; his mother, asked at lunch where her son was posted now, would say Paris, and would not be lying, quite. Then the street, narrow and one-way. The buildings stood right on the sidewalk, so that every engine came back off the walls twice; the windshields along the curb were still gray with the night, and the sun was on the top floors and not yet on the street. Seven hundred meters, nine minutes. He had spent the nine minutes on one sentence and had reached the barrier still saying it under his breath."
+      ],
+      [
+       "p",
+       "The woman from human resources had been waiting on the other side of the barrier with a visitor’s pass in an envelope. She took him first to the badge office. A man there looked from the photograph to his face and back again and said <em>fourth floor, east</em>, and pushed the badge across the counter. Then she walked him along the ground-floor corridor to the elevators, pressed the button for him, and stood beside him with her hands folded while the numbers came down. She had a lanyard of her own and a voice that had read a great many things aloud."
+      ],
+      [
+       "p",
+       "He filled the wait, since neither of them was looking at the other, by saying that he understood the posting was for a year, more or less."
+      ],
+      [
+       "p",
+       "“In the last year anyone counted,” she said, “the whole State civil service dismissed thirteen people for professional inadequacy. Thirteen, in the whole State.”"
+      ],
+      [
+       "p",
+       "The doors opened. He stepped in. She did not."
+      ],
+      [
+       "p",
+       "“And here, nobody leaves before retirement.”"
+      ],
+      [
+       "p",
+       "She said it as she had said <em>badge office</em>, as a fact correct in every particular. Then the doors met, with her on the far side of them, her hands still folded, and he went up four floors alone with his own face in the steel of the doors."
+      ],
+      [
+       "p",
+       "He typed <em>Human resources was helpful</em> and deleted it, because it was untrue. He typed <em>Human resources was clear about the length of postings</em>, which was true, and read it as his reader would read it, at five past nine, with a glass of something at his elbow. The man would see a young man on his first day asking, in the second paragraph, to be let out. He deleted that too. Then he turned the signet ring on his little finger, once, until the crest was square again."
+      ],
+      [
+       "p",
+       "The letter that assigned him had called it <em>the cell</em>. The badge office had called it <em>the fourth floor, east</em>. The woman from human resources had walked him the length of a corridor and stood with him through two minutes of elevator and had called it nothing at all. Upstairs the corridor ran east past shut doors to a last door that stood open, and beside it, at eye height, someone had screwed a small brushed-steel frame to the wall to hold a card with a name on it. There was no card. The two screws were very clean."
+      ],
+      [
+       "p",
+       "<em>The unit occupies the east side of the fourth floor.</em>"
+      ],
+      [
+       "p",
+       "That one he kept. It was the only sentence of the day that nobody could argue with, and there was no one in it."
+      ],
+      [
+       "p",
+       "The open door gave onto an outer office lined with gray shelving, and the shelving with files, and the files that had not fit on the shelving with the floor. On the spines of half of them was the same violet stamp, square and a little crooked, as if somebody had done a great many of them in one afternoon: <em>classé sans suite</em>. Filed, no further action. He read it in French, as it was meant, and then once more in English, and looked back along the corridor at its row of shut doors, and did not put that in the report either."
+      ],
+      [
+       "p",
+       "The woman at the desk by the window had two screens, reading glasses pushed up into her hair, and a mug of pencils all sharpened to the same length. When he gave his name she gave her surname, Sorbier, the way a clerk confirms an entry. He asked whether Monsieur Thévenin was in."
+      ],
+      [
+       "p",
+       "“No.” She was looking at the left-hand screen. “At the archive. Until five-fifteen.”"
+      ],
+      [
+       "p",
+       "“Is it far, the archive?”"
+      ],
+      [
+       "p",
+       "“No. Third basement.”"
+      ],
+      [
+       "p",
+       "There was a desk by the second window with nothing on it at all, not a pen, its chair pushed in square to the edge. He asked whose it was, in the voice he used at dinners for asking who was sitting where."
+      ],
+      [
+       "p",
+       "“Rouvier. Wednesday.”"
+      ],
+      [
+       "p",
+       "She moved the mug of pencils an inch to her left. She took a pencil from the mug, wrote four words on a pad without looking at the pad, and went back to the left-hand screen."
+      ],
+      [
+       "p",
+       "<em>Mme Sorbier is precise.</em> He took out <em>precise</em>, which was the word men used in reports about women they had found difficult, and his reader was a man who would hear it. He wrote what she had done instead, which was harder: <em>Mme Sorbier knows the head of unit’s timetable to the quarter hour.</em> He looked at it. It made her Thévenin’s secretary, and she would have corrected it, and been right, and he could not see what the correction was. He left it where it was."
+      ],
+      [
+       "p",
+       "The man at the desk against the far wall was lean, gray at the temples, with a good dark coat over the back of his chair and his hands lying still on either side of a keyboard he was not using. Hugo said his name to him, the whole of it, with the <em>de</em>. The man looked up at him, and then back down."
+      ],
+      [
+       "p",
+       "He typed <em>M. Ilić</em>. Kerbrat had told him the name afterward, and spelled it, and Hugo had needed half a minute in the machine’s table of symbols to find the accent on the <em>c</em>. He sat with the name on its own line. Nothing he could have written after it had happened."
+      ],
+      [
+       "p",
+       "Kerbrat himself was a heavy man in a fleece, with an ironed shirt collar showing at the neck, and he had been reading at his desk a small printed booklet that Hugo had not seen since the summers at his grandmother’s: a tide table, the hours of high and low water in their columns and the coefficients beside them. He had laid it face down when Hugo came in. Then he stood up, slowly, in two stages, and rolled his own chair across the carpet tiles, a gray office chair, the only one in the room with arms."
+      ],
+      [
+       "p",
+       "“Take this one,” he said."
+      ],
+      [
+       "p",
+       "“I couldn’t.”"
+      ],
+      [
+       "p",
+       "“You could. I asked for it in January, and it came at Christmas. I’ll ask again in January.” He held the chair by its back until Hugo sat in it. “<em>Adjudant-chef</em> Kerbrat. Gendarmerie. On loan.”"
+      ],
+      [
+       "p",
+       "“So. Is there a list for everything?”"
+      ],
+      [
+       "p",
+       "“For chairs.” Kerbrat went back to the other chair, the one without arms, and lowered himself into it as though it might object. “Coffee, there’s the café on this side, at the corner. They bring it before you ask. They do that for all of us. My wife says they’ve got the only proper espresso between here and Chatou, and she runs a crêperie, she’s allowed opinions about coffee.”"
+      ],
+      [
+       "p",
+       "“And the head of unit? What is he like?”"
+      ],
+      [
+       "p",
+       "Kerbrat turned the tide table over, looked at it, and turned it face down again. “He’s at the archive,” he said, “until a quarter past five.”"
+      ],
+      [
+       "p",
+       "<em>Adjudant-chef Kerbrat (Gendarmerie) was the only member of the unit to offer</em> and there Hugo stopped, because <em>the only</em> made a complaint of the other two, and he did not know whether he meant it against them. He tried <em>Adjudant-chef Kerbrat reads tide tables at his desk</em>. It was true, and it was very good, a line that would go around a dinner table on Friday and come back to him in somebody else’s mouth by Sunday, and his reader collected lines of that kind. Hugo deleted it and wrote that the adjudant-chef had given him a chair."
+      ],
+      [
+       "p",
+       "The waiter came and took the empty cup without being asked for that either, and left the slip where it lay. Beside it on the table the phone lit, face up."
+      ],
+      [
+       "p",
+       "<em>Day one!! Papa has booked for Friday, 20:30, he wants to hear everything. Wear the navy. Proud of you.</em>"
+      ],
+      [
+       "p",
+       "Capucine had given him a year. She had said so at Christmas, at her parents’, in front of her father, in the tone of a woman reserving a table. A year in the <em>placard</em>, and then out, with a good file, and nobody need ever mention the travel note again. Her father had nodded at the word <em>placard</em> as though it were a hospital he had once visited. Hugo picked up the phone to answer her. Through the window, along the sidewalk to his left, a man came out of the building."
+      ],
+      [
+       "p",
+       "He did not come out at once. He stood at the pedestrian gate and held his badge to the reader, and the reader declined him with a small sound Hugo could not hear through the glass but could see in how patiently the man waited, and he held the badge there a second time, without hurry, as though he and the reader had come to an arrangement long ago. He was not tall. His shoulders were narrow under a raincoat that had cost a good deal at some point in the last century, and he carried a folder flat against his chest with his left forearm, as if it held the only copy of something. The gate let him go. He turned toward the corner."
+      ],
+      [
+       "p",
+       "Hugo put the phone down without answering and wrote <em>The head of unit was not available today.</em>"
+      ],
+      [
+       "p",
+       "He took out <em>available</em>. The head of unit had been in the building all day, three floors under the street, and a sentence that said otherwise would be the first thing in the report that somebody could check. He tried <em>The head of unit, whom I have not yet met,</em> and stopped there, at the comma, because the man in the raincoat had reached the café and stopped at the stand by the door, and was reading the laminated menu."
+      ],
+      [
+       "p",
+       "He read the front of it. He turned it over and read the back. His reading glasses hung on a cord against his chest, and he let them hang where they were; he held the menu at the full length of his arm instead and moved his head down it, line by line, with the patience of a man checking one list of names against another. Hugo had read the same menu at a glance and found nothing on it to detain anyone. The man put it back in its stand and came in."
+      ],
+      [
+       "p",
+       "“Monsieur de Mérac.”"
+      ],
+      [
+       "p",
+       "Hugo was on his feet. He was up before he had decided to be, as he had been at every table of his childhood when an older man came into a room, and his voice had found its register before he had. “Monsieur Thévenin. I waited until a quarter past, I’m so sorry, I ought to have...”"
+      ],
+      [
+       "p",
+       "“Madame Sorbier gave you a quarter past five. I came up at twenty-two minutes past. The error is mine.” He had his hand on the back of the other chair. “May I sit down?”"
+      ],
+      [
+       "p",
+       "He was already sitting. Hugo closed the laptop. He did it without hurry, with the small courtesy he had been taught for a letter one has not finished, and it was only when the lid had met the keys that he remembered he had saved nothing since <em>Subject:</em>. He lifted the machine off the table and onto his knees, to give the man room."
+      ],
+      [
+       "p",
+       "Thévenin opened the folder, took out a single sheet, and laid it on the table between them. Then, with the tips of two fingers, he moved it until its lower edge lay along the edge of the table. There was a date in pencil in the margin, and a time, 11:40, in a small upright hand."
+      ],
+      [
+       "p",
+       "“The coordinator’s letter,” he said. “You will have your own copy. This is the one I received, and I have read it four times.”"
+      ],
+      [
+       "p",
+       "“I hope it describes me better than I would.”"
+      ],
+      [
+       "p",
+       "“It describes you in one sentence.” He did not look at the sentence; he knew where it was. “Before I read it to you, may I ask whether anyone has told you what the cell holds?”"
+      ],
+      [
+       "p",
+       "“Nobody’s told me what it’s called.” Hugo heard himself say it lightly, as a joke against himself, the tone that had carried him down every corridor of the coordinator’s offices. “I’ve been trying to put a name at the top of a page all afternoon. I’ve gotten as far as the colon, and I’ve started to suspect the colon is all there is.”"
+      ],
+      [
+       "p",
+       "“It has a name,” Thévenin said. “The name is in a decree, and the decree is not published, and this is a café.” He touched the corner of the letter, which had not moved. “On the telephone people say the fourth floor. In writing, they do not call it anything. They write to me.”"
+      ],
+      [
+       "p",
+       "“Then I’ve read you,” Hugo said. “I think I have. At the coordinator’s, I did the summaries. Whatever the services sent up, I made it shorter for people who didn’t have time to read it long.”"
+      ],
+      [
+       "p",
+       "“We send one note a quarter. It is four pages.”"
+      ],
+      [
+       "p",
+       "“It was always four pages. I remember thinking it was the best-punctuated thing that came across my desk.”"
+      ],
+      [
+       "p",
+       "“Thank you,” Thévenin said. “Nobody has mentioned the punctuation before. Did you make it shorter?”"
+      ],
+      [
+       "p",
+       "“I made it a paragraph.”"
+      ],
+      [
+       "p",
+       "“Then the paragraph is what was read.” Thévenin added nothing to it, and waited with his hands flat on the folder, and Hugo, who had written that paragraph at the end of some long afternoon and forgotten it by the evening, found he could not remember a word of it."
+      ],
+      [
+       "p",
+       "“And the files? Half of them have the same stamp.”"
+      ],
+      [
+       "p",
+       "“It is more than half. The register will give you the figure; Madame Sorbier keeps it.” Thévenin looked at the window, at the lawn across the road and the last of the lanyards going into pockets, and back. “<em>Classé sans suite</em> is the correct decision in almost every case that reaches us. There is a depot that was emptied in 1977 and has been recorded ever since as full. There is a source who has been dead since 1988 and is still on a list of people to be sent a card at Christmas. Somebody has to establish that there is nothing there, and sign that there is nothing there, and date it. That is most of what we do, Monsieur de Mérac, and it is done correctly.”"
+      ],
+      [
+       "p",
+       "“Then I can help with that.”"
+      ],
+      [
+       "p",
+       "Thévenin put one finger on the letter, below the sentence he had not looked at."
+      ],
+      [
+       "p",
+       "“It says that you are assigned to the cell to assist with the consolidation of its archives ahead of the move.” He took the finger away. “The cell has no archives of its own. What it holds, it holds on behalf of the services that sent it, and they will move their own boxes. And nobody is ever sent here to help.”"
+      ],
+      [
+       "p",
+       "Hugo smiled first. He felt it arrive on his face before anything else did. It was the smile that had gotten him out of a headmaster’s office at eleven and into most rooms since, and he let it stay, because there was nothing else ready to take its place. “Then I’ll have to be the exception.”"
+      ],
+      [
+       "p",
+       "“The decree does not provide for one,” Thévenin said. There was nothing unkind in his face. He reached across to the next table for its menu, and opened it, and began again from the top."
+      ],
+      [
+       "p",
+       "Under the table, Hugo lifted the lid of the laptop an inch. The screen lit his knee. He found the two keys by feel and pressed them, and then the key that accepted whatever name the machine had chosen for the file, and let the lid down again until it closed."
+      ]
+     ]
+    },
+    {
+     "number": "Chapter Two",
+     "title": "Maintenance of Materiel",
+     "dateline": "Levallois-Perret · March 4",
+     "text": [
+      [
+       "p",
+       "Thévenin typed his password into the State’s pension portal before he opened his mail, as he did every working morning, and the page came up at twenty past eight."
+      ],
+      [
+       "p",
+       "It was his individual account. The portal took care to distinguish it in small print from its simulator, and it held only what had already happened to him. His quarters ran to the end of the year before last, because a year’s service reached the account only in the May of the year after, so that the quarters of last year would be his in the spring. He read the total. It was the total he had read the morning before, and he closed the page."
+      ],
+      [
+       "p",
+       "The rest he kept in a spreadsheet of his own, with three tabs along the foot of it. The first tab was the law in force, under which a man born in February 1964 could leave at sixty-three, and its one yellow cell held the date he had entered on the day the law was published: February, the one after next. The second and third tabs belonged to the talks on pensions that had opened at the end of last month, and he had built them on the evening of the twenty-seventh, from what the newspapers said the talks might do. The second tab was a return to the old legal age of sixty-two, which the unions had asked for, and the third kept the age where the law in force had set it and reopened only the years of contribution. Their yellow cells were empty. A text that had not been voted gave no date. He did not enter one on behalf of a law that did not yet exist."
+      ],
+      [
+       "p",
+       "He left the spreadsheet open beneath the mail, where it would stay until he went home. Then he read the night’s messages in the order of their arrival. There were three circulars, which he filed. There was also a note from general services about the move to the new headquarters at Saint-Ouen, just north of Paris. It called the heads of unit to a meeting on the planning of the move, with a date, a room and an hour. It gave no date for the move itself. He read it twice to be sure of that."
+      ],
+      [
+       "p",
+       "Sami Benali’s message arrived at ten past nine."
+      ],
+      [
+       "p",
+       "Its subject line was <em>Removal of the beverage machine, fourth floor east: observation entered in the register</em>. Its body was numbered from one to five, as all of Sami’s messages were numbered. Each point was a single sentence, with its source in parentheses after it. Thévenin read it through at his desk, once. Because the first point concerned a fact he could verify himself by walking twelve meters, he stood up and went into the outer office."
+      ],
+      [
+       "p",
+       "The machine had stood against the wall between the door and the first run of gray shelving. It was gone. Where it had stood there was now a rectangle of carpet tile, darker and cleaner than the tiles around it, with a pale dent at each corner of it and an empty socket above it at knee height. Sami was standing beside the rectangle. He was a compact man of forty-six in a V-necked sweater over a tie, and he had the health and safety register open along his forearm and a fountain pen clipped to its spine, and he had placed himself facing the door of the inner office, which no rule required of him, at fourteen minutes past nine, four minutes after his message had come up on Thévenin’s screen, with the pen capped and the register already written up."
+      ],
+      [
+       "p",
+       "“It was there at twenty past six last night, Monsieur Thévenin,” Sami said. “I left at twenty past six. I badged out at twenty past six, and the clock will confirm it.”"
+      ],
+      [
+       "p",
+       "“I have read your message.”"
+      ],
+      [
+       "p",
+       "“Then you’ve seen point one. It was removed without notice. Point two, no notice was posted afterward, not on this floor and not at the elevators. I looked at the elevators at eight.” He turned the register a quarter turn toward Thévenin without letting go of it. “Point three is this. The decree on health and safety in the civil service obliges every service to keep a register, and gives every agent the right to write in it. I have written in it. Seven lines. I’ve dated them.”"
+      ],
+      [
+       "p",
+       "Thévenin read the seven lines. Each of them was correct, to the comma, and they ended, after the date, in a space ruled in pencil exactly as wide as four digits."
+      ],
+      [
+       "p",
+       "“Point four is who asked for it to be taken,” Sami said. “It went down in the service elevator and out through the delivery bay in a van, and the van was one of the pool’s. Any use of a pool vehicle goes in the pool register. The pool register is signed by the officer responsible for the pool. He booked this removal on Friday, for Monday evening, and signed the van out the same day, before his rest days began. The booking sheet in the delivery bay gives the van, the evening and his signature, and no requester. So the pool register will say who requested the removal of our machine and where it has been taken.”"
+      ],
+      [
+       "p",
+       "“And the officer responsible for the pool has told you this?”"
+      ],
+      [
+       "p",
+       "“The officer responsible for the pool is on his rest days.” Sami said it slowly, and gave the man his whole title again, word for word. “He has had his thirty-five consecutive hours of weekly rest, which the regulations guarantee him as a minimum. Today he is on his days of reduced working time, which he has accrued under the decree on working hours. I didn’t telephone him at home, and I won’t. They are his by right, Monsieur Thévenin, as the coffee was ours.”"
+      ],
+      [
+       "p",
+       "“Was it ours?”"
+      ],
+      [
+       "p",
+       "“Point five.” Sami said it with his eyes on Thévenin and his thumb holding the register’s page. “The machine belongs to the building. The beans belonged to the unit. A kilo bag, bought from the collection on the twenty-fourth of February, and I keep the tin and the receipts. The hopper was half full when I left. The machine I leave to the building. I am entering an observation on the conditions of work, and I am requesting the return of the unit’s beans.”"
+      ],
+      [
+       "p",
+       "Across the office Kerbrat came in with his fleece still zipped to the chin and a paper cup from the café at the corner in his hand. The barrier had refused his card twice, he told the room, as it did every morning. He stopped at the dark rectangle and looked down at it. Then he looked at the socket, and went on to his desk."
+      ],
+      [
+       "p",
+       "A service was obliged to keep the register and to let any agent write in it. Sami had written in it correctly, in ink, with the date. Nothing in the decree made a coffee machine a condition of work, and nothing in it said that a coffee machine was not one, and where a decree was silent in both directions an observation stood until somebody answered it, which in this building would be general services, in writing, before the end of the week. He took the pen from its clip and wrote 4417 in the space that had been ruled for it, and under the number the date and the time, 4 March, 09:24."
+      ],
+      [
+       "p",
+       "“I will ask general services where the machine has gone, Monsieur Benali,” he said, “and I will ask in writing, so that their answer is dated too. I will ask about the beans in a separate paragraph.”"
+      ],
+      [
+       "p",
+       "“Thank you, Monsieur Thévenin.” Sami closed the register over the pen and held it against his chest with both hands. “I’ll note that you have asked.”"
+      ],
+      [
+       "p",
+       "He wrote the letter to general services at his desk before he did anything else, because a request made in a corridor carried no date, and a request with no date was only a conversation. The first paragraph asked where the beverage machine removed from the fourth floor, east side, on the evening of 3 March had been taken, and at whose request. The second asked, separately and without reference to the first, for the return of the coffee beans the machine had held when it went, and it gave their owner as the unit’s staff collection, which had bought them on 24 February, and whose receipts Monsieur Benali kept. He read the second paragraph again. He left it as it stood. It would be stamped on arrival like any other paragraph in any other letter, and the stamp would give it a date and a minute. He signed with his name and his number and put the letter in the folder for the afternoon. It was nine forty."
+      ],
+      [
+       "p",
+       "The coordinator’s message came at nine forty-seven, forwarded under two lines of courtesy from a woman on the coordinator’s staff whose name Thévenin knew from the bottom of other people’s messages, and under the courtesy was a question from the Prime Minister’s office. It concerned one line of the cell’s budget, which it quoted in full, <em>maintenance of materiel, north Brittany zone</em>, and the payment made against that line every January. It asked only what the line was for. The coordinator’s office would be grateful for an answer within ten days."
+      ],
+      [
+       "p",
+       "A message that said ten days and said nothing else would be read by the coordinator’s office as ten calendar days, which put the answer on the coordinator’s desk on the fourteenth of March. Thévenin printed the message. He laid the printed sheet on the desk with its foot against the desk’s edge. Then he corrected it, once, by a millimeter. He opened the cell’s budget on the screen beside the spreadsheet, found the line and read it to the end, and could not say what it was."
+      ],
+      [
+       "p",
+       "He had signed the cell’s budget proposal every autumn since the decree created the cell. A line that was carried forward from one year to the next required no new justification, which was the rule, and that was why nobody had ever asked him to justify this one, and why he could not. He went to the door and asked whether Madame Sorbier could spare him a moment. She came in with a pencil from her mug already in her hand. She shut the door behind her without being asked, and stood on the far side of the desk, where the printed sheet lay the wrong way around for her. He turned it to face her. She read the quoted line and looked up at him."
+      ],
+      [
+       "p",
+       "“Maintenance of materiel, north Brittany zone,” she said."
+      ],
+      [
+       "p",
+       "“You know the line.”"
+      ],
+      [
+       "p",
+       "“I have read the budget.”"
+      ],
+      [
+       "p",
+       "“The Prime Minister’s office would like to know what it is for, by way of the coordinator, by the fourteenth of March. I have signed the budget that carries it every year since the decree, and I cannot tell them.” He set the tip of his index finger under the quoted line, and then lifted it. “I believe it began with the cell, in the first budget I signed after the decree.”"
+      ],
+      [
+       "p",
+       "“No. Since 1984. In francs before.” She left the sheet where it lay, and held the pencil point upward at her side. “The first payment was made in January 1984, and it has been made every January since, within the same week, to the same payee, for the same sum. It was four thousand francs until the changeover. Since then it has been six hundred and nine euros and eighty cents, which is four thousand francs at the legal conversion rate, to the cent, and it has never once been revised.”"
+      ],
+      [
+       "p",
+       "“Revised by whom?”"
+      ],
+      [
+       "p",
+       "“By anyone. A lease is usually indexed. An index moves every year. This sum has not moved in forty-one years.”"
+      ],
+      [
+       "p",
+       "“Then it is a lease.”"
+      ],
+      [
+       "p",
+       "“No. It is a line in a budget. Whether it is a lease depends on what it pays for, and the line says materiel.” She brought her reading glasses down out of her hair and folded them shut in her hand. “It is called maintenance of materiel. Our inventory has three hundred and eighteen lines. Not one of them is in north Brittany. The westernmost item we hold is a filing cabinet in Rennes, which is Brittany’s capital, inland at its eastern end, and it is empty.”"
+      ],
+      [
+       "p",
+       "Thévenin looked at the line on the screen, which sat below the line for the franking machine and above the line for the shredding contract, where it had stood through every budget he had signed. A payment that maintained materiel the cell did not hold, in a zone where it held nothing, was not a payment the decree’s mandate described, unless the materiel belonged to one of the dead structures the decree had given the cell, in which case it was precisely the cell’s business, and had been since the day the cell was created."
+      ],
+      [
+       "p",
+       "“Somebody authorized it,” he said. “In 1984, somebody signed a page.”"
+      ],
+      [
+       "p",
+       "“The authorization should be in the annexes that came over with the line. They were scanned during the second reorganization. The scans are poor.” She put the glasses back up into her hair. “I can have it by half past eleven.”"
+      ],
+      [
+       "p",
+       "“May I ask you to have it by half past eleven, then?”"
+      ],
+      [
+       "p",
+       "She had it at twenty-six minutes past. She came in without knocking, which she did only when she was early. She laid on his desk a printout of a single typed page that had been photocopied at least once before anybody had scanned it, so that the letters had thickened, and the stamp in the corner had spread into a gray smudge with a date in it that could not be read. The heading was in capitals. The sum was in francs, four thousand, in figures and again in words. Below it, where a name should have been, there was no name at all, only four digits written by hand above a line, and around the four digits a circle in soft pencil that was hers."
+      ],
+      [
+       "p",
+       "0874."
+      ],
+      [
+       "p",
+       "“It is signed by number,” she said. “The number is not a DST number. It is one of ours.”"
+      ],
+      [
+       "p",
+       "“A colonel’s number, then.”"
+      ],
+      [
+       "p",
+       "“Lower than any colonel’s number I have seen. The numbers were given in order of arrival, and they follow an officer for his whole career. Every number under one thousand was given before 1950. The officers who came in the year I did were given numbers in the six thousands.” She tapped the desk an inch from the circle with the blunt end of the pencil. “The officer who held the number died in December 1990.”"
+      ],
+      [
+       "p",
+       "“You have his name.”"
+      ],
+      [
+       "p",
+       "“The directory gives me, an officer of the technical directorate on detachment, his number and the date of his death, and stops there. The name is in his personnel file. My house opens a personnel file only on a written request, with a reason taken from its own list, and a question from the Prime Minister’s office is not on the list. I read the list at ten past eleven. There are fourteen reasons on it.”"
+      ],
+      [
+       "p",
+       "A commitment of expenditure, such as a lease, ran until somebody with standing ended it, by a letter that carried a date and a number, and the only person on this page with that standing was named by number and by nothing else. He had been dead for thirty-four years. Thévenin took a pencil from the tray and did not write anything with it."
+      ],
+      [
+       "p",
+       "“And the payee?” he said."
+      ],
+      [
+       "p",
+       "“The payee is the next thing I am doing.” She picked up the printout, looked once more at the smudge of the stamp, and put it down again exactly where it had been. “You asked for half past, Monsieur Thévenin. You have four minutes to spare.”"
+      ],
+      [
+       "p",
+       "He spent them, and some minutes more, on two sentences to the coordinator’s office, acknowledging receipt of the question of 4 March and undertaking to answer it by the fourteenth. He did not say what the line was, since he did not know, and he did not say that he did not know, either, since by the fourteenth he intended to. He read the two sentences against the coordinator’s two lines of courtesy. His own were the shorter by a clause. He sent them at eleven fifty-one."
+      ],
+      [
+       "p",
+       "At half past three he took the letter down to general services, on the floor above the lobby. The woman at the counter read both paragraphs through with her lips closed. She stamped his copy with the date and the minute, 15:31. Then she told him, without being asked, that removals went out in the pool’s van and that the pool’s register would show it, and that the officer who held the register was on his rest days, and that anything needing the register would keep until he was back. Thévenin thanked her. He did not ask when the officer would be back. His letter had not put that question, and she had answered the one it had."
+      ],
+      [
+       "p",
+       "It was twenty to four. He was in the fourth-floor corridor again, on his way back to his office with the stamped copy in his folder, when Hugo de Mérac came out of the outer office with a coffee from the corner. He stood aside to let Thévenin pass, and then did not let him pass."
+      ],
+      [
+       "p",
+       "“Monsieur Thévenin. I hope I’m not keeping you.”"
+      ],
+      [
+       "p",
+       "“You are not, Monsieur de Mérac.”"
+      ],
+      [
+       "p",
+       "“So, I wanted to ask you something, and I’d rather ask you than anyone else, because I asked human resources yesterday and I’m not sure I understood her.” He held the cup in both hands. It was the second cup from the corner that Thévenin had seen on the fourth floor since nine, and Monsieur Benali’s seven lines in the register explained both. “How long do people generally stay? Here, I mean. On the fourth floor.”"
+      ],
+      [
+       "p",
+       "Thévenin considered the question. It had been asked of the right office the day before and answered correctly by it, and it did not need to be answered twice. He answered the one beside it."
+      ],
+      [
+       "p",
+       "“Nobody here is ever sent away, Monsieur de Mérac.”"
+      ],
+      [
+       "p",
+       "Hugo smiled at once, and kept smiling, and turned the cup a little in his hands. “That’s very reassuring. I think.”"
+      ],
+      [
+       "p",
+       "“The coffee machine was sent away last night,” Thévenin said. “Monsieur Benali has entered it in the register. If you would like coffee, Adjudant-chef Kerbrat recommends the café at the corner, and I believe you have found it.”"
+      ],
+      [
+       "p",
+       "“I’ve found it, thank you. The adjudant-chef was quite right about it, and I’ve told him so.”"
+      ],
+      [
+       "p",
+       "“Good afternoon, Monsieur de Mérac,” Thévenin said, and went on along the corridor to his office. He filed the stamped copy under the day’s date in the folder for general services, and he had been at his desk for more than an hour, with the budget open beside the spreadsheet, when Madame Sorbier appeared in his doorway. It was ten to five. She had a sheet of paper in one hand and nothing in the other. That meant she had found what she was looking for, and that it fit on one page."
+      ],
+      [
+       "p",
+       "“The payee is a notary’s client account,” she said. “In Paimpol.”"
+      ],
+      [
+       "p",
+       "Paimpol was on the north coast of Brittany, a day’s drive west, in the Côtes-d’Armor. So the line, at least, had named its own zone correctly. Thévenin held out his hand for the sheet. She gave it to him across the desk."
+      ],
+      [
+       "p",
+       "“The account is held at the <em>Caisse des dépôts</em>, which is where a notary is required to keep his clients’ money,” she said. “The payment goes from the Treasury to the account, and from the account, I assume, to whoever the notary pays on our behalf. That part I cannot see yet. And the notary has been dead since 2003.”"
+      ],
+      [
+       "p",
+       "“Then who receives it?”"
+      ],
+      [
+       "p",
+       "“No one by his name. The office continued under another name, and kept the account. The account number has not changed since 1984.” She stood a step back from his desk, with her empty hands at her sides, and went on. “The office acknowledges receipt every January. It acknowledged this January’s on the sixteenth.”"
+      ],
+      [
+       "p",
+       "The sheet was an extract from the Treasury’s record of the line, a single row in small type, and at the right-hand end of the row, after an account number he did not recognize, was the sum: 609,80&nbsp;€. Thévenin took the pencil he had not used that morning, and in the margin of the Prime Minister’s question, beside the line it quoted, he wrote the date and the time, 4 March, 16:52. Under them he wrote the name of the town. He wrote nothing else, since nothing else on the sheet was yet a name."
+      ],
+      [
+       "p",
+       "When she had gone, he opened the register of holdings. It listed every structure in abeyance that either house had sent the cell under the decree, and under each structure its depots, its funds and its sources. He typed <em>Paimpol</em> into the search field. He pressed the key. The search ran through the register from its first entry to its last. It came back with the word still in the field and one line under it. <em>No record matches your search.</em>"
+      ]
+     ]
+    }
+   ]
+  },
   "renegade": {
    "path": "the-renegade-sea",
    "title": "The Renegade Sea",
@@ -12355,8 +12939,8 @@
    "other": "",
    "kind": "Historical novel",
    "count": 52,
-   "color": "#BFA581",
-   "edge": "#2F302C",
+   "color": "#BFA985",
+   "edge": "#2D2D29",
    "blurb": [
     "Sale, on the Bou Regreg. Driven out of Spain as a child, Gaspar Belvis became Amin: interpreter, ransom-broker, and second to the Dutch renegade Murad Reis in the strangest state in the world, a republic of the stateless, run by corsairs, feared from the Canaries to Iceland.",
     "He keeps the accounts. He translates between three peoples who trust nothing but the tide. And when the fleet turns north, toward a harmless people who have never needed a wall, Amin must weigh the only two things he has left: the faith his family was made to leave, and the trade that let him live.",
@@ -12737,8 +13321,8 @@
    "other": "",
    "kind": "Historical novel",
    "count": 57,
-   "color": "#BF9663",
-   "edge": "#3B3329",
+   "color": "#BF996D",
+   "edge": "#42362B",
    "blurb": [
     "A king dies on the field, and it falls to one man to write him dead at a better hour.",
     "He is the sultan’s chronicler. His trade is the beautiful lie.",
@@ -12934,8 +13518,8 @@
    "other": "liars-fr",
    "kind": "Wartime thriller",
    "count": 51,
-   "color": "#C99C5D",
-   "edge": "#1A1B18",
+   "color": "#C6A56F",
+   "edge": "#1D1E1A",
    "blurb": [
     "Casablanca, 1942. Vichy rules the coast and the Germans keep the best tables, and every café is a listening post, every friendship a transaction.",
     "Winslow Endicott came to the coast a broken man: a Boston shipping heir grieving the pilot brother who flew off to a war America had not yet joined, recruited as the unseen “thirteenth man” among Robert Murphy’s vice-consuls. His orders are simple, and deniable. Find the leak bleeding the network to the Germans before the largest secret of the war comes ashore.",
@@ -13284,8 +13868,8 @@
    "other": "liars",
    "kind": "Thriller historique",
    "count": 51,
-   "color": "#C9995C",
-   "edge": "#191B17",
+   "color": "#C09861",
+   "edge": "#191A17",
    "blurb": [
     "Casablanca, 1942. Vichy règne sur la côte, les Allemands se réservent les meilleures tables, et chaque café est un poste d’écoute, chaque amitié, un marché.",
     "Winslow Endicott est arrivé sur la côte en homme brisé : héritier d’une maison d’armement de Boston, en deuil du frère aviateur parti pour une guerre que l’Amérique n’avait pas encore faite, recruté comme le « treizième homme », invisible parmi les vice-consuls de Robert Murphy. Ses ordres sont simples, et reniables. Trouver la fuite qui livre le réseau aux Allemands avant que le plus grand secret de la guerre n’aborde le rivage.",
@@ -13634,8 +14218,8 @@
    "other": "",
    "kind": "Historical novel",
    "count": 47,
-   "color": "#58A5E8",
-   "edge": "#1F2D38",
+   "color": "#D4C5A3",
+   "edge": "#1A2A38",
    "blurb": [
     "Tangier, Morocco, 1955. Nine countries administer the city and not one of them is answerable for it. That is not a flaw in the arrangement. That is what the money comes for.",
     "He is found on the sand below the sea wall at first light. Nobody covers him. No office comes for him for ten hours.",
@@ -15173,8 +15757,8 @@
    "other": "",
    "kind": "Spy thriller",
    "count": 63,
-   "color": "#BFB3A0",
-   "edge": "#171A1E",
+   "color": "#E8DDB7",
+   "edge": "#13161A",
    "blurb": [
     "A boy is brought into a trauma bay in Lyon, France, his wounds closed with a technique the surgeon recognizes as his own.",
     "Dr. Tomas Amari wrote the doctrine years ago, for people who taught it to government operatives. Someone is teaching it to children now, and practicing it on them.",
@@ -15910,8 +16494,8 @@
    "other": "",
    "kind": "Science fiction",
    "count": 51,
-   "color": "#CF8F4F",
-   "edge": "#724219",
+   "color": "#DE9254",
+   "edge": "#6B3B14",
    "blurb": [
     "They sent her to the silence at the edge of the solar system. She did not know the silence was keeping something.",
     "For fourteen months Sandrine Hartmann has held the loneliest post in human history: one chemist, one habitat, on the frozen shore of a methane sea on Saturn’s largest moon, a billion miles and an hour and a half of radio-lag from another living voice. Then a routine sample comes back wrong. And the next. The most exotic chemistry in the solar system has begun to do something no chemistry should, and she is the only one close enough to see it.",
@@ -16762,8 +17346,8 @@
    "other": "manifest-fr",
    "kind": "Science fiction",
    "count": 67,
-   "color": "#E2A95A",
-   "edge": "#79603A",
+   "color": "#C9934D",
+   "edge": "#755B33",
    "blurb": [
     "There is room for thousands. There are eight billion. Someone has to hold the pen.",
     "A passing black hole shatters the Moon, and Earth has twenty-six months before the sky begins to fall. The only refuge is the cloud deck of Venus, where a city can float on breathable air.",
@@ -17402,8 +17986,8 @@
    "other": "manifest",
    "kind": "Science-fiction",
    "count": 67,
-   "color": "#E1A657",
-   "edge": "#795E37",
+   "color": "#C9934D",
+   "edge": "#735830",
    "blurb": [
     "Il y a de la place pour quelques milliers. Ils sont huit milliards. Quelqu’un doit tenir la plume.",
     "Un trou noir de passage brise la Lune, et il reste vingt-six mois à la Terre avant que le ciel ne tombe. Le seul refuge est le pont de nuages de Vénus, où une ville peut flotter sur de l’air respirable.",
@@ -18042,8 +18626,8 @@
    "other": "",
    "kind": "Political thriller",
    "count": 40,
-   "color": "#BF9769",
-   "edge": "#09090B",
+   "color": "#D7CCA9",
+   "edge": "#08080A",
    "blurb": [
     "Nobody in Cedar Rapids, Iowa, has ever had a reason to look twice at Joan Sayer. For as long as her son can remember, she taught grown people to read, evenings, at the library. She ties her tomatoes with strips of an old pillowcase from a jar by the back step, and she has sat in the third chair from the aisle at every town hall her son has ever held, in the same gray cardigan, buttoned to the throat. She has worked very hard to be that easy to overlook.",
     "Now her son’s name is on a short list for vice president, and the lawyers who vet him have a question for every year of a man’s life. One of them is about his mother.",
@@ -19072,583 +19656,6 @@
       [
        "p",
        "He’d answer her later. He set the bag down on the passenger seat. It had caught one drop crossing the lot, high up near the fold. He sat with the engine off and the rain coming down the windshield in sheets and the wipers still. Under the laundromat’s awning a sparrow had come in out of it and stood on the lip of the sidewalk with its feathers fluffed out and one foot drawn up into them. Every so often it leaned out and looked at the rain, and drew its head back in. He watched it do that, and waited, and it did it again."
-      ]
-     ]
-    }
-   ]
-  },
-  "suite1": {
-   "path": "stay-behind",
-   "title": "Stay Behind",
-   "shelf": "alone",
-   "number": null,
-   "lang": "en",
-   "other": "",
-   "kind": "Spy thriller",
-   "count": 37,
-   "color": "#80A0C9",
-   "edge": "#2F3135",
-   "blurb": [
-    "The French State keeps a cupboard for the intelligence officers nobody knows what to do with. Six of them, lent by two services that do not speak to each other, in a building one of those services is moving out of.",
-    "In March a coastal path gives way above a small Breton harbor and opens a Cold War arms cache that was marked for recovery in 1990 and never recovered.",
-    "An eighty-nine-year-old retired harbor pilot tells the gendarmes it is his, and that there is a second one.",
-    "The file says every man in the network was told, long ago, that it was over.",
-    "The cupboard goes: a chief who writes everything down, a gendarme who keeps a tide table face down on his desk, an officer who counts the ways out of every room, and the young man the coordinator’s office has sent to write a report on all of them, every evening by nine.",
-    "Somebody else wants the second cache more. And somebody is reading the report."
-   ],
-   "first": "Hugo de Mérac typed the date, and under it Subject:, and then took his hands off the keys.",
-   "chapters": [
-    {
-     "number": "Chapter One",
-     "title": "Initial Observations",
-     "dateline": "Levallois-Perret · March 3",
-     "text": [
-      [
-       "p",
-       "Hugo de Mérac typed the date, and under it <em>Subject:</em>, and then took his hands off the keys. He had spent a whole day inside the unit, and nobody in it had told him what it was called."
-      ],
-      [
-       "p",
-       "The café stood on the building’s side of the rue de Villiers, toward the corner, with a laminated menu in a stand by the door and a waiter who had set an espresso in front of Hugo before he had finished sitting down. The slip was already under the saucer: 2,60&nbsp;€, in faint purple print. Hugo had not ordered. He had been placed, on sight, among the people from up the street, who were brought the same thing every afternoon and asked nothing, and he found that he minded it less than his mother would have."
-      ],
-      [
-       "p",
-       "Across the road there were no cafés at all. There were railings, a row of plane trees not yet in leaf, a lawn, and behind the lawn the long glass front of a corporate campus letting its people go home. They came out through the gate in twos and threes and took off their lanyards as they reached the sidewalk, and put them in their pockets, and became people again. None of them would be in his report."
-      ],
-      [
-       "p",
-       "The laptop had come from the coordinator’s office on Friday, with an inventory number on a sticker underneath and a page of instructions he had read on the métro. The report was due by nine. It need not be long, the man who had asked for it had said; it need only come every evening. He had said so over a lunch near the Élysée that Hugo had not been allowed to pay for, in the kindest voice anyone had used with him since the minister’s travel note had found its way to a newspaper from Hugo’s inbox. Hugo had not sent it. He had not stopped it, either. The man at lunch had not asked which."
-      ],
-      [
-       "p",
-       "He left the subject line empty, went down two lines, and typed the first sentence he had been sure of all day."
-      ],
-      [
-       "p",
-       "<em>I took up my post at 08:40.</em>"
-      ],
-      [
-       "p",
-       "On the street it had sounded right. On the screen it was his father’s. His father had taken up his post in four prefectures and been photographed on the steps of each one in the embroidered uniform, for the regional paper, and nobody had photographed Hugo on a step. He deleted <em>took up my post</em>. <em>I arrived at 08:40</em> was a schoolboy’s letter home. He deleted that as well. His lips went on moving a little after the words were gone, which Capucine said made him look like a man praying in a bank, and the morning came back to him in the order he had lived it. It began with a crowd."
-      ],
-      [
-       "p",
-       "Line 3 ended at Pont de Levallois-Bécon, and the whole car had been on its feet before the doors opened. They went out together onto the white tile and into one corridor at one pace, people who did this every morning and had no need to look up, and Hugo was carried along at the speed of the slowest coat. Behind them the train sat at the platform with its lights on and nobody in it. Up the stairs it was Paris still, to look at, the same bakeries and the same green pharmacy crosses, but the <em>périphérique</em> was behind him, on the far side of the town, and the city had stopped at it; his mother, asked at lunch where her son was posted now, would say Paris, and would not be lying, quite. Then the street, narrow and one-way. The buildings stood right on the sidewalk, so that every engine came back off the walls twice; the windshields along the curb were still gray with the night, and the sun was on the top floors and not yet on the street. Seven hundred meters, nine minutes. He had spent the nine minutes on one sentence and had reached the barrier still saying it under his breath."
-      ],
-      [
-       "p",
-       "The woman from human resources had been waiting on the other side of the barrier with a visitor’s pass in an envelope. She took him first to the badge office. A man there looked from the photograph to his face and back again and said <em>fourth floor, east</em>, and pushed the badge across the counter. Then she walked him along the ground-floor corridor to the elevators, pressed the button for him, and stood beside him with her hands folded while the numbers came down. She had a lanyard of her own and a voice that had read a great many things aloud."
-      ],
-      [
-       "p",
-       "He filled the wait, since neither of them was looking at the other, by saying that he understood the posting was for a year, more or less."
-      ],
-      [
-       "p",
-       "“In the last year anyone counted,” she said, “the whole State civil service dismissed thirteen people for professional inadequacy. Thirteen, in the whole State.”"
-      ],
-      [
-       "p",
-       "The doors opened. He stepped in. She did not."
-      ],
-      [
-       "p",
-       "“And here, nobody leaves before retirement.”"
-      ],
-      [
-       "p",
-       "She said it as she had said <em>badge office</em>, as a fact correct in every particular. Then the doors met, with her on the far side of them, her hands still folded, and he went up four floors alone with his own face in the steel of the doors."
-      ],
-      [
-       "p",
-       "He typed <em>Human resources was helpful</em> and deleted it, because it was untrue. He typed <em>Human resources was clear about the length of postings</em>, which was true, and read it as his reader would read it, at five past nine, with a glass of something at his elbow. The man would see a young man on his first day asking, in the second paragraph, to be let out. He deleted that too. Then he turned the signet ring on his little finger, once, until the crest was square again."
-      ],
-      [
-       "p",
-       "The letter that assigned him had called it <em>the cell</em>. The badge office had called it <em>the fourth floor, east</em>. The woman from human resources had walked him the length of a corridor and stood with him through two minutes of elevator and had called it nothing at all. Upstairs the corridor ran east past shut doors to a last door that stood open, and beside it, at eye height, someone had screwed a small brushed-steel frame to the wall to hold a card with a name on it. There was no card. The two screws were very clean."
-      ],
-      [
-       "p",
-       "<em>The unit occupies the east side of the fourth floor.</em>"
-      ],
-      [
-       "p",
-       "That one he kept. It was the only sentence of the day that nobody could argue with, and there was no one in it."
-      ],
-      [
-       "p",
-       "The open door gave onto an outer office lined with gray shelving, and the shelving with files, and the files that had not fit on the shelving with the floor. On the spines of half of them was the same violet stamp, square and a little crooked, as if somebody had done a great many of them in one afternoon: <em>classé sans suite</em>. Filed, no further action. He read it in French, as it was meant, and then once more in English, and looked back along the corridor at its row of shut doors, and did not put that in the report either."
-      ],
-      [
-       "p",
-       "The woman at the desk by the window had two screens, reading glasses pushed up into her hair, and a mug of pencils all sharpened to the same length. When he gave his name she gave her surname, Sorbier, the way a clerk confirms an entry. He asked whether Monsieur Thévenin was in."
-      ],
-      [
-       "p",
-       "“No.” She was looking at the left-hand screen. “At the archive. Until five-fifteen.”"
-      ],
-      [
-       "p",
-       "“Is it far, the archive?”"
-      ],
-      [
-       "p",
-       "“No. Third basement.”"
-      ],
-      [
-       "p",
-       "There was a desk by the second window with nothing on it at all, not a pen, its chair pushed in square to the edge. He asked whose it was, in the voice he used at dinners for asking who was sitting where."
-      ],
-      [
-       "p",
-       "“Rouvier. Wednesday.”"
-      ],
-      [
-       "p",
-       "She moved the mug of pencils an inch to her left. She took a pencil from the mug, wrote four words on a pad without looking at the pad, and went back to the left-hand screen."
-      ],
-      [
-       "p",
-       "<em>Mme Sorbier is precise.</em> He took out <em>precise</em>, which was the word men used in reports about women they had found difficult, and his reader was a man who would hear it. He wrote what she had done instead, which was harder: <em>Mme Sorbier knows the head of unit’s timetable to the quarter hour.</em> He looked at it. It made her Thévenin’s secretary, and she would have corrected it, and been right, and he could not see what the correction was. He left it where it was."
-      ],
-      [
-       "p",
-       "The man at the desk against the far wall was lean, gray at the temples, with a good dark coat over the back of his chair and his hands lying still on either side of a keyboard he was not using. Hugo said his name to him, the whole of it, with the <em>de</em>. The man looked up at him, and then back down."
-      ],
-      [
-       "p",
-       "He typed <em>M. Ilić</em>. Kerbrat had told him the name afterward, and spelled it, and Hugo had needed half a minute in the machine’s table of symbols to find the accent on the <em>c</em>. He sat with the name on its own line. Nothing he could have written after it had happened."
-      ],
-      [
-       "p",
-       "Kerbrat himself was a heavy man in a fleece, with an ironed shirt collar showing at the neck, and he had been reading at his desk a small printed booklet that Hugo had not seen since the summers at his grandmother’s: a tide table, the hours of high and low water in their columns and the coefficients beside them. He had laid it face down when Hugo came in. Then he stood up, slowly, in two stages, and rolled his own chair across the carpet tiles, a gray office chair, the only one in the room with arms."
-      ],
-      [
-       "p",
-       "“Take this one,” he said."
-      ],
-      [
-       "p",
-       "“I couldn’t.”"
-      ],
-      [
-       "p",
-       "“You could. I asked for it in January, and it came at Christmas. I’ll ask again in January.” He held the chair by its back until Hugo sat in it. “<em>Adjudant-chef</em> Kerbrat. Gendarmerie. On loan.”"
-      ],
-      [
-       "p",
-       "“So. Is there a list for everything?”"
-      ],
-      [
-       "p",
-       "“For chairs.” Kerbrat went back to the other chair, the one without arms, and lowered himself into it as though it might object. “Coffee, there’s the café on this side, at the corner. They bring it before you ask. They do that for all of us. My wife says they’ve got the only proper espresso between here and Chatou, and she runs a crêperie, she’s allowed opinions about coffee.”"
-      ],
-      [
-       "p",
-       "“And the head of unit? What is he like?”"
-      ],
-      [
-       "p",
-       "Kerbrat turned the tide table over, looked at it, and turned it face down again. “He’s at the archive,” he said, “until a quarter past five.”"
-      ],
-      [
-       "p",
-       "<em>Adjudant-chef Kerbrat (Gendarmerie) was the only member of the unit to offer</em> and there Hugo stopped, because <em>the only</em> made a complaint of the other two, and he did not know whether he meant it against them. He tried <em>Adjudant-chef Kerbrat reads tide tables at his desk</em>. It was true, and it was very good, a line that would go around a dinner table on Friday and come back to him in somebody else’s mouth by Sunday, and his reader collected lines of that kind. Hugo deleted it and wrote that the adjudant-chef had given him a chair."
-      ],
-      [
-       "p",
-       "The waiter came and took the empty cup without being asked for that either, and left the slip where it lay. Beside it on the table the phone lit, face up."
-      ],
-      [
-       "p",
-       "<em>Day one!! Papa has booked for Friday, 20:30, he wants to hear everything. Wear the navy. Proud of you.</em>"
-      ],
-      [
-       "p",
-       "Capucine had given him a year. She had said so at Christmas, at her parents’, in front of her father, in the tone of a woman reserving a table. A year in the <em>placard</em>, and then out, with a good file, and nobody need ever mention the travel note again. Her father had nodded at the word <em>placard</em> as though it were a hospital he had once visited. Hugo picked up the phone to answer her. Through the window, along the sidewalk to his left, a man came out of the building."
-      ],
-      [
-       "p",
-       "He did not come out at once. He stood at the pedestrian gate and held his badge to the reader, and the reader declined him with a small sound Hugo could not hear through the glass but could see in how patiently the man waited, and he held the badge there a second time, without hurry, as though he and the reader had come to an arrangement long ago. He was not tall. His shoulders were narrow under a raincoat that had cost a good deal at some point in the last century, and he carried a folder flat against his chest with his left forearm, as if it held the only copy of something. The gate let him go. He turned toward the corner."
-      ],
-      [
-       "p",
-       "Hugo put the phone down without answering and wrote <em>The head of unit was not available today.</em>"
-      ],
-      [
-       "p",
-       "He took out <em>available</em>. The head of unit had been in the building all day, three floors under the street, and a sentence that said otherwise would be the first thing in the report that somebody could check. He tried <em>The head of unit, whom I have not yet met,</em> and stopped there, at the comma, because the man in the raincoat had reached the café and stopped at the stand by the door, and was reading the laminated menu."
-      ],
-      [
-       "p",
-       "He read the front of it. He turned it over and read the back. His reading glasses hung on a cord against his chest, and he let them hang where they were; he held the menu at the full length of his arm instead and moved his head down it, line by line, with the patience of a man checking one list of names against another. Hugo had read the same menu at a glance and found nothing on it to detain anyone. The man put it back in its stand and came in."
-      ],
-      [
-       "p",
-       "“Monsieur de Mérac.”"
-      ],
-      [
-       "p",
-       "Hugo was on his feet. He was up before he had decided to be, as he had been at every table of his childhood when an older man came into a room, and his voice had found its register before he had. “Monsieur Thévenin. I waited until a quarter past, I’m so sorry, I ought to have...”"
-      ],
-      [
-       "p",
-       "“Madame Sorbier gave you a quarter past five. I came up at twenty-two minutes past. The error is mine.” He had his hand on the back of the other chair. “May I sit down?”"
-      ],
-      [
-       "p",
-       "He was already sitting. Hugo closed the laptop. He did it without hurry, with the small courtesy he had been taught for a letter one has not finished, and it was only when the lid had met the keys that he remembered he had saved nothing since <em>Subject:</em>. He lifted the machine off the table and onto his knees, to give the man room."
-      ],
-      [
-       "p",
-       "Thévenin opened the folder, took out a single sheet, and laid it on the table between them. Then, with the tips of two fingers, he moved it until its lower edge lay along the edge of the table. There was a date in pencil in the margin, and a time, 11:40, in a small upright hand."
-      ],
-      [
-       "p",
-       "“The coordinator’s letter,” he said. “You will have your own copy. This is the one I received, and I have read it four times.”"
-      ],
-      [
-       "p",
-       "“I hope it describes me better than I would.”"
-      ],
-      [
-       "p",
-       "“It describes you in one sentence.” He did not look at the sentence; he knew where it was. “Before I read it to you, may I ask whether anyone has told you what the cell holds?”"
-      ],
-      [
-       "p",
-       "“Nobody’s told me what it’s called.” Hugo heard himself say it lightly, as a joke against himself, the tone that had carried him down every corridor of the coordinator’s offices. “I’ve been trying to put a name at the top of a page all afternoon. I’ve gotten as far as the colon, and I’ve started to suspect the colon is all there is.”"
-      ],
-      [
-       "p",
-       "“It has a name,” Thévenin said. “The name is in a decree, and the decree is not published, and this is a café.” He touched the corner of the letter, which had not moved. “On the telephone people say the fourth floor. In writing, they do not call it anything. They write to me.”"
-      ],
-      [
-       "p",
-       "“Then I’ve read you,” Hugo said. “I think I have. At the coordinator’s, I did the summaries. Whatever the services sent up, I made it shorter for people who didn’t have time to read it long.”"
-      ],
-      [
-       "p",
-       "“We send one note a quarter. It is four pages.”"
-      ],
-      [
-       "p",
-       "“It was always four pages. I remember thinking it was the best-punctuated thing that came across my desk.”"
-      ],
-      [
-       "p",
-       "“Thank you,” Thévenin said. “Nobody has mentioned the punctuation before. Did you make it shorter?”"
-      ],
-      [
-       "p",
-       "“I made it a paragraph.”"
-      ],
-      [
-       "p",
-       "“Then the paragraph is what was read.” Thévenin added nothing to it, and waited with his hands flat on the folder, and Hugo, who had written that paragraph at the end of some long afternoon and forgotten it by the evening, found he could not remember a word of it."
-      ],
-      [
-       "p",
-       "“And the files? Half of them have the same stamp.”"
-      ],
-      [
-       "p",
-       "“It is more than half. The register will give you the figure; Madame Sorbier keeps it.” Thévenin looked at the window, at the lawn across the road and the last of the lanyards going into pockets, and back. “<em>Classé sans suite</em> is the correct decision in almost every case that reaches us. There is a depot that was emptied in 1977 and has been recorded ever since as full. There is a source who has been dead since 1988 and is still on a list of people to be sent a card at Christmas. Somebody has to establish that there is nothing there, and sign that there is nothing there, and date it. That is most of what we do, Monsieur de Mérac, and it is done correctly.”"
-      ],
-      [
-       "p",
-       "“Then I can help with that.”"
-      ],
-      [
-       "p",
-       "Thévenin put one finger on the letter, below the sentence he had not looked at."
-      ],
-      [
-       "p",
-       "“It says that you are assigned to the cell to assist with the consolidation of its archives ahead of the move.” He took the finger away. “The cell has no archives of its own. What it holds, it holds on behalf of the services that sent it, and they will move their own boxes. And nobody is ever sent here to help.”"
-      ],
-      [
-       "p",
-       "Hugo smiled first. He felt it arrive on his face before anything else did. It was the smile that had gotten him out of a headmaster’s office at eleven and into most rooms since, and he let it stay, because there was nothing else ready to take its place. “Then I’ll have to be the exception.”"
-      ],
-      [
-       "p",
-       "“The decree does not provide for one,” Thévenin said. There was nothing unkind in his face. He reached across to the next table for its menu, and opened it, and began again from the top."
-      ],
-      [
-       "p",
-       "Under the table, Hugo lifted the lid of the laptop an inch. The screen lit his knee. He found the two keys by feel and pressed them, and then the key that accepted whatever name the machine had chosen for the file, and let the lid down again until it closed."
-      ]
-     ]
-    },
-    {
-     "number": "Chapter Two",
-     "title": "Maintenance of Materiel",
-     "dateline": "Levallois-Perret · March 4",
-     "text": [
-      [
-       "p",
-       "Thévenin typed his password into the State’s pension portal before he opened his mail, as he did every working morning, and the page came up at twenty past eight."
-      ],
-      [
-       "p",
-       "It was his individual account. The portal took care to distinguish it in small print from its simulator, and it held only what had already happened to him. His quarters ran to the end of the year before last, because a year’s service reached the account only in the May of the year after, so that the quarters of last year would be his in the spring. He read the total. It was the total he had read the morning before, and he closed the page."
-      ],
-      [
-       "p",
-       "The rest he kept in a spreadsheet of his own, with three tabs along the foot of it. The first tab was the law in force, under which a man born in February 1964 could leave at sixty-three, and its one yellow cell held the date he had entered on the day the law was published: February, the one after next. The second and third tabs belonged to the talks on pensions that had opened at the end of last month, and he had built them on the evening of the twenty-seventh, from what the newspapers said the talks might do. The second tab was a return to the old legal age of sixty-two, which the unions had asked for, and the third kept the age where the law in force had set it and reopened only the years of contribution. Their yellow cells were empty. A text that had not been voted gave no date. He did not enter one on behalf of a law that did not yet exist."
-      ],
-      [
-       "p",
-       "He left the spreadsheet open beneath the mail, where it would stay until he went home. Then he read the night’s messages in the order of their arrival. There were three circulars, which he filed. There was also a note from general services about the move to the new headquarters at Saint-Ouen, just north of Paris. It called the heads of unit to a meeting on the planning of the move, with a date, a room and an hour. It gave no date for the move itself. He read it twice to be sure of that."
-      ],
-      [
-       "p",
-       "Sami Benali’s message arrived at ten past nine."
-      ],
-      [
-       "p",
-       "Its subject line was <em>Removal of the beverage machine, fourth floor east: observation entered in the register</em>. Its body was numbered from one to five, as all of Sami’s messages were numbered. Each point was a single sentence, with its source in parentheses after it. Thévenin read it through at his desk, once. Because the first point concerned a fact he could verify himself by walking twelve meters, he stood up and went into the outer office."
-      ],
-      [
-       "p",
-       "The machine had stood against the wall between the door and the first run of gray shelving. It was gone. Where it had stood there was now a rectangle of carpet tile, darker and cleaner than the tiles around it, with a pale dent at each corner of it and an empty socket above it at knee height. Sami was standing beside the rectangle. He was a compact man of forty-six in a V-necked sweater over a tie, and he had the health and safety register open along his forearm and a fountain pen clipped to its spine, and he had placed himself facing the door of the inner office, which no rule required of him, at fourteen minutes past nine, four minutes after his message had come up on Thévenin’s screen, with the pen capped and the register already written up."
-      ],
-      [
-       "p",
-       "“It was there at twenty past six last night, Monsieur Thévenin,” Sami said. “I left at twenty past six. I badged out at twenty past six, and the clock will confirm it.”"
-      ],
-      [
-       "p",
-       "“I have read your message.”"
-      ],
-      [
-       "p",
-       "“Then you’ve seen point one. It was removed without notice. Point two, no notice was posted afterward, not on this floor and not at the elevators. I looked at the elevators at eight.” He turned the register a quarter turn toward Thévenin without letting go of it. “Point three is this. The decree on health and safety in the civil service obliges every service to keep a register, and gives every agent the right to write in it. I have written in it. Seven lines. I’ve dated them.”"
-      ],
-      [
-       "p",
-       "Thévenin read the seven lines. Each of them was correct, to the comma, and they ended, after the date, in a space ruled in pencil exactly as wide as four digits."
-      ],
-      [
-       "p",
-       "“Point four is who asked for it to be taken,” Sami said. “It went down in the service elevator and out through the delivery bay in a van, and the van was one of the pool’s. Any use of a pool vehicle goes in the pool register. The pool register is signed by the officer responsible for the pool. He booked this removal on Friday, for Monday evening, and signed the van out the same day, before his rest days began. The booking sheet in the delivery bay gives the van, the evening and his signature, and no requester. So the pool register will say who requested the removal of our machine and where it has been taken.”"
-      ],
-      [
-       "p",
-       "“And the officer responsible for the pool has told you this?”"
-      ],
-      [
-       "p",
-       "“The officer responsible for the pool is on his rest days.” Sami said it slowly, and gave the man his whole title again, word for word. “He has had his thirty-five consecutive hours of weekly rest, which the regulations guarantee him as a minimum. Today he is on his days of reduced working time, which he has accrued under the decree on working hours. I didn’t telephone him at home, and I won’t. They are his by right, Monsieur Thévenin, as the coffee was ours.”"
-      ],
-      [
-       "p",
-       "“Was it ours?”"
-      ],
-      [
-       "p",
-       "“Point five.” Sami said it with his eyes on Thévenin and his thumb holding the register’s page. “The machine belongs to the building. The beans belonged to the unit. A kilo bag, bought from the collection on the twenty-fourth of February, and I keep the tin and the receipts. The hopper was half full when I left. The machine I leave to the building. I am entering an observation on the conditions of work, and I am requesting the return of the unit’s beans.”"
-      ],
-      [
-       "p",
-       "Across the office Kerbrat came in with his fleece still zipped to the chin and a paper cup from the café at the corner in his hand. The barrier had refused his card twice, he told the room, as it did every morning. He stopped at the dark rectangle and looked down at it. Then he looked at the socket, and went on to his desk."
-      ],
-      [
-       "p",
-       "A service was obliged to keep the register and to let any agent write in it. Sami had written in it correctly, in ink, with the date. Nothing in the decree made a coffee machine a condition of work, and nothing in it said that a coffee machine was not one, and where a decree was silent in both directions an observation stood until somebody answered it, which in this building would be general services, in writing, before the end of the week. He took the pen from its clip and wrote 4417 in the space that had been ruled for it, and under the number the date and the time, 4 March, 09:24."
-      ],
-      [
-       "p",
-       "“I will ask general services where the machine has gone, Monsieur Benali,” he said, “and I will ask in writing, so that their answer is dated too. I will ask about the beans in a separate paragraph.”"
-      ],
-      [
-       "p",
-       "“Thank you, Monsieur Thévenin.” Sami closed the register over the pen and held it against his chest with both hands. “I’ll note that you have asked.”"
-      ],
-      [
-       "p",
-       "He wrote the letter to general services at his desk before he did anything else, because a request made in a corridor carried no date, and a request with no date was only a conversation. The first paragraph asked where the beverage machine removed from the fourth floor, east side, on the evening of 3 March had been taken, and at whose request. The second asked, separately and without reference to the first, for the return of the coffee beans the machine had held when it went, and it gave their owner as the unit’s staff collection, which had bought them on 24 February, and whose receipts Monsieur Benali kept. He read the second paragraph again. He left it as it stood. It would be stamped on arrival like any other paragraph in any other letter, and the stamp would give it a date and a minute. He signed with his name and his number and put the letter in the folder for the afternoon. It was nine forty."
-      ],
-      [
-       "p",
-       "The coordinator’s message came at nine forty-seven, forwarded under two lines of courtesy from a woman on the coordinator’s staff whose name Thévenin knew from the bottom of other people’s messages, and under the courtesy was a question from the Prime Minister’s office. It concerned one line of the cell’s budget, which it quoted in full, <em>maintenance of materiel, north Brittany zone</em>, and the payment made against that line every January. It asked only what the line was for. The coordinator’s office would be grateful for an answer within ten days."
-      ],
-      [
-       "p",
-       "A message that said ten days and said nothing else would be read by the coordinator’s office as ten calendar days, which put the answer on the coordinator’s desk on the fourteenth of March. Thévenin printed the message. He laid the printed sheet on the desk with its foot against the desk’s edge. Then he corrected it, once, by a millimeter. He opened the cell’s budget on the screen beside the spreadsheet, found the line and read it to the end, and could not say what it was."
-      ],
-      [
-       "p",
-       "He had signed the cell’s budget proposal every autumn since the decree created the cell. A line that was carried forward from one year to the next required no new justification, which was the rule, and that was why nobody had ever asked him to justify this one, and why he could not. He went to the door and asked whether Madame Sorbier could spare him a moment. She came in with a pencil from her mug already in her hand. She shut the door behind her without being asked, and stood on the far side of the desk, where the printed sheet lay the wrong way around for her. He turned it to face her. She read the quoted line and looked up at him."
-      ],
-      [
-       "p",
-       "“Maintenance of materiel, north Brittany zone,” she said."
-      ],
-      [
-       "p",
-       "“You know the line.”"
-      ],
-      [
-       "p",
-       "“I have read the budget.”"
-      ],
-      [
-       "p",
-       "“The Prime Minister’s office would like to know what it is for, by way of the coordinator, by the fourteenth of March. I have signed the budget that carries it every year since the decree, and I cannot tell them.” He set the tip of his index finger under the quoted line, and then lifted it. “I believe it began with the cell, in the first budget I signed after the decree.”"
-      ],
-      [
-       "p",
-       "“No. Since 1984. In francs before.” She left the sheet where it lay, and held the pencil point upward at her side. “The first payment was made in January 1984, and it has been made every January since, within the same week, to the same payee, for the same sum. It was four thousand francs until the changeover. Since then it has been six hundred and nine euros and eighty cents, which is four thousand francs at the legal conversion rate, to the cent, and it has never once been revised.”"
-      ],
-      [
-       "p",
-       "“Revised by whom?”"
-      ],
-      [
-       "p",
-       "“By anyone. A lease is usually indexed. An index moves every year. This sum has not moved in forty-one years.”"
-      ],
-      [
-       "p",
-       "“Then it is a lease.”"
-      ],
-      [
-       "p",
-       "“No. It is a line in a budget. Whether it is a lease depends on what it pays for, and the line says materiel.” She brought her reading glasses down out of her hair and folded them shut in her hand. “It is called maintenance of materiel. Our inventory has three hundred and eighteen lines. Not one of them is in north Brittany. The westernmost item we hold is a filing cabinet in Rennes, which is Brittany’s capital, inland at its eastern end, and it is empty.”"
-      ],
-      [
-       "p",
-       "Thévenin looked at the line on the screen, which sat below the line for the franking machine and above the line for the shredding contract, where it had stood through every budget he had signed. A payment that maintained materiel the cell did not hold, in a zone where it held nothing, was not a payment the decree’s mandate described, unless the materiel belonged to one of the dead structures the decree had given the cell, in which case it was precisely the cell’s business, and had been since the day the cell was created."
-      ],
-      [
-       "p",
-       "“Somebody authorized it,” he said. “In 1984, somebody signed a page.”"
-      ],
-      [
-       "p",
-       "“The authorization should be in the annexes that came over with the line. They were scanned during the second reorganization. The scans are poor.” She put the glasses back up into her hair. “I can have it by half past eleven.”"
-      ],
-      [
-       "p",
-       "“May I ask you to have it by half past eleven, then?”"
-      ],
-      [
-       "p",
-       "She had it at twenty-six minutes past. She came in without knocking, which she did only when she was early. She laid on his desk a printout of a single typed page that had been photocopied at least once before anybody had scanned it, so that the letters had thickened, and the stamp in the corner had spread into a gray smudge with a date in it that could not be read. The heading was in capitals. The sum was in francs, four thousand, in figures and again in words. Below it, where a name should have been, there was no name at all, only four digits written by hand above a line, and around the four digits a circle in soft pencil that was hers."
-      ],
-      [
-       "p",
-       "0874."
-      ],
-      [
-       "p",
-       "“It is signed by number,” she said. “The number is not a DST number. It is one of ours.”"
-      ],
-      [
-       "p",
-       "“A colonel’s number, then.”"
-      ],
-      [
-       "p",
-       "“Lower than any colonel’s number I have seen. The numbers were given in order of arrival, and they follow an officer for his whole career. Every number under one thousand was given before 1950. The officers who came in the year I did were given numbers in the six thousands.” She tapped the desk an inch from the circle with the blunt end of the pencil. “The officer who held the number died in December 1990.”"
-      ],
-      [
-       "p",
-       "“You have his name.”"
-      ],
-      [
-       "p",
-       "“The directory gives me, an officer of the technical directorate on detachment, his number and the date of his death, and stops there. The name is in his personnel file. My house opens a personnel file only on a written request, with a reason taken from its own list, and a question from the Prime Minister’s office is not on the list. I read the list at ten past eleven. There are fourteen reasons on it.”"
-      ],
-      [
-       "p",
-       "A commitment of expenditure, such as a lease, ran until somebody with standing ended it, by a letter that carried a date and a number, and the only person on this page with that standing was named by number and by nothing else. He had been dead for thirty-four years. Thévenin took a pencil from the tray and did not write anything with it."
-      ],
-      [
-       "p",
-       "“And the payee?” he said."
-      ],
-      [
-       "p",
-       "“The payee is the next thing I am doing.” She picked up the printout, looked once more at the smudge of the stamp, and put it down again exactly where it had been. “You asked for half past, Monsieur Thévenin. You have four minutes to spare.”"
-      ],
-      [
-       "p",
-       "He spent them, and some minutes more, on two sentences to the coordinator’s office, acknowledging receipt of the question of 4 March and undertaking to answer it by the fourteenth. He did not say what the line was, since he did not know, and he did not say that he did not know, either, since by the fourteenth he intended to. He read the two sentences against the coordinator’s two lines of courtesy. His own were the shorter by a clause. He sent them at eleven fifty-one."
-      ],
-      [
-       "p",
-       "At half past three he took the letter down to general services, on the floor above the lobby. The woman at the counter read both paragraphs through with her lips closed. She stamped his copy with the date and the minute, 15:31. Then she told him, without being asked, that removals went out in the pool’s van and that the pool’s register would show it, and that the officer who held the register was on his rest days, and that anything needing the register would keep until he was back. Thévenin thanked her. He did not ask when the officer would be back. His letter had not put that question, and she had answered the one it had."
-      ],
-      [
-       "p",
-       "It was twenty to four. He was in the fourth-floor corridor again, on his way back to his office with the stamped copy in his folder, when Hugo de Mérac came out of the outer office with a coffee from the corner. He stood aside to let Thévenin pass, and then did not let him pass."
-      ],
-      [
-       "p",
-       "“Monsieur Thévenin. I hope I’m not keeping you.”"
-      ],
-      [
-       "p",
-       "“You are not, Monsieur de Mérac.”"
-      ],
-      [
-       "p",
-       "“So, I wanted to ask you something, and I’d rather ask you than anyone else, because I asked human resources yesterday and I’m not sure I understood her.” He held the cup in both hands. It was the second cup from the corner that Thévenin had seen on the fourth floor since nine, and Monsieur Benali’s seven lines in the register explained both. “How long do people generally stay? Here, I mean. On the fourth floor.”"
-      ],
-      [
-       "p",
-       "Thévenin considered the question. It had been asked of the right office the day before and answered correctly by it, and it did not need to be answered twice. He answered the one beside it."
-      ],
-      [
-       "p",
-       "“Nobody here is ever sent away, Monsieur de Mérac.”"
-      ],
-      [
-       "p",
-       "Hugo smiled at once, and kept smiling, and turned the cup a little in his hands. “That’s very reassuring. I think.”"
-      ],
-      [
-       "p",
-       "“The coffee machine was sent away last night,” Thévenin said. “Monsieur Benali has entered it in the register. If you would like coffee, Adjudant-chef Kerbrat recommends the café at the corner, and I believe you have found it.”"
-      ],
-      [
-       "p",
-       "“I’ve found it, thank you. The adjudant-chef was quite right about it, and I’ve told him so.”"
-      ],
-      [
-       "p",
-       "“Good afternoon, Monsieur de Mérac,” Thévenin said, and went on along the corridor to his office. He filed the stamped copy under the day’s date in the folder for general services, and he had been at his desk for more than an hour, with the budget open beside the spreadsheet, when Madame Sorbier appeared in his doorway. It was ten to five. She had a sheet of paper in one hand and nothing in the other. That meant she had found what she was looking for, and that it fit on one page."
-      ],
-      [
-       "p",
-       "“The payee is a notary’s client account,” she said. “In Paimpol.”"
-      ],
-      [
-       "p",
-       "Paimpol was on the north coast of Brittany, a day’s drive west, in the Côtes-d’Armor. So the line, at least, had named its own zone correctly. Thévenin held out his hand for the sheet. She gave it to him across the desk."
-      ],
-      [
-       "p",
-       "“The account is held at the <em>Caisse des dépôts</em>, which is where a notary is required to keep his clients’ money,” she said. “The payment goes from the Treasury to the account, and from the account, I assume, to whoever the notary pays on our behalf. That part I cannot see yet. And the notary has been dead since 2003.”"
-      ],
-      [
-       "p",
-       "“Then who receives it?”"
-      ],
-      [
-       "p",
-       "“No one by his name. The office continued under another name, and kept the account. The account number has not changed since 1984.” She stood a step back from his desk, with her empty hands at her sides, and went on. “The office acknowledges receipt every January. It acknowledged this January’s on the sixteenth.”"
-      ],
-      [
-       "p",
-       "The sheet was an extract from the Treasury’s record of the line, a single row in small type, and at the right-hand end of the row, after an account number he did not recognize, was the sum: 609,80&nbsp;€. Thévenin took the pencil he had not used that morning, and in the margin of the Prime Minister’s question, beside the line it quoted, he wrote the date and the time, 4 March, 16:52. Under them he wrote the name of the town. He wrote nothing else, since nothing else on the sheet was yet a name."
-      ],
-      [
-       "p",
-       "When she had gone, he opened the register of holdings. It listed every structure in abeyance that either house had sent the cell under the decree, and under each structure its depots, its funds and its sources. He typed <em>Paimpol</em> into the search field. He pressed the key. The search ran through the register from its first entry to its last. It came back with the word still in the field and one line under it. <em>No record matches your search.</em>"
       ]
      ]
     }
