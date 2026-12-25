@@ -93,6 +93,29 @@ def legal(path, title):
     return head(title, desc, path) + "\n<body>\n" + bar(path) + f'\n<main class="legal">\n{body}\n</main>\n' + FOOT
 
 
+LOST = """<main class="lost"><div class="lost-in">
+<div class="lost-say"><h1>Nobody home.</h1>
+<p class="lead">This page isn't here. Either the address has a typo, or I moved something and didn't leave a note. Probably the second one.</p>
+<p class="lost-bubble" id="lost" role="status">“I checked under the seats. Nothing but fish.”</p>
+<ul class="lost-ways"><li><a href="/">Take me home</a></li><li><a href="/music/">Play me something</a></li><li><a href="/books/">Read me something</a></li></ul></div>
+<button type="button" class="lost-otis" aria-label="Ask Otis to look again"><img src="/ferry/otter-search.webp" alt="Otis, an otter in a teal captain's hat, peering through a magnifying glass" width="320" height="480"></button>
+</div></main>
+<script>
+{ // Ask Otis again and he looks somewhere else.
+  const said = document.getElementById('lost'), otis = document.querySelector('.lost-otis'); let n = 0;
+  const LINES = ['I checked under the seats. Nothing but fish.', 'Checked the hold. Found a sandwich.', 'I looked in my hat. It is just my head.', 'Still no page. The sandwich was good, though.'];
+  otis.onclick = () => { said.textContent = `“${LINES[++n % LINES.length]}”`; otis.classList.remove('look'); void otis.offsetWidth; otis.classList.add('look'); };
+}
+</script>
+"""
+
+
+def lost():
+    """404.html: GitHub Pages serves it for any address that is not a page, so every link in it starts at the root."""
+    page = head("Nobody home", "This page isn't here.", "/404.html", '<meta name="robots" content="noindex">\n')
+    return page + "\n<body>\n" + bar("/404.html") + "\n" + LOST + FOOT
+
+
 def whole(name, path):
     """A page kept as one file in tools/pages/. The menu, and the row of covers where it asks for one, come from here."""
     html = (ROOT / f"tools/pages/{name}.html").read_text()
@@ -144,6 +167,7 @@ def main():
     addresses = "".join(f"<url><loc>https://shellborne.dev/{rel.removesuffix('index.html')}</loc></url>\n" for rel in pages)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{addresses}</urlset>\n')
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://shellborne.dev/sitemap.xml\n")
+    pages["404.html"] = lost()  # after the sitemap: it is not a place to visit
     for rel, html in pages.items():
         assert "—" not in html and "–" not in html, rel
         out = ROOT / rel
