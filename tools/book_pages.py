@@ -91,7 +91,7 @@ def chapter(c, i):
         body += f'<p{" class=\"first\"" if after or not body else ""}>{t}</p>'
         after = False
     date = f'<p class="date">{e(c["dateline"])}</p>' if c["dateline"] else ""
-    return f'<section class="ch" id="chapter-{i}"><header><small>{e(c["number"])}</small><h3>{e(c["title"])}</h3></header>{date}{body}</section>'
+    return f'<section class="ch" id="chapter-{i}"><header><small>{e(c["number"])}</small><h2>{e(c["title"])}</h2></header>{date}{body}</section>'
 
 
 def book_page(k, before, after):
@@ -103,7 +103,7 @@ def book_page(k, before, after):
     names = [c["number"] if c["title"] == "" else c["title"] for c in b["chapters"]]
     pro = len(b["chapters"]) == 3
     near = "".join(f"""<a class="near" rel="{r}" href="{url(x)}">{solid(x)}<span><small>{w}</small><b>{e(x['title'])}</b></span></a>""" for r, w, x in (("prev", "The one before", before), ("next", "The one after", after)) if x)
-    title_page = f'<section class="titlepage"><small>{(e(s["name"]) if s["name"] != b["title"] else "Book " + NUMBER[b["number"]]) if b["number"] else e(b["kind"]) if b["kind"] != "General" else ""}</small><h3>{e(b["title"])}</h3><p>{AUTHOR}</p></section>'
+    title_page = f'<section class="titlepage"><small>{(e(s["name"]) if s["name"] != b["title"] else "Book " + NUMBER[b["number"]]) if b["number"] else e(b["kind"]) if b["kind"] != "General" else ""}</small><h2>{e(b["title"])}</h2><p>{AUTHOR}</p></section>'
     ld = {"@context": "https://schema.org", "@type": "Book", "name": b["title"], "author": {"@type": "Person", "name": AUTHOR}, "inLanguage": b["lang"], "url": "https://shellborne.dev" + url(b), "image": f"https://shellborne.dev/books/covers/{b['path']}.webp"}
     return f"""<main style="--c:{b['color']}">
 <section class="band t bookhead"><img class="wash" src="/books/covers/{b['path']}-s.webp" alt="" width="300" height="450"><div class="v"><a class="stand" href="#read" aria-label="Open {e(b['title'])}">{solid(b, small=False)}<i class="ground"></i><span class="sticker" aria-hidden="true"><span>Go on.<br>I'll wait.</span><b>2 chapters<br>on the<br>house</b><i></i></span></a>

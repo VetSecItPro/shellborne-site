@@ -108,7 +108,7 @@ html:not(.js) .seam .grip,html:not(.js) .needs-js{display:none}
 /* footer */
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px;color:var(--ash);font-size:14px}
 .foot a{color:var(--ash)}
-.foot nav{display:flex;gap:18px}
+.foot nav{display:flex;gap:18px}.foot nav a{padding-block:8px;margin-block:-8px}
 
 /* legal pages keep their markup: style it plainly */
 main.legal{padding-block:clamp(36px,5vw,72px)}
