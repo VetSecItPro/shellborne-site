@@ -26,7 +26,7 @@ NUMBER = dict(enumerate("One Two Three Four Five Six Seven Eight Nine Ten Eleven
 # A shelf holds six. The object beside the books keeps its places for good, so it never moves or shrinks when a book is added;
 # whatever does not fit opens another shelf of the same bookcase. An object that is not named here stands on top.
 SIX = 6
-KEEPS = {"reckoner": 2, "nowhere-traveler": 3, "texas": 1, "morocco": 2}
+KEEPS = {"sans-suite": 3, "reckoner": 2, "nowhere-traveler": 3, "texas": 1, "morocco": 2}
 
 
 def e(text):
