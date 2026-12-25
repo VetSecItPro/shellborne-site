@@ -106,8 +106,8 @@ const Dee = (() => {
       g.setTransform(u, 0, 0, u, w / 2, h * .56);
 
       const lift = Math.min(0, s.jump.x);
-      g.fillStyle = `rgba(20,10,5,${.2 + lift * .08})`;
-      g.beginPath(); g.ellipse(0, .66, Math.max(.3, .82 + lift * .25), .075, 0, 0, TAU); g.fill();
+      // The shadow on the floor: wide and soft, darker where Dee touches. Nothing to fall on in mid-air (dee.air).
+      if (!this.air) for (const [wide, tall, dark] of [[.86, .085, .16], [.7, .05, .2]]) { g.fillStyle = `rgba(20,10,5,${Math.max(0, dark + lift * .08)})`; g.beginPath(); g.ellipse(.03, .6 + tall * .6, Math.max(.3, wide + lift * .25), tall, 0, 0, TAU); g.fill(); }
 
       g.translate(0, .5 + lift); g.rotate(s.lean.x * Math.PI / 180); g.scale(1 + s.wide.x * .5, 1 - s.wide.x * .5); g.translate(0, -.5);
       const at = i => { const p = this.points[(i + N) % N].x, a = i / N * TAU; return [Math.cos(a) * p, Math.sin(a) * p]; };
@@ -121,7 +121,13 @@ const Dee = (() => {
       g.save(); g.clip();
       const shine = g.createRadialGradient(-.42, -.62, 0, -.42, -.62, .75);
       shine.addColorStop(0, 'rgba(255,255,255,.42)'); shine.addColorStop(1, 'rgba(255,255,255,0)');
-      g.fillStyle = shine; g.fillRect(-2, -2, 4, 4); g.restore();
+      g.fillStyle = shine; g.fillRect(-2, -2, 4, 4);
+      // Roundness: a little shade away from the light, and a thin warm bounce along the bottom.
+      const round = g.createRadialGradient(-.3, -.5, .7, -.3, -.5, 1.75);
+      round.addColorStop(0, 'rgba(110,10,20,0)'); round.addColorStop(1, 'rgba(110,10,20,.38)');
+      g.fillStyle = round; g.fillRect(-2, -2, 4, 4);
+      const bounce = g.createLinearGradient(0, .36, 0, .58); bounce.addColorStop(0, 'rgba(255,190,120,0)'); bounce.addColorStop(1, 'rgba(255,190,120,.3)');
+      g.fillStyle = bounce; g.fillRect(-2, .3, 4, .4); g.restore();
 
       g.translate(s.ex.x + s.lookX.x, s.ey.x + s.lookY.x);
       const open = Math.max(.05, s.open.x), smile = Math.min(1, Math.max(0, s.smile.x));

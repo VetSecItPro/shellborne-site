@@ -53,12 +53,12 @@ def cover(a, small=True, alt="", extra=""):
 
 
 def out(link, name, what):
-    return f'<a href="{e(link)}" aria-label="{e(what)} on {name}">{name}</a>'
+    return f'<a class="to-{name.split()[0].lower()}" href="{e(link)}" aria-label="{e(what)} on {name}">{name}</a>'
 
 
 def stores(links):
-    """Buttons for the places that have it. A place that doesn't is not mentioned."""
-    return "".join(f'<a class="btn" href="{e(u)}">{n}</a>' for n, u in links if u)
+    """Buttons for the places that have it, each in its own color. A place that doesn't is not mentioned."""
+    return "".join(f'<a class="btn to-{n.split()[0].lower()}" href="{e(u)}">{n}</a>' for n, u in links if u)
 
 
 def sleeve(a):
@@ -66,18 +66,33 @@ def sleeve(a):
     return f"""<li><a class="sleeve" href="{url(a)}" style="--c:{a['color']}"><span class="art"><i class="wax" aria-hidden="true"></i>{cover(a, extra=' loading="lazy"')}</span><b>{e(a['title'])}</b><small>{day(a['released'])[-4:] + ', ' if a['released'] else ''}{count} songs</small></a></li>"""
 
 
-def deck(a, tag="h2"):
-    """The turntable. Used by the shop and, with one record on it, by every album page."""
-    return f"""<div class="deck" id="deck" data-path="{a['path']}"><div class="plinth"><div class="platter"><div class="vinyl" id="vinyl"><img id="label" src="/music/covers/{a['path']}-s.webp" alt="" width="360" height="360"></div></div><svg class="arm" id="arm" viewBox="0 0 120 260" aria-hidden="true"><circle cx="84" cy="30" r="22" fill="#2b2523" stroke="#6d6058" stroke-width="2"/><circle cx="84" cy="30" r="8" fill="#cbbdb0"/><path d="M84 30V150L58 214" fill="none" stroke="#cbbdb0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 200l-16 34" stroke="#EFE6D8" stroke-width="15" stroke-linecap="round"/></svg></div></div>"""
+ARM = """<svg class="arm" viewBox="0 0 1160 1000"><defs><linearGradient id="tube" x1="0" x2="1"><stop offset="0" stop-color="#6f655e"/><stop offset=".28" stop-color="#fffaf3"/><stop offset=".55" stop-color="#b7aba0"/><stop offset="1" stop-color="#4b433e"/></linearGradient><linearGradient id="shell" x1="0" x2="1"><stop offset="0" stop-color="#4a423d"/><stop offset=".35" stop-color="#2a2421"/><stop offset="1" stop-color="#120e0d"/></linearGradient><radialGradient id="cap" cx=".35" cy=".3"><stop offset="0" stop-color="#fff8ee"/><stop offset=".5" stop-color="#a2968c"/><stop offset="1" stop-color="#3b3430"/></radialGradient></defs>
+<g transform="translate(985 205)"><g id="arm"><g class="shade" transform="translate(13 20)"><path d="M0-110V330C0 400 62 420 62 465C62 492 45 505 33 535L10 600" fill="none" stroke="#000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/><rect x="-27" y="-150" width="54" height="66" rx="8" opacity=".4"/></g>
+<path d="M0-88V-40" stroke="url(#tube)" stroke-width="15"/><rect x="-29" y="-152" width="58" height="66" rx="8" fill="url(#shell)"/><path d="M-29-138h58M-29-131h58M-29-124h58" stroke="#fff" stroke-opacity=".1" stroke-width="2"/><rect x="-29" y="-103" width="58" height="17" rx="3" fill="#d8ccc0"/><path d="M-22-103v8M-15-103v12M-8-103v8M-1-103v12M6-103v8M13-103v12M20-103v8" stroke="#2a2421" stroke-width="2"/><path d="M-25-148v56" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+<path d="M0-40V330C0 400 62 420 62 465C62 492 45 505 33 535" fill="none" stroke="#2f2825" stroke-width="16"/><path d="M0-40V330C0 400 62 420 62 465C62 492 45 505 33 535" fill="none" stroke="#a89c92" stroke-width="13"/><path d="M-2.500-40V331C-2.500 402 59 422 59 465C59 490 43 502 31 532" fill="none" stroke="#fffaf3" stroke-width="3.500"/><path d="M4-40V329C4 398 66 418 66 465C66 494 49 508 37 536" fill="none" stroke="#574e48" stroke-width="3"/>
+<g transform="translate(0 625) rotate(20)"><rect x="-13" y="-108" width="26" height="22" rx="4" fill="url(#cap)"/><path d="M-13-103h26M-13-97h26M-13-91h26" stroke="#2a2421" stroke-opacity=".6" stroke-width="1.500"/><path d="M-17-88H17L25-60V4Q25 11 18 11H-18Q-25 11-25 4V-60Z" fill="url(#shell)" stroke="#6d6058" stroke-width="1.500"/><path d="M-20-58V3" stroke="#fff" stroke-opacity=".25" stroke-width="2.500"/><path d="M-9-70V-34M9-70V-34" stroke="#070505" stroke-width="7" stroke-linecap="round"/><circle cx="-9" cy="-46" r="5.500" fill="url(#cap)"/><circle cx="9" cy="-46" r="5.500" fill="url(#cap)"/><path d="M-12-46h6M6-46h6" stroke="#1c1715" stroke-width="1.500"/><rect x="-17" y="-20" width="34" height="33" rx="4" fill="var(--c)"/><path d="M-17-12H17" stroke="#000" stroke-opacity=".35" stroke-width="2"/><path d="M-10-4H10M-10 2H10" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M-3 13 0 22 3 13" fill="#efe6d8"/><path d="M25-24C42-26 52-16 66-34" fill="none" stroke="#2f2825" stroke-width="8" stroke-linecap="round"/><path d="M25-24C42-26 52-16 66-34" fill="none" stroke="#d9cdc2" stroke-width="5" stroke-linecap="round"/></g>
+<circle r="47" fill="#0d0a09"/><circle r="43" fill="url(#cap)"/><circle r="33" fill="#1f1a18"/><circle r="32" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><rect x="-14" y="-44" width="28" height="88" rx="6" fill="url(#shell)"/><circle r="13" fill="url(#cap)"/><path d="M-6 0H6" stroke="#1c1715" stroke-width="2.500"/><circle cy="-34" r="4" fill="url(#cap)"/><circle cy="34" r="4" fill="url(#cap)"/></g></g></svg>"""
+
+
+def deck(a):
+    """The turntable. The shop puts any record on it, an album page only its own. music.js cuts the grooves:
+    one band per song, so the needle can come down on the song you are about to hear."""
+    return f"""<div class="deck" id="deck" data-path="{a['path']}" data-c="{a['color']}" data-songs="{len(a['songs'])}" data-n="{a['clip']['n']}"><div class="plinth" aria-hidden="true"><img class="base" src="/assets/deck.svg" alt="" width="1160" height="1000"><div class="platter"><img src="/assets/platter.svg" alt="" width="860" height="860"><div class="vinyl" id="vinyl"><canvas id="wax" width="820" height="820"></canvas><img id="label" src="/music/covers/{a['path']}-s.webp" alt="" width="360" height="360"></div></div><i class="sheen"></i>{ARM}</div></div>"""
 
 
 def lyric(a, idle=""):
     return f"""<p class="sung" id="sung" lang="{'fr' if a['band'] == 'other-life' else 'en'}" aria-hidden="true"><span class="idle">{idle or e(a['clip']['title'])}</span></p>"""
 
 
+# The neck: frets at real spacing (each one a twelfth root of two closer), pearl dots, six strings from thin to wound.
+_frets = [1160 * (1 - 2 ** (-n / 12)) * 1.5 for n in range(1, 17)]
+_frets = [x for x in _frets if x < 1160]
+STRINGS = "".join(f'<path class="fret" d="M{x:.0f} 0V202"/>' for x in _frets) + "".join(f'<ellipse class="dot" cx="{(_frets[i - 2] + _frets[i - 1]) / 2:.0f}" cy="{y}" rx="9" ry="9"/>' for i in (3, 5, 7, 9, 12) if i <= len(_frets) for y in ((71, 131) if i == 12 else (101,))) + "".join(f'<path class="sh" d="M0 {31 + i * 30}H1160"/><path class="st s{i}" d="M0 {26 + i * 30}Q500 {26 + i * 30} 1160 {26 + i * 30}"/>' for i in range(6))
+
+
 def music_home():
     first = next(a for a in ALBUMS if a["path"] == "heartsteel")
-    crate = "".join(f"""<li data-band="{a['band']}" data-path="{a['path']}" data-title="{e(a['title'])}" data-song="{e(a['clip']['title'])}" data-href="{url(a)}" data-c="{a['color']}"><button type="button" tabindex="-1" aria-label="{e(a['title'])}, {e(BANDS[a['band']]['name'])}">{cover(a, extra=' loading="lazy" draggable="false"')}</button></li>""" for a in ALBUMS)
+    crate = "".join(f"""<li data-band="{a['band']}" data-path="{a['path']}" data-title="{e(a['title'])}" data-song="{e(a['clip']['title'])}" data-href="{url(a)}" data-c="{a['color']}" data-songs="{len(a['songs'])}" data-n="{a['clip']['n']}"><button type="button" tabindex="-1" aria-label="{e(a['title'])}, {e(BANDS[a['band']]['name'])}">{cover(a, extra=' loading="lazy" draggable="false"')}</button></li>""" for a in ALBUMS)
     tabs = "".join(f'<button class="btn" type="button" data-band="{p}" aria-pressed="{str(p == "iron-pulse").lower()}">{b["name"]} <small>{len(b["albums"])}</small></button>' for p, b in BANDS.items())
     bands = "".join(f"""<a class="bandcard {p}" href="/music/{p}/"><img src="/music/bands/{p}.webp" alt="" width="{480 if p == 'iron-pulse' else 640}" height="{720 if p == 'iron-pulse' else 960}" loading="lazy"><span><b>{b['name']}</b><i>{b['genre']}, {len(b['albums'])} albums</i><span>{WORDS[p]['short']}</span><em>Meet the band</em></span></a>""" for p, b in BANDS.items())
     walls = "".join(f"""<div class="shelf"><h3><a href="/music/{p}/">{b['name']}</a> <small>{b['language'].replace('In English', 'in English').replace('En français', 'in French')}</small></h3><ul class="wall">{''.join(sleeve(a) for a in b['albums'])}</ul></div>""" for p, b in BANDS.items())
@@ -87,6 +102,7 @@ def music_home():
 <div class="flip"><button class="btn" type="button" id="prev" aria-label="Previous record">&larr;</button><p id="now"><b></b><small></small></p><button class="btn" type="button" id="next" aria-label="Next record">&rarr;</button></div></div>
 <div class="side">{deck(first)}{lyric(first)}<div class="act"><button class="btn main" type="button" id="play">Drop the needle</button><a class="btn" id="open" href="{url(first)}">Open the album</a><button class="btn" type="button" id="lucky">Surprise me</button></div><p class="vh" id="say" role="status"></p></div></div>
 <noscript><p>The crate and the turntable need scripts turned on. Every record is on the shelves below, and those work fine without them.</p></noscript></div></section>
+<section class="band t neck needs-js" id="strings"><div class="v"><div class="amp"><h2>Go ahead, strum it</h2><button class="btn main" type="button" id="plug" aria-pressed="false">Plug it in</button><button class="btn" type="button" id="strum">Strum for me</button></div></div><svg viewBox="0 0 1160 202" preserveAspectRatio="none" aria-hidden="true">{STRINGS}</svg></section>
 <section class="band t"><div class="v"><h2>Two bands, one guy</h2><div class="bands">{bands}</div></div></section>
 <section class="band t warm"><div class="v"><h2>The whole wall</h2><p>Lined up the way I number them. {SONGS} songs, and every one has a lyric video.</p>{walls}</div></section>
 <section class="band t needs-js"><div class="v"><h2>Looking for one song?</h2><p>Type a word. It looks through all {SONGS} titles.</p>
@@ -136,7 +152,7 @@ def album_page(a, before, after):
 
 def pages(head, bar, foot):
     """{file: html} for every music page, drawn inside the site's own head, menu and footer."""
-    foot = foot.replace('<script src="/assets/site.js"></script>', '<script src="/assets/music.js"></script>\n<script src="/assets/site.js"></script>')
+    foot = foot.replace('<script src="/assets/site.js"></script>', '<script src="/assets/music.js"></script>\n<script src="/assets/strings.js"></script>\n<script src="/assets/site.js"></script>')
     made = {}
 
     def add(path, title, desc, body, image=""):

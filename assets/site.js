@@ -28,7 +28,7 @@
   }
 
   const still = document.getElementById("still"); // the sliding covers on the home page stop when asked
-  if (still) still.addEventListener("click", () => still.setAttribute("aria-pressed", document.querySelector(".reel").classList.toggle("still")));
+  if (still) still.addEventListener("click", () => still.setAttribute("aria-pressed", document.documentElement.classList.toggle("hold", document.querySelector(".reel").classList.toggle("still"))));
 
   const seams = [];
   for (const seam of document.querySelectorAll(".seam")) {
