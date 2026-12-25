@@ -12,10 +12,10 @@ import music_pages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The menu is Home, Apps, Music, Books. A new app goes in this list and nowhere else.
-APPS = [("vocalina", "Vocalina", "Edit lyrics, play albums, make the videos"), ("quillby", "Quillby", "Where I write my novels"), ("steelcut", "SteelCut", "I talk, it makes the show"),
-        ("ferry", "Ferry", "All my email at one dock"), ("ripcord", "Ripcord", "I say it, my Mac does it"), ("porchlight", "Porchlight", "Meeting customers politely")]
+APPS = [("vocalina", "Vocalina", "Edit lyrics, play albums, make the videos"), ("quillby", "Quillby", "Plan, write, check, listen"), ("steelcut", "SteelCut", "One call in, a whole show out"),
+        ("ferry", "Ferry", "Every inbox, minus the fakes"), ("ripcord", "Ripcord", "Clicks, types, finds, answers"), ("porchlight", "Porchlight", "Finds, reads up, asks nicely")]
 # What each app is for, beside its name on its own page and on the home page. Two words, three at most.
-FOR = {"vocalina": "lyric studio", "quillby": "novel writing", "steelcut": "podcast editing", "ferry": "email", "ripcord": "voice control", "porchlight": "finding customers"}
+FOR = {"vocalina": "lyric studio", "quillby": "novel studio", "steelcut": "podcast studio", "ferry": "private email", "ripcord": "voice assistant", "porchlight": "customer scout"}
 # Pages drawn as one file each in tools/pages/; only the menu is shared with them.
 WHOLE = {"home": "/", "vocalina": "/vocalina/", "quillby": "/quillby/", "steelcut": "/steelcut/", "ferry": "/ferry/", "ripcord": "/ripcord/", "porchlight": "/porchlight/"}
 
