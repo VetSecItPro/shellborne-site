@@ -163,5 +163,19 @@ main.legal h2{font-size:clamp(24px,2.6vw,32px);margin:28px 0 8px}
 .path{margin:16px 0}
 .path .chip{cursor:default;display:inline-flex;align-items:center}
 .shots+p{margin:22px 0 0;font-size:15px}
-/* Phones: the menu is one row that slides sideways and starts at the current page (site.js). */
-@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}.bar nav::after{content:"";flex:0 0 13%}}
+/* The menu: Home, Apps, Music. Apps opens a list under itself and moves nothing. */
+.bar nav{flex-wrap:nowrap;align-items:center}
+.apps-menu{position:relative}.apps-menu summary{position:relative;list-style:none;cursor:pointer;color:var(--ash);font-size:15px;padding:10px;min-height:44px;display:inline-flex;align-items:center;gap:7px;user-select:none}
+.apps-menu summary::-webkit-details-marker{display:none}.apps-menu summary::after{content:"";width:7px;height:7px;margin-top:-4px;border-right:2px solid;border-bottom:2px solid;rotate:45deg;transition:rotate 180ms,margin 180ms}.apps-menu[open] summary::after{rotate:225deg;margin-top:4px}
+.apps-menu summary::before{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 150ms cubic-bezier(.2,.75,.25,1)}.apps-menu summary:hover::before,.apps-menu summary.on::before,.apps-menu[open] summary::before{transform:none}
+.apps-menu summary:hover,.apps-menu summary.on,.apps-menu[open] summary{color:var(--bone)}
+.apps-menu ul{position:absolute;right:-84px;top:calc(100% + 8px);z-index:20;width:min(560px,calc(100vw - 2*var(--gut)));margin:0;padding:10px;list-style:none;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--hull);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px #000a}
+.apps-menu li{margin:0}.bar nav .apps-menu li a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;min-height:60px;color:var(--bone)}.bar nav .apps-menu li a::after{display:none}.bar nav .apps-menu li a:hover,.bar nav .apps-menu li a[aria-current]{background:var(--raised)}
+.apps-menu li img{width:40px;height:40px;border-radius:9px;transition:transform 260ms cubic-bezier(.16,1,.3,1)}.apps-menu li a:hover img{transform:rotate(-8deg) scale(1.1)}.apps-menu li img[src*=ripcord]{scale:.84}.apps-menu li b{display:block;font:400 20px/1.15 var(--serif)}.apps-menu li small{display:block;font-size:14px;line-height:1.3;color:var(--ash)}
+@media(prefers-reduced-motion:no-preference){.apps-menu[open] ul{animation:drop 200ms cubic-bezier(.16,1,.3,1)}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}}
+@media(max-width:600px){.bar{flex-wrap:nowrap;gap:8px}.bar .home{font-size:20px;gap:8px}.bar nav{margin-inline:0 -8px}.apps-menu summary{font-size:14px;padding:8px}.apps-menu ul{right:-60px;grid-template-columns:minmax(0,1fr)}}
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* A row of covers that slides by itself: the home page. */
+.reel{overflow:hidden;margin:22px calc(50% - 50vw) 0;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}.reel .run,.reel .again{display:flex;gap:16px}.reel .run{width:max-content;animation:reel 110s linear infinite}.reel.still .run,.reel:is(:hover,:focus-within) .run{animation-play-state:paused}@keyframes reel{to{transform:translateX(calc(-50% - 8px))}}
+.reel a{flex:none;width:clamp(130px,15vw,200px);border-radius:8px;overflow:hidden;transition:transform 260ms cubic-bezier(.16,1,.3,1)}.reel a:hover{transform:scale(1.05)}.reel img{display:block;width:100%;height:auto}.reel{padding-block:10px}
+@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto}.reel .again,#still{display:none}}
