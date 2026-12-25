@@ -1,0 +1,3560 @@
+{
+ "about": "Written by 22.music-videos scripts/publish/music_pages.py. Never edit by hand.",
+ "bands": [
+  {
+   "path": "iron-pulse",
+   "name": "Iron Pulse",
+   "genre": "American hard rock",
+   "language": "In English",
+   "links": {
+    "Spotify": "https://open.spotify.com/artist/15V9hmVnEgJLBHRhi15D3e",
+    "Apple Music": "https://music.apple.com/us/artist/iron-pulse/1861168122",
+    "YouTube": "https://www.youtube.com/@IronPulseRock"
+   },
+   "albums": [
+    {
+     "path": "rise-and-break",
+     "band": "iron-pulse",
+     "n": 1,
+     "title": "Rise & Break",
+     "released": "2025-12-22",
+     "story": "Rise & Break is a journey through pressure, resistance, and renewal. Across eleven tracks, Iron Pulse traces the arc from ignition to endurance, from rebellion to reflection, capturing what it feels like to stand in the fire and refuse to collapse. The album's lyrics explore grit without arrogance, strength without cruelty, and triumph that is earned rather than declared. It begins in chaos, burns through defiance and survival, and closes in quiet light, a reminder that even after everything breaks, something steady still remains.",
+     "story_fr": "",
+     "color": "#F2825C",
+     "youtube": "https://www.youtube.com/playlist?list=PLqpyGDrXpdXGCtBDlCyHfLqJPxwV3mZCi",
+     "spotify": "https://open.spotify.com/album/5lIw6K2ZEqPnCqGDpZGNWq",
+     "apple": "https://music.apple.com/us/album/rise-break/1861190036",
+     "clip": {
+      "n": 2,
+      "title": "Rise And Break",
+      "length": 24.6
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Keep the Fire",
+       "youtube": "SjBxiIIyEHM",
+       "spotify": "https://open.spotify.com/track/7KxREh5ecRpstLzJD5jo9M",
+       "apple": "https://music.apple.com/us/album/keep-the-fire/1861190036?i=1861190037"
+      },
+      {
+       "n": 2,
+       "title": "Rise And Break",
+       "youtube": "fq8N7ZY7Oq4",
+       "spotify": "https://open.spotify.com/track/3EkcQSb5kXurZnJmdjCez1",
+       "apple": "https://music.apple.com/us/album/rise-and-break/1861190036?i=1861190040"
+      },
+      {
+       "n": 3,
+       "title": "Beneath The Weight",
+       "youtube": "U-uayQkPFPk",
+       "spotify": "https://open.spotify.com/track/1otA01OFZW2XvxWIGgCnKX",
+       "apple": "https://music.apple.com/us/album/beneath-the-weight/1861190036?i=1861190041"
+      },
+      {
+       "n": 4,
+       "title": "Break The Machine",
+       "youtube": "lI6R68kdf6g",
+       "spotify": "https://open.spotify.com/track/0PzUhE4IeJWCcjp7WFIBh3",
+       "apple": "https://music.apple.com/us/album/break-the-machine/1861190036?i=1861190042"
+      },
+      {
+       "n": 5,
+       "title": "Into the Line",
+       "youtube": "ZYUCQI-NwQA",
+       "spotify": "https://open.spotify.com/track/016NeZLZU9mmF4nGcpCODT",
+       "apple": "https://music.apple.com/us/album/into-the-line/1861190036?i=1861190043"
+      },
+      {
+       "n": 6,
+       "title": "The Relentless",
+       "youtube": "FQ8sHXKLdBM",
+       "spotify": "https://open.spotify.com/track/6ORF5TZt9teE2kt5v9oHqa",
+       "apple": "https://music.apple.com/us/album/the-relentless/1861190036?i=1861190044"
+      },
+      {
+       "n": 7,
+       "title": "Born to Endure",
+       "youtube": "8EftXiFzPM4",
+       "spotify": "https://open.spotify.com/track/3LDAx1CNJheZ8EHqluUI2E",
+       "apple": "https://music.apple.com/us/album/born-to-endure/1861190036?i=1861190045"
+      },
+      {
+       "n": 8,
+       "title": "Crown of Flame",
+       "youtube": "saohXFerKog",
+       "spotify": "https://open.spotify.com/track/7DChDTc3haYN44MaevMCHK",
+       "apple": "https://music.apple.com/us/album/crown-of-flames/1861190036?i=1861190046"
+      },
+      {
+       "n": 9,
+       "title": "Run the Sky",
+       "youtube": "ULf4q4C6ypQ",
+       "spotify": "https://open.spotify.com/track/4KgdJJ4X9MMmLz67JVPwmt",
+       "apple": "https://music.apple.com/us/album/run-the-sky/1861190036?i=1861190047"
+      },
+      {
+       "n": 10,
+       "title": "After the Ash",
+       "youtube": "LmKEsuL8D8Y",
+       "spotify": "https://open.spotify.com/track/68jqsYxOd2IEnoxwjnuDwo",
+       "apple": "https://music.apple.com/us/album/after-the-ash/1861190036?i=1861190138"
+      },
+      {
+       "n": 11,
+       "title": "Light Remains",
+       "youtube": "Mtyxjl5Eez0",
+       "spotify": "https://open.spotify.com/track/0lDPWv77mxVd1sMRMc4I3L",
+       "apple": "https://music.apple.com/us/album/light-remains/1861190036?i=1861190139"
+      }
+     ]
+    },
+    {
+     "path": "echoes-of-the-fall",
+     "band": "iron-pulse",
+     "n": 2,
+     "title": "Echoes Of The Fall",
+     "released": "2025-12-25",
+     "story": "Echoes of the Fall is a record about standing in the wreckage and choosing to rise anyway. It moves from fire and defiance through fracture and reflection, tracing a deeply personal journey where every scar becomes part of the melody. The lyrics confront guilt, freedom, loss, and redemption without flinching, carried by guitars that burn and drums that thunder like weather breaking overhead. By the final notes, the chaos has quieted into something stronger. Not perfection, but peace earned the hard way.",
+     "story_fr": "",
+     "color": "#D69951",
+     "youtube": "https://www.youtube.com/playlist?list=PLqpyGDrXpdXHvkfEnHUUpKhOKMeAS41z6",
+     "spotify": "https://open.spotify.com/album/188O4ZVKNGan4qJfBrLTaN",
+     "apple": "https://music.apple.com/us/album/echoes-of-the-fall/1861200553",
+     "clip": {
+      "n": 11,
+      "title": "Echoes of the Fall",
+      "length": 24.13
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Rise the Flame",
+       "youtube": "GjyNRIBMRrQ",
+       "spotify": "https://open.spotify.com/track/6NphpsyTG9jt0wNoaxfWHs",
+       "apple": "https://music.apple.com/us/album/rise-the-flame/1861200553?i=1861200554"
+      },
+      {
+       "n": 2,
+       "title": "Friction Line",
+       "youtube": "1hQg-6LfFtg",
+       "spotify": "https://open.spotify.com/track/1WXlNYautDcox5uc7fxg2F",
+       "apple": "https://music.apple.com/us/album/friction-line/1861200553?i=1861200556"
+      },
+      {
+       "n": 3,
+       "title": "Shatterproof",
+       "youtube": "02Pr2ACcx2E",
+       "spotify": "https://open.spotify.com/track/0Sb9pJLVOSRXvkN4zPv04R",
+       "apple": "https://music.apple.com/us/album/shatterproof/1861200553?i=1861200557"
+      },
+      {
+       "n": 4,
+       "title": "Collide",
+       "youtube": "Oshkc1cOyRQ",
+       "spotify": "https://open.spotify.com/track/3wG4VsN91dbBpADm5RHLFN",
+       "apple": "https://music.apple.com/us/album/collide/1861200553?i=1861200558"
+      },
+      {
+       "n": 5,
+       "title": "Downstream",
+       "youtube": "Q9XZgumWK7E",
+       "spotify": "https://open.spotify.com/track/5wy2jpByXh6ONBAx3IP2i6",
+       "apple": "https://music.apple.com/us/album/downstream/1861200553?i=1861200559"
+      },
+      {
+       "n": 6,
+       "title": "The Hollow March",
+       "youtube": "mX4JskCdFgQ",
+       "spotify": "https://open.spotify.com/track/3fkEL8EHwKKn8ddDSdjhGX",
+       "apple": "https://music.apple.com/us/album/the-hollow-march/1861200553?i=1861200560"
+      },
+      {
+       "n": 7,
+       "title": "Paper Wings",
+       "youtube": "HGtvObkFMzU",
+       "spotify": "https://open.spotify.com/track/7hPTRTf2BViRj6ZifnecTS",
+       "apple": "https://music.apple.com/us/album/paper-wings/1861200553?i=1861200561"
+      },
+      {
+       "n": 8,
+       "title": "Crownless",
+       "youtube": "URNid1AxkFg",
+       "spotify": "https://open.spotify.com/track/7pbuGpJsoB9Jkv39zgroAw",
+       "apple": "https://music.apple.com/us/album/crownless/1861200553?i=1861200562"
+      },
+      {
+       "n": 9,
+       "title": "Blame the Rain",
+       "youtube": "ZZrJi4u_yb4",
+       "spotify": "https://open.spotify.com/track/6vnV6fJsXmoIfCVIHcZbkk",
+       "apple": "https://music.apple.com/us/album/blame-the-rain/1861200553?i=1861200563"
+      },
+      {
+       "n": 10,
+       "title": "Before the Dawn",
+       "youtube": "DN2QAnpOtns",
+       "spotify": "https://open.spotify.com/track/3MeGKNVazkiDKpzBvHZCPX",
+       "apple": "https://music.apple.com/us/album/before-the-dawn/1861200553?i=1861200564"
+      },
+      {
+       "n": 11,
+       "title": "Echoes of the Fall",
+       "youtube": "xwpHtLl7G9Q",
+       "spotify": "https://open.spotify.com/track/1aQuEFTzttObyVsZ2jWbaB",
+       "apple": "https://music.apple.com/us/album/echoes-of-the-fall/1861200553?i=1861200565"
+      },
+      {
+       "n": 12,
+       "title": "No Chains (Outro)",
+       "youtube": "1Jrld6cXtiI",
+       "spotify": "https://open.spotify.com/track/5y2tElUhGWyvXOpHaRbBsY",
+       "apple": "https://music.apple.com/us/album/no-chains/1861200553?i=1861200566"
+      },
+      {
+       "n": 13,
+       "title": "Downstream (Acoustic)",
+       "youtube": "mMm1uRdaG-E",
+       "spotify": "https://open.spotify.com/track/4TkAptKGiw8bYa1qwCNqln",
+       "apple": "https://music.apple.com/us/album/downstream-acoustic/1861200553?i=1861200567"
+      },
+      {
+       "n": 14,
+       "title": "Paper Wings (Acoustic)",
+       "youtube": "HAG3LK1HyB0",
+       "spotify": "https://open.spotify.com/track/2hroqoXYticN3y1KzBjF1F",
+       "apple": "https://music.apple.com/us/album/paper-wings-acoustic/1861200553?i=1861200568"
+      },
+      {
+       "n": 15,
+       "title": "Blame The Rain (Acoustic)",
+       "youtube": "CgDbuOkpkJs",
+       "spotify": "https://open.spotify.com/track/2FTtEUrDplpPoffOvYzeXk",
+       "apple": "https://music.apple.com/us/album/blame-the-rain-acoustic/1861200553?i=1861200569"
+      },
+      {
+       "n": 16,
+       "title": "Echoes of the Fall (Orchestral Duet)",
+       "youtube": "zjAYWxI147E",
+       "spotify": "https://open.spotify.com/track/3ehZrsEnmFgyNSreQ81CTW",
+       "apple": "https://music.apple.com/us/album/echoes-of-the-fall-orchestral-duet/1861200553?i=1861200570"
+      }
+     ]
+    },
+    {
+     "path": "sang-froid",
+     "band": "iron-pulse",
+     "n": 3,
+     "title": "Sang-Froid",
+     "released": "2025-12-31",
+     "story": "Sang-Froid is a journey through cold landscapes and controlled fire, a record about endurance, restraint, and the quiet mastery forged in pressure. It begins in isolation and tension, where survival is instinct, and moves steadily toward clarity, renewal, and earned calm. Each song carries the weight of struggle but refuses collapse, trading chaos for composure and noise for intention. By the final ember, what remains is not victory in the loud sense, but something stronger. Warmth that survives the storm and a spirit that stands steady in its own light.",
+     "story_fr": "",
+     "color": "#78ADBF",
+     "youtube": "https://www.youtube.com/playlist?list=PLqpyGDrXpdXFn1E_aaG_hWmFHHqxqasrw",
+     "spotify": "https://open.spotify.com/album/5xNylyGXqvzVcwimFMYDFC",
+     "apple": "https://music.apple.com/us/album/sang-froid/1861200910",
+     "clip": {
+      "n": 11,
+      "title": "Sang-Froid",
+      "length": 26.99
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Cold Signal",
+       "youtube": "1-JcKo1dHDs",
+       "spotify": "https://open.spotify.com/track/0xZWKQE1fHcuiEWoE1gsst",
+       "apple": "https://music.apple.com/us/album/cold-signal/1861200910?i=1861200911"
+      },
+      {
+       "n": 2,
+       "title": "Static Crown",
+       "youtube": "ensNssFH9sU",
+       "spotify": "https://open.spotify.com/track/5FzAX1uWFV1e8pm2UZpYDz",
+       "apple": "https://music.apple.com/us/album/static-crown/1861200910?i=1861200912"
+      },
+      {
+       "n": 3,
+       "title": "Iron Veins",
+       "youtube": "27dU2YO78E0",
+       "spotify": "https://open.spotify.com/track/7ra2MuDfNDtqeBEVbWfogE",
+       "apple": "https://music.apple.com/us/album/iron-veins/1861200910?i=1861200914"
+      },
+      {
+       "n": 4,
+       "title": "The Quiet Strike",
+       "youtube": "jPdFOGeCwak",
+       "spotify": "https://open.spotify.com/track/3YBBI3kbCoId3VetnZsCZR",
+       "apple": "https://music.apple.com/us/album/the-quiet-strike/1861200910?i=1861200915"
+      },
+      {
+       "n": 5,
+       "title": "Fractured Grace",
+       "youtube": "e4pjeCnwE_I",
+       "spotify": "https://open.spotify.com/track/069Qr9QYQvB8tQMgzpZ1zV",
+       "apple": "https://music.apple.com/us/album/fractured-grace/1861200910?i=1861200916"
+      },
+      {
+       "n": 6,
+       "title": "Glass Parade",
+       "youtube": "nxVPuZRPT34",
+       "spotify": "https://open.spotify.com/track/58D1nOjdzMTX9WRnJ0rH5E",
+       "apple": "https://music.apple.com/us/album/glass-parade/1861200910?i=1861200918"
+      },
+      {
+       "n": 7,
+       "title": "Silent Voltage",
+       "youtube": "U-ZLIIGgqNE",
+       "spotify": "https://open.spotify.com/track/4FiGIWrJXHh5aZo7H5tU47",
+       "apple": "https://music.apple.com/us/album/silent-voltage/1861200910?i=1861200919"
+      },
+      {
+       "n": 8,
+       "title": "White Ember",
+       "youtube": "S6YDJxc155A",
+       "spotify": "https://open.spotify.com/track/5biUSm60Z4wLephvyVJ6Xn",
+       "apple": "https://music.apple.com/us/album/white-ember/1861200910?i=1861200920"
+      },
+      {
+       "n": 9,
+       "title": "The Edge Remains",
+       "youtube": "99r3UFqiEzc",
+       "spotify": "https://open.spotify.com/track/1lM7xgKl2Vfkwd3qXp8uki",
+       "apple": "https://music.apple.com/us/album/the-edge-remains/1861200910?i=1861200922"
+      },
+      {
+       "n": 10,
+       "title": "Frostline",
+       "youtube": "47pHrD4WhKs",
+       "spotify": "https://open.spotify.com/track/067A6HQwRWKIqqenK0jLND",
+       "apple": "https://music.apple.com/us/album/frostline/1861200910?i=1861200923"
+      },
+      {
+       "n": 11,
+       "title": "Sang-Froid",
+       "youtube": "BhOca0wqztg",
+       "spotify": "https://open.spotify.com/track/2QO44lVqjkcrcKVoLK2YPf",
+       "apple": "https://music.apple.com/us/album/sang-froid/1861200910?i=1861200926"
+      },
+      {
+       "n": 12,
+       "title": "Still Warm (Outro)",
+       "youtube": "SN2IGDWmaTA",
+       "spotify": "https://open.spotify.com/track/6C0Y0uCVZMQeVjI68qE5OZ",
+       "apple": "https://music.apple.com/us/album/still-warm/1861200910?i=1861200927"
+      }
+     ]
+    },
+    {
+     "path": "heartsteel",
+     "band": "iron-pulse",
+     "n": 4,
+     "title": "HeartSteel",
+     "released": "2026-01-05",
+     "story": "HeartSteel is a record about being forged without losing your pulse. It begins in pressure and fire, where doubt and defiance collide, and follows Elias as he learns that strength is not the absence of feeling but the courage to carry it. Across heavy guitars and raw, unguarded vocals, the songs move from ignition to endurance to clarity, tracing the line between survival and self-acceptance. By the final note, the fire no longer consumes him. It lives inside him, steady, human, and unbreakable.",
+     "story_fr": "",
+     "color": "#DD8B54",
+     "youtube": "https://www.youtube.com/playlist?list=PLqpyGDrXpdXEmzSX46-E-woLZ4Qc2nOUd",
+     "spotify": "https://open.spotify.com/album/1qzwJZfyWlpUS0BQyDgF46",
+     "apple": "https://music.apple.com/us/album/heartsteel/1865223571",
+     "clip": {
+      "n": 12,
+      "title": "HeartSteel",
+      "length": 21.67
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Strike the Vein",
+       "youtube": "ouZlLLsIGgA",
+       "spotify": "https://open.spotify.com/track/3XkrzI4iVBN8MdFxoey5eq",
+       "apple": "https://music.apple.com/us/album/strike-the-vein/1865223571?i=1865223572"
+      },
+      {
+       "n": 2,
+       "title": "Pressure and Flame",
+       "youtube": "VBRRcQntJSI",
+       "spotify": "https://open.spotify.com/track/15e19EQi5EoDZPEFSe5Hg0",
+       "apple": "https://music.apple.com/us/album/pressure-and-flame/1865223571?i=1865223573"
+      },
+      {
+       "n": 3,
+       "title": "Blood Horizon",
+       "youtube": "af-ZQ_PlTsE",
+       "spotify": "https://open.spotify.com/track/32YI8RwtrNQ4TgvGOI2hes",
+       "apple": "https://music.apple.com/us/album/blood-horizon/1865223571?i=1865223574"
+      },
+      {
+       "n": 4,
+       "title": "Hard Line",
+       "youtube": "sJ28HA-tovc",
+       "spotify": "https://open.spotify.com/track/7tnSGUESzL22Dz0qW7Uowr",
+       "apple": "https://music.apple.com/us/album/hard-line/1865223571?i=1865223575"
+      },
+      {
+       "n": 5,
+       "title": "Drive The Nail",
+       "youtube": "qU0sOdCpjZQ",
+       "spotify": "https://open.spotify.com/track/1sPbADTZjPs5RrWMn9KIEt",
+       "apple": "https://music.apple.com/us/album/drive-the-nail/1865223571?i=1865223576"
+      },
+      {
+       "n": 6,
+       "title": "Full Throttle Heart",
+       "youtube": "mGibcLXV6zM",
+       "spotify": "https://open.spotify.com/track/57l3SqegzAk95Nz2N6hC54",
+       "apple": "https://music.apple.com/us/album/full-throttle-heart/1865223571?i=1865223577"
+      },
+      {
+       "n": 7,
+       "title": "Through The Noise",
+       "youtube": "IHth0YkLuuY",
+       "spotify": "https://open.spotify.com/track/3litgwlQDPmGIT7WyNsseA",
+       "apple": "https://music.apple.com/us/album/through-the-noise/1865223571?i=1865223578"
+      },
+      {
+       "n": 8,
+       "title": "Ash and Nerve",
+       "youtube": "s7qDjQvMn9Q",
+       "spotify": "https://open.spotify.com/track/4xWP5UltAgLqKgsmnOGlHv",
+       "apple": "https://music.apple.com/us/album/ash-and-nerve/1865223571?i=1865223579"
+      },
+      {
+       "n": 9,
+       "title": "Gravity's Edge",
+       "youtube": "hf6byyx6ouw",
+       "spotify": "https://open.spotify.com/track/35CVXikYPNyL6o23sZk457",
+       "apple": "https://music.apple.com/us/album/gravitys-edge/1865223571?i=1865223580"
+      },
+      {
+       "n": 10,
+       "title": "Hollow Sparks",
+       "youtube": "E0VFk1OpR08",
+       "spotify": "https://open.spotify.com/track/74iST5XRUcrqlDq4yF9VUJ",
+       "apple": "https://music.apple.com/us/album/hollow-sparks/1865223571?i=1865223581"
+      },
+      {
+       "n": 11,
+       "title": "Iron Will",
+       "youtube": "blriwQh5fFw",
+       "spotify": "https://open.spotify.com/track/6gkgQmohYiVHv2DXIwWhLK",
+       "apple": "https://music.apple.com/us/album/iron-will/1865223571?i=1865223582"
+      },
+      {
+       "n": 12,
+       "title": "HeartSteel",
+       "youtube": "rGfQCTwrW_M",
+       "spotify": "https://open.spotify.com/track/28h5darPrEdE2BTaO97vig",
+       "apple": "https://music.apple.com/us/album/heartsteel/1865223571?i=1865223583"
+      },
+      {
+       "n": 13,
+       "title": "Elias",
+       "youtube": "EqtlOl92lNA",
+       "spotify": "https://open.spotify.com/track/13vz8yvXjAbhrhSXmK7Wl6",
+       "apple": "https://music.apple.com/us/album/elias/1865223571?i=1865223584"
+      },
+      {
+       "n": 14,
+       "title": "Ash and Nerve (Reprise)",
+       "youtube": "PMh3Flbkq_E",
+       "spotify": "https://open.spotify.com/track/1m4EVDqrAfViOB6JjPVvCS",
+       "apple": "https://music.apple.com/us/album/ash-and-nerve-reprise/1865223571?i=1865223585"
+      }
+     ]
+    },
+    {
+     "path": "glass-veins",
+     "band": "iron-pulse",
+     "n": 5,
+     "title": "Glass Veins",
+     "released": "2026-01-10",
+     "story": "Glass Veins begins in fracture, in static, doubt, and the hum of something breaking beneath the surface, and slowly moves toward clarity without ever pretending the damage didn't happen. The record traces two voices learning how to stand inside the noise, confront what cracked them open, and discover that light often enters through the fault lines. Across storm-heavy guitars and intimate piano moments, the songs wrestle with loss, identity, and the quiet courage it takes to stay. By the time the sound fades, what remains is not perfection, but resilience: a human kind of faith forged in the fire and carried forward in the calm.",
+     "story_fr": "",
+     "color": "#C9984F",
+     "youtube": "https://www.youtube.com/playlist?list=PLqpyGDrXpdXFka2z0jUEmpFY5eWo9V71q",
+     "spotify": "https://open.spotify.com/album/0Isio2yKcIMVtQNxG8J7MI",
+     "apple": "https://music.apple.com/us/album/glass-veins/1865364903",
+     "clip": {
+      "n": 14,
+      "title": "Glass Veins",
+      "length": 20.43
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Black Hour Halo",
+       "youtube": "XLz1PSOMkZQ",
+       "spotify": "https://open.spotify.com/track/3rHoc1chYafOOcgjUrBpva",
+       "apple": "https://music.apple.com/us/album/black-hour-halo/1865364903?i=1865364904"
+      },
+      {
+       "n": 2,
+       "title": "No Safe Sound",
+       "youtube": "_AU14IM5L0Q",
+       "spotify": "https://open.spotify.com/track/19hwtE35Phryejv0K68kkW",
+       "apple": "https://music.apple.com/us/album/no-safe-sound/1865364903?i=1865364905"
+      },
+      {
+       "n": 3,
+       "title": "Hollow Hands",
+       "youtube": "2zhXAjV3nRs",
+       "spotify": "https://open.spotify.com/track/10uj8XTx94UySFS7JzzX5I",
+       "apple": "https://music.apple.com/us/album/hollow-hands/1865364903?i=1865364906"
+      },
+      {
+       "n": 4,
+       "title": "Wolves Beneath The Skin",
+       "youtube": "6oLHio6uh48",
+       "spotify": "https://open.spotify.com/track/76tPHR77ljxNNrV5MX3S4K",
+       "apple": "https://music.apple.com/us/album/wolves-beneath-the-skin/1865364903?i=1865364907"
+      },
+      {
+       "n": 5,
+       "title": "Thorns In The Static",
+       "youtube": "Rng0axaFVPs",
+       "spotify": "https://open.spotify.com/track/6PQkDJ2sJk8gbUjygwpjZq",
+       "apple": "https://music.apple.com/us/album/thorns-in-the-static/1865364903?i=1865364908"
+      },
+      {
+       "n": 6,
+       "title": "A Name Like Ashes",
+       "youtube": "VDS_7uCzHiw",
+       "spotify": "https://open.spotify.com/track/3Aon1KIkLacTVD4wMCTsgo",
+       "apple": "https://music.apple.com/us/album/a-name-like-ashes/1865364903?i=1865364909"
+      },
+      {
+       "n": 7,
+       "title": "Hearts Still Under",
+       "youtube": "XMFOfF-phi0",
+       "spotify": "https://open.spotify.com/track/1DhYDWIrv61bjTpcXHdxjr",
+       "apple": "https://music.apple.com/us/album/hearts-still-under/1865364903?i=1865364910"
+      },
+      {
+       "n": 8,
+       "title": "Ash Between Us",
+       "youtube": "0wdmlMuYA9I",
+       "spotify": "https://open.spotify.com/track/0X8MziFSf6HCtoL8F8uoI9",
+       "apple": "https://music.apple.com/us/album/ash-between-us/1865364903?i=1865364911"
+      },
+      {
+       "n": 9,
+       "title": "Tell Me When It Breaks",
+       "youtube": "rtGSlTZOoMQ",
+       "spotify": "https://open.spotify.com/track/4twrp7mffQ7T8Tn8EDDa1j",
+       "apple": "https://music.apple.com/us/album/tell-me-when-it-breaks/1865364903?i=1865364912"
+      },
+      {
+       "n": 10,
+       "title": "Paper Moons",
+       "youtube": "LD9o4FOxwJU",
+       "spotify": "https://open.spotify.com/track/06KGoHSYBePJJpn0iPeS3l",
+       "apple": "https://music.apple.com/us/album/paper-moons/1865364903?i=1865364913"
+      },
+      {
+       "n": 11,
+       "title": "The River Keeps Its Name",
+       "youtube": "oqZGQXK9Dlg",
+       "spotify": "https://open.spotify.com/track/25hcPDcJeYNRPFe8n0QelI",
+       "apple": "https://music.apple.com/us/album/the-river-keeps-its-name/1865364903?i=1865364914"
+      },
+      {
+       "n": 12,
+       "title": "Something Like Faith",
+       "youtube": "6ZE0Zg4C0bE",
+       "spotify": "https://open.spotify.com/track/5m8jvPoYXGjTUYxUR8qNG7",
+       "apple": "https://music.apple.com/us/album/something-like-faith/1865364903?i=1865364915"
+      },
+      {
+       "n": 13,
+       "title": "The Quiet Kind",
+       "youtube": "vRVU5IPrwsQ",
+       "spotify": "https://open.spotify.com/track/00FHSTjuIyVaGY0bg5RLYW",
+       "apple": "https://music.apple.com/us/album/the-quiet-kind/1865364903?i=1865364916"
+      },
+      {
+       "n": 14,
+       "title": "Glass Veins",
+       "youtube": "DYZ9FCXHfZA",
+       "spotify": "https://open.spotify.com/track/7wHl1wrTERbbjlfibjdheq",
+       "apple": "https://music.apple.com/us/album/glass-veins/1865364903?i=1865364917"
+      },
+      {
+       "n": 15,
+       "title": "Where The Noise Ends",
+       "youtube": "DuuUlPogD3E",
+       "spotify": "https://open.spotify.com/track/0E99LrzoZwQ8AoGa5C3r0E",
+       "apple": "https://music.apple.com/us/album/where-the-noise-ends/1865364903?i=1865364918"
+      }
+     ]
+    },
+    {
+     "path": "crimson-drive",
+     "band": "iron-pulse",
+     "n": 6,
+     "title": "Crimson Drive",
+     "released": "2026-01-13",
+     "story": "Crimson Drive is a record built for motion: engines humming, city lights streaking past, two voices locked in step as the road opens wide. Across these songs, the band trades reflection for forward momentum, chasing sparks, signals, and open horizons without apology or hesitation. It's an album about choosing movement over fear, connection over silence, and heat over hesitation, not to escape the past, but to outgrow it. By the final mile, what began as restless energy becomes something steadier and stronger: freedom earned, voices aligned, and a drive that doesn't fade when the night does.",
+     "story_fr": "",
+     "color": "#E98759",
+     "youtube": "https://www.youtube.com/playlist?list=PLqpyGDrXpdXHdsCKFb1muapZ7mXBIs3e1",
+     "spotify": "https://open.spotify.com/album/48V9dPM0zZ5RpluufYBNKK",
+     "apple": "https://music.apple.com/us/album/crimson-drive/1865323454",
+     "clip": {
+      "n": 15,
+      "title": "Crimson Drive",
+      "length": 24.13
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Start the Fireline",
+       "youtube": "AMetm-nSyVY",
+       "spotify": "https://open.spotify.com/track/4ia9oo07jA2vqyEartqT1h",
+       "apple": "https://music.apple.com/us/album/start-the-fireline/1865323454?i=1865323456"
+      },
+      {
+       "n": 2,
+       "title": "Open Roads",
+       "youtube": "API4kDhEnUM",
+       "spotify": "https://open.spotify.com/track/0IyXTnfJMLZo5X4iww0MxI",
+       "apple": "https://music.apple.com/us/album/open-roads/1865323454?i=1865323458"
+      },
+      {
+       "n": 3,
+       "title": "Cold Flame",
+       "youtube": "_QUQ8JM1KrM",
+       "spotify": "https://open.spotify.com/track/2q57L7VAAM0TYarkWBY9Hi",
+       "apple": "https://music.apple.com/us/album/cold-flame/1865323454?i=1865323459"
+      },
+      {
+       "n": 4,
+       "title": "Better Than Before",
+       "youtube": "Lm01jcbDQF4",
+       "spotify": "https://open.spotify.com/track/0viiqs0GZnJzS6izZv31Xq",
+       "apple": "https://music.apple.com/us/album/better-than-before/1865323454?i=1865323460"
+      },
+      {
+       "n": 5,
+       "title": "Tides On The Pavement",
+       "youtube": "eJzAX5fVt4A",
+       "spotify": "https://open.spotify.com/track/4uoWcQtTczbVOsm871xr1x",
+       "apple": "https://music.apple.com/us/album/tides-on-the-pavement/1865323454?i=1865323461"
+      },
+      {
+       "n": 6,
+       "title": "The Fastest Hour",
+       "youtube": "XrK7ntSiOko",
+       "spotify": "https://open.spotify.com/track/6K3PyzbNyZW9nkpAbl1CxR",
+       "apple": "https://music.apple.com/us/album/the-fastest-hour/1865323454?i=1865323462"
+      },
+      {
+       "n": 7,
+       "title": "Miles Beneath The Sun",
+       "youtube": "GgO5mzGZzqY",
+       "spotify": "https://open.spotify.com/track/6a0oV7FPUJAEbNigP114fP",
+       "apple": "https://music.apple.com/us/album/miles-beneath-the-sun/1865323454?i=1865323463"
+      },
+      {
+       "n": 8,
+       "title": "Velvet Asphalt",
+       "youtube": "5JY6EUYHsBY",
+       "spotify": "https://open.spotify.com/track/6MqwjOb5audeEBXQFMs3OS",
+       "apple": "https://music.apple.com/us/album/velvet-asphalt/1865323454?i=1865323464"
+      },
+      {
+       "n": 9,
+       "title": "Where The Lights Turn Blue",
+       "youtube": "2hM03-Muyk0",
+       "spotify": "https://open.spotify.com/track/0UgRCupC4LG3iFTN1P2Xz6",
+       "apple": "https://music.apple.com/us/album/where-the-lights-turn-blue/1865323454?i=1865323465"
+      },
+      {
+       "n": 10,
+       "title": "Gravity Plans",
+       "youtube": "90YJd7oij-I",
+       "spotify": "https://open.spotify.com/track/5EF0LxV8jspdRMMPTejsyV",
+       "apple": "https://music.apple.com/us/album/gravity-plans/1865323454?i=1865323466"
+      },
+      {
+       "n": 11,
+       "title": "Echo Avenue",
+       "youtube": "wU3xYzem9lM",
+       "spotify": "https://open.spotify.com/track/44Ty8vquYIEc63RZ4dt797",
+       "apple": "https://music.apple.com/us/album/echo-avenue/1865323454?i=1865323467"
+      },
+      {
+       "n": 12,
+       "title": "Sunblind",
+       "youtube": "HSIFGNrFERo",
+       "spotify": "https://open.spotify.com/track/6JprhOWuRwtRKVLSL7JI07",
+       "apple": "https://music.apple.com/us/album/sunblind/1865323454?i=1865323468"
+      },
+      {
+       "n": 13,
+       "title": "Kinetic Hearts",
+       "youtube": "zI6c3VQR2HI",
+       "spotify": "https://open.spotify.com/track/2bRkVd7FYtYN5PvJY741jk",
+       "apple": "https://music.apple.com/us/album/kinetic-hearts/1865323454?i=1865323469"
+      },
+      {
+       "n": 14,
+       "title": "The Signal We Keep",
+       "youtube": "jQjRKm_WXJo",
+       "spotify": "https://open.spotify.com/track/3F9p8JL9oW8e4YSzUFGdz7",
+       "apple": "https://music.apple.com/us/album/the-signal-we-keep/1865323454?i=1865323470"
+      },
+      {
+       "n": 15,
+       "title": "Crimson Drive",
+       "youtube": "m7HzXOTO7Lo",
+       "spotify": "https://open.spotify.com/track/3vBMkLMsTd6pzj9tABArW3",
+       "apple": "https://music.apple.com/us/album/crimson-drive/1865323454?i=1865323471"
+      },
+      {
+       "n": 16,
+       "title": "Counting Sparks",
+       "youtube": "PWQQqpECW70",
+       "spotify": "https://open.spotify.com/track/3ba5se2jrIoZJN0Z00QsGj",
+       "apple": "https://music.apple.com/us/album/counting-sparks/1865323454?i=1865323472"
+      },
+      {
+       "n": 17,
+       "title": "For The Long Run",
+       "youtube": "-QfIcn6Saw8",
+       "spotify": "https://open.spotify.com/track/1aChHbUeDUuCY13dTwcaFO",
+       "apple": "https://music.apple.com/us/album/for-the-long-run/1865323454?i=1865323593"
+      }
+     ]
+    },
+    {
+     "path": "the-long-midnight-run",
+     "band": "iron-pulse",
+     "n": 7,
+     "title": "The Long Midnight Run",
+     "released": "2026-01-18",
+     "story": "The Long Midnight Run is a record about motion, about what happens when you stop circling your doubts and finally drive straight through them. Across eighteen tracks, Iron Pulse moves from ignition and adrenaline to bruised reflection, through tension, confession, and finally a clear-eyed kind of resilience. Elias and Ari trade fire and tenderness, their voices pushing and catching each other as the night stretches wide and honest around them. By the end, the road is still open, but the weight is lighter, not because the past disappeared, but because it was faced with bare hands and carried forward.",
+     "story_fr": "",
+     "color": "#BF9A71",
+     "youtube": "https://www.youtube.com/playlist?list=PLcWhRDsafQuQ",
+     "spotify": "https://open.spotify.com/album/6NgT1OR3bfygS3nLqarwsZ",
+     "apple": "https://music.apple.com/us/album/the-long-midnight-run/1865413435",
+     "clip": {
+      "n": 11,
+      "title": "The Long Midnight Run",
+      "length": 21.69
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Leave the Lights Wild",
+       "youtube": "OaAL9QAfsD4",
+       "spotify": "https://open.spotify.com/track/3YFmN41UO2Z9Hhd1yGq7lS",
+       "apple": "https://music.apple.com/us/album/leave-the-lights-wild/1865413435?i=1865413436"
+      },
+      {
+       "n": 2,
+       "title": "Broken Fever Drive",
+       "youtube": "a42B9WaUc_E",
+       "spotify": "https://open.spotify.com/track/4ZzMoXIekswTHsW900LTcE",
+       "apple": "https://music.apple.com/us/album/broken-fever-drive/1865413435?i=1865413437"
+      },
+      {
+       "n": 3,
+       "title": "Fire On The Shoulder",
+       "youtube": "FJ6wKXHukZ0",
+       "spotify": "https://open.spotify.com/track/20Kj3dOUnnz07JUPQJMddg",
+       "apple": "https://music.apple.com/us/album/fire-on-the-shoulder/1865413435?i=1865413438"
+      },
+      {
+       "n": 4,
+       "title": "Soft Fall Into Blue",
+       "youtube": "SolkuW-lbvc",
+       "spotify": "https://open.spotify.com/track/4JlugAv4B1U7nF5TyFnFbu",
+       "apple": "https://music.apple.com/us/album/soft-fall-into-blue/1865413435?i=1865413439"
+      },
+      {
+       "n": 5,
+       "title": "The Weight Of Quiet Rooms",
+       "youtube": "RYj8mqQYVB8",
+       "spotify": "https://open.spotify.com/track/2uO7enJG62COW8x94ZILV2",
+       "apple": "https://music.apple.com/us/album/the-weight-of-quiet-rooms/1865413435?i=1865413440"
+      },
+      {
+       "n": 6,
+       "title": "Rain Before The Echo",
+       "youtube": "4w6LRt-On7g",
+       "spotify": "https://open.spotify.com/track/5Zc3zXOO71CGlrGz1mII56",
+       "apple": "https://music.apple.com/us/album/rain-before-the-echo/1865413435?i=1865413441"
+      },
+      {
+       "n": 7,
+       "title": "Halfway To Leaving",
+       "youtube": "R8Gu9cK2qX0",
+       "spotify": "https://open.spotify.com/track/2BNDdK3Pz7iav2Nsg1Bc5G",
+       "apple": "https://music.apple.com/us/album/halfway-to-leaving/1865413435?i=1865413442"
+      },
+      {
+       "n": 8,
+       "title": "Strangers In The Headlights",
+       "youtube": "JHNn8do3PZE",
+       "spotify": "https://open.spotify.com/track/4K5IXUa7reamNPo2JTRqcg",
+       "apple": "https://music.apple.com/us/album/strangers-in-the-headlights/1865413435?i=1865413443"
+      },
+      {
+       "n": 9,
+       "title": "The Low Sky Chorus",
+       "youtube": "sU6CFerzuMI",
+       "spotify": "https://open.spotify.com/track/0viR0lQ3aAvdQSNwSxRVY8",
+       "apple": "https://music.apple.com/us/album/the-low-sky-chorus/1865413435?i=1865413444"
+      },
+      {
+       "n": 10,
+       "title": "A Warmer Kind Of Silence",
+       "youtube": "5Ew6XGkmjzI",
+       "spotify": "https://open.spotify.com/track/5oaXoxDUcpaK2jd7lwJLTx",
+       "apple": "https://music.apple.com/us/album/a-warmer-kind-of-silence/1865413435?i=1865413445"
+      },
+      {
+       "n": 11,
+       "title": "The Long Midnight Run",
+       "youtube": "6koIvIkBEYA",
+       "spotify": "https://open.spotify.com/track/4urMabnK6wsGOF16tJnYha",
+       "apple": "https://music.apple.com/us/album/the-long-midnight-run/1865413435?i=1865413446"
+      },
+      {
+       "n": 12,
+       "title": "Ashes On The Windowline",
+       "youtube": "-7lSMP4NSbI",
+       "spotify": "https://open.spotify.com/track/3rMuV0KqFsUHsM7Q6NWz8n",
+       "apple": "https://music.apple.com/us/album/ashes-on-the-windowline/1865413435?i=1865413447"
+      },
+      {
+       "n": 13,
+       "title": "Fold The Heart Back Open",
+       "youtube": "FF2d9oHoXjc",
+       "spotify": "https://open.spotify.com/track/0f30JP7LAunTk7AVoRdysP",
+       "apple": "https://music.apple.com/us/album/fold-the-heart-back-open/1865413435?i=1865413448"
+      },
+      {
+       "n": 14,
+       "title": "Run Until It Feels True",
+       "youtube": "jfZ-VtTqefY",
+       "spotify": "https://open.spotify.com/track/5GoakGESx476PRZpxnu8P5",
+       "apple": "https://music.apple.com/us/album/run-until-it-feels-true/1865413435?i=1865413449"
+      },
+      {
+       "n": 15,
+       "title": "Shiver Through Me",
+       "youtube": "NsrTLPwW84g",
+       "spotify": "https://open.spotify.com/track/1fyHhhPVxbbH4mANgJ00sf",
+       "apple": "https://music.apple.com/us/album/shiver-through-me/1865413435?i=1865413750"
+      },
+      {
+       "n": 16,
+       "title": "Where The River Turns Sharp",
+       "youtube": "ISEqpK5I2DI",
+       "spotify": "https://open.spotify.com/track/1E5AEk2QpSqxnVGnomP0tW",
+       "apple": "https://music.apple.com/us/album/where-the-river-turns-sharp/1865413435?i=1865413751"
+      },
+      {
+       "n": 17,
+       "title": "Morning After The Noise",
+       "youtube": "KLu86-FP5Ig",
+       "spotify": "https://open.spotify.com/track/40nRk29FzkoySujdjvfwJS",
+       "apple": "https://music.apple.com/us/album/morning-after-the-noise/1865413435?i=1865413752"
+      },
+      {
+       "n": 18,
+       "title": "Bare Hands On The Night",
+       "youtube": "di3s22E8lbI",
+       "spotify": "https://open.spotify.com/track/0jX9zfygqB6b6a4u0SNwDp",
+       "apple": "https://music.apple.com/us/album/bare-hands-on-the-night/1865413435?i=1865413753"
+      }
+     ]
+    },
+    {
+     "path": "faint-maps-of-fire",
+     "band": "iron-pulse",
+     "n": 8,
+     "title": "Faint Maps Of Fire",
+     "released": "2026-01-23",
+     "story": "Faint Maps of Fire traces the quiet journey from fracture to clarity, where silence becomes a teacher and fire becomes a guide. Across cold horizons, frostlines, and ember-lit thresholds, the record follows a voice learning to stand still long enough to hear itself again. These songs move through shadow without collapsing into it, carrying grief, memory, and restraint toward something steadier and more self-defined. By the final breath, the storm has not erased the past, but it has revealed a stronger center: a human heart choosing presence over noise.",
+     "story_fr": "",
+     "color": "#90B7BF",
+     "youtube": "https://www.youtube.com/playlist?list=PLKXejYjYLUh0",
+     "spotify": "https://open.spotify.com/album/5k8JwXX7mYAb1qVvlZDUWH",
+     "apple": "https://music.apple.com/us/album/faint-maps-of-fire/1865856428",
+     "clip": {
+      "n": 7,
+      "title": "Faint Maps Of Fire",
+      "length": 26.42
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Salt Bloom",
+       "youtube": "clBZwMTIOoE",
+       "spotify": "https://open.spotify.com/track/5WCHpiorDr5tLpZYjaMJut",
+       "apple": "https://music.apple.com/us/album/salt-bloom/1865856428?i=1865856429"
+      },
+      {
+       "n": 2,
+       "title": "Static Crown",
+       "youtube": "hRNj4h3aw-4",
+       "spotify": "https://open.spotify.com/track/3qRIosCFNwYM41Ca5JvmP9",
+       "apple": "https://music.apple.com/us/album/static-crown/1865856428?i=1865856430"
+      },
+      {
+       "n": 3,
+       "title": "White Ember",
+       "youtube": "MAg8yvpjoTk",
+       "spotify": "https://open.spotify.com/track/5UgK1tS3TLKBetQuVKyUSy",
+       "apple": "https://music.apple.com/us/album/white-ember/1865856428?i=1865856431"
+      },
+      {
+       "n": 4,
+       "title": "Before The Quiet Breaks",
+       "youtube": "yYOob8--sJ8",
+       "spotify": "https://open.spotify.com/track/0PO26t9WD6IX1ecl8bzcHv",
+       "apple": "https://music.apple.com/us/album/before-the-quiet-breaks/1865856428?i=1865856432"
+      },
+      {
+       "n": 5,
+       "title": "Frostline",
+       "youtube": "wXrn7wBQ854",
+       "spotify": "https://open.spotify.com/track/6Dvuoq3SZt28k35yLPnOp9",
+       "apple": "https://music.apple.com/us/album/frostline/1865856428?i=1865856433"
+      },
+      {
+       "n": 6,
+       "title": "Glass Orchard",
+       "youtube": "xUaOuXzD9fM",
+       "spotify": "https://open.spotify.com/track/7DgOiY9AztybDvL8tBPtEP",
+       "apple": "https://music.apple.com/us/album/glass-orchard/1865856428?i=1865856434"
+      },
+      {
+       "n": 7,
+       "title": "Faint Maps Of Fire",
+       "youtube": "oaG0BgC5Kxc",
+       "spotify": "https://open.spotify.com/track/4UgPoHaMHZXHZyNCNm99I2",
+       "apple": "https://music.apple.com/us/album/faint-maps-of-fire/1865856428?i=1865856435"
+      },
+      {
+       "n": 8,
+       "title": "Cold Signal",
+       "youtube": "5OS6YbhPvyU",
+       "spotify": "https://open.spotify.com/track/6Wqf5vIBfLCa298yfLSKON",
+       "apple": "https://music.apple.com/us/album/cold-signal/1865856428?i=1865856436"
+      },
+      {
+       "n": 9,
+       "title": "Crimson Drive",
+       "youtube": "C3vshuMaliA",
+       "spotify": "https://open.spotify.com/track/3lzpZQgmqs6fORXPc8M1rF",
+       "apple": "https://music.apple.com/us/album/crimson-drive/1865856428?i=1865856437"
+      },
+      {
+       "n": 10,
+       "title": "The Waiting Trace",
+       "youtube": "ak2nQ-E7LKk",
+       "spotify": "https://open.spotify.com/track/1Qv2ROTq1rdh9PcW9VyHmH",
+       "apple": "https://music.apple.com/us/album/the-waiting-trace/1865856428?i=1865856438"
+      },
+      {
+       "n": 11,
+       "title": "The Far Shore",
+       "youtube": "t3rCd4BRNbY",
+       "spotify": "https://open.spotify.com/track/71SkH7SeYINoiuinheiksD",
+       "apple": "https://music.apple.com/us/album/the-far-shore/1865856428?i=1865856439"
+      },
+      {
+       "n": 12,
+       "title": "Morning After The Noise",
+       "youtube": "SEcRCBKAvkI",
+       "spotify": "https://open.spotify.com/track/6wnYJBNFQj6oA4TJYQWR48",
+       "apple": "https://music.apple.com/us/album/morning-after-the-noise/1865856428?i=1865856440"
+      }
+     ]
+    },
+    {
+     "path": "the-far-rooms",
+     "band": "iron-pulse",
+     "n": 9,
+     "title": "The Far Rooms",
+     "released": "2026-01-29",
+     "story": "The Far Rooms is a record about walking back into the parts of yourself you thought were sealed off for good. Each song opens a different door (old choices, unfinished words, sleeping versions of who you were) and refuses to let them stay buried. What begins as confrontation slowly becomes reconciliation, as the weight of memory shifts from something haunting to something human. By the final light on the landing, the past is no longer an enemy: it's a foundation, and the man standing in those rooms is stronger for having faced them.",
+     "story_fr": "",
+     "color": "#D48C50",
+     "youtube": "https://www.youtube.com/playlist?list=PLVpH7LwYruXY",
+     "spotify": "https://open.spotify.com/album/2fyx0bRYFEXvwmGOFRv556",
+     "apple": "https://music.apple.com/us/album/the-far-rooms/1865880906",
+     "clip": {
+      "n": 9,
+      "title": "The Far Rooms",
+      "length": 26.61
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Keys on the Quiet Table",
+       "youtube": "Bt9f7lJmHas",
+       "spotify": "https://open.spotify.com/track/2dZrpLL8XOjFQ6sdcbZSgw",
+       "apple": "https://music.apple.com/us/album/keys-on-the-quiet-table/1865880906?i=1865880907"
+      },
+      {
+       "n": 2,
+       "title": "The Door You Never Opened",
+       "youtube": "VfSADmxbt3I",
+       "spotify": "https://open.spotify.com/track/1dPPo1Q2l5OjxfG5Nx3D0G",
+       "apple": "https://music.apple.com/us/album/the-door-you-never-opened/1865880906?i=1865880909"
+      },
+      {
+       "n": 3,
+       "title": "Dust in the Frame",
+       "youtube": "BCymElm-erY",
+       "spotify": "https://open.spotify.com/track/2M12bvn6BlecpXqdZ147IM",
+       "apple": "https://music.apple.com/us/album/dust-in-the-frame/1865880906?i=1865880910"
+      },
+      {
+       "n": 4,
+       "title": "Someone Asleep Upstairs",
+       "youtube": "QB0RkIWxPUI",
+       "spotify": "https://open.spotify.com/track/07TA2dEK2HOT0vFsKAe7NV",
+       "apple": "https://music.apple.com/us/album/someone-asleep-upstairs/1865880906?i=1865880911"
+      },
+      {
+       "n": 5,
+       "title": "Half Light Hallway",
+       "youtube": "DDzlGMaMmyg",
+       "spotify": "https://open.spotify.com/track/4Gwxp28EoNgDLnI2C0g1FJ",
+       "apple": "https://music.apple.com/us/album/half-light-hallway/1865880906?i=1865880912"
+      },
+      {
+       "n": 6,
+       "title": "What the Mirrors Kept",
+       "youtube": "7GTZ-Yk26Zo",
+       "spotify": "https://open.spotify.com/track/2IH8CLmOjE1HTixIcgF5Po",
+       "apple": "https://music.apple.com/us/album/what-the-mirror-kept/1865880906?i=1865880913"
+      },
+      {
+       "n": 7,
+       "title": "Empty Chair",
+       "youtube": "cIMuUif1q7Y",
+       "spotify": "https://open.spotify.com/track/3W5p09y3sZg9RRr09UHcGy",
+       "apple": "https://music.apple.com/us/album/empty-chair/1865880906?i=1865880914"
+      },
+      {
+       "n": 8,
+       "title": "Letters Never Sent",
+       "youtube": "pl86un1O9so",
+       "spotify": "https://open.spotify.com/track/0rRXxOpqwEZ5AcnBrV7kzP",
+       "apple": "https://music.apple.com/us/album/letter-never-sent/1865880906?i=1865880915"
+      },
+      {
+       "n": 9,
+       "title": "The Far Rooms",
+       "youtube": "aKpFEGu1fwE",
+       "spotify": "https://open.spotify.com/track/4lhc0P5qOqbQ9fx8pSy77U",
+       "apple": "https://music.apple.com/us/album/the-far-rooms/1865880906?i=1865880916"
+      },
+      {
+       "n": 10,
+       "title": "Voices Through the Wall",
+       "youtube": "L3C8VUy19fE",
+       "spotify": "https://open.spotify.com/track/6f26m4C54yXadzZmIPv3wI",
+       "apple": "https://music.apple.com/us/album/voices-through-the-wall/1865880906?i=1865880917"
+      },
+      {
+       "n": 11,
+       "title": "The Floorboards Remember",
+       "youtube": "BZ67-T5b6Hg",
+       "spotify": "https://open.spotify.com/track/6Y3p5UJzGMDuumxhkIZkZV",
+       "apple": "https://music.apple.com/us/album/the-floorboards-remember/1865880906?i=1865881098"
+      },
+      {
+       "n": 12,
+       "title": "Last Call From An Old Life",
+       "youtube": "poH77JZGKvI",
+       "spotify": "https://open.spotify.com/track/24fA3JcMzeEoprZX0SbIPT",
+       "apple": "https://music.apple.com/us/album/last-call-from-an-old-life/1865880906?i=1865881099"
+      },
+      {
+       "n": 13,
+       "title": "No One Leaves Completely",
+       "youtube": "NjQlKZJu2uQ",
+       "spotify": "https://open.spotify.com/track/5UXLToTv1TwylRj8bDxHQL",
+       "apple": "https://music.apple.com/us/album/no-one-leaves-completely/1865880906?i=1865881100"
+      },
+      {
+       "n": 14,
+       "title": "House Of Almost",
+       "youtube": "9OPRVPo2ZtI",
+       "spotify": "https://open.spotify.com/track/19YoOnP4atVTD2Lh5kLVs0",
+       "apple": "https://music.apple.com/us/album/house-of-almost/1865880906?i=1865881101"
+      },
+      {
+       "n": 15,
+       "title": "Last Light on the Landing",
+       "youtube": "lk0QIdnUwns",
+       "spotify": "https://open.spotify.com/track/3O4yyXGa4AiaRWcZJiQoVT",
+       "apple": "https://music.apple.com/us/album/last-light-on-the-landing/1865880906?i=1865881102"
+      },
+      {
+       "n": 16,
+       "title": "Keys on the Quiet Table (Acoustic)",
+       "youtube": "IyOWkDCb5_4",
+       "spotify": "https://open.spotify.com/track/6t50qAzOoSSFiEBM4UdAO7",
+       "apple": "https://music.apple.com/us/album/keys-on-the-quiet-table-acoustic/1865880906?i=1865881103"
+      },
+      {
+       "n": 17,
+       "title": "No One Leaves Completely (Acoustic)",
+       "youtube": "s_-AB2WF7_Q",
+       "spotify": "https://open.spotify.com/track/5JKnlf82VadSgPCxJvI8iW",
+       "apple": "https://music.apple.com/us/album/no-one-leaves-completely-acoustic/1865880906?i=1865881106"
+      },
+      {
+       "n": 18,
+       "title": "The Far Rooms (Orchestral)",
+       "youtube": "4jTVUpLZok4",
+       "spotify": "",
+       "apple": ""
+      }
+     ]
+    },
+    {
+     "path": "the-known-stranger",
+     "band": "iron-pulse",
+     "n": 10,
+     "title": "The Known Stranger",
+     "released": "2026-02-03",
+     "story": "The Known Stranger is a record about coming face to face with the parts of yourself you tried to outgrow, outrun, or bury. Across hard-driving riffs, smoldering ballads, and moments of quiet reckoning, the album traces the tension between who we were and who we are becoming. Each song feels like a threshold crossed, a shadow named, a truth dragged into the light. By the final note, the stranger is no longer distant: he stands recognized, scarred, and fully alive.",
+     "story_fr": "",
+     "color": "#DE9054",
+     "youtube": "https://www.youtube.com/playlist?list=PLEHyYLVMzRb4",
+     "spotify": "https://open.spotify.com/album/3KezECQqoabS7LuQmrnUSo",
+     "apple": "https://music.apple.com/us/album/the-known-stranger/1866020241",
+     "clip": {
+      "n": 11,
+      "title": "The Known Stranger",
+      "length": 24.98
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Borrowed Voices",
+       "youtube": "SauE0Qv3-hI",
+       "spotify": "https://open.spotify.com/track/5j8SC9TMKaHtssDAMlbNIv",
+       "apple": "https://music.apple.com/us/album/borrowed-voices/1866020241?i=1866020242"
+      },
+      {
+       "n": 2,
+       "title": "Split At The Seams",
+       "youtube": "3gbpU7Egdcw",
+       "spotify": "https://open.spotify.com/track/4XYagAaUKfpM9vTkM1sb3C",
+       "apple": "https://music.apple.com/us/album/split-at-the-seams/1866020241?i=1866020243"
+      },
+      {
+       "n": 3,
+       "title": "The Quiet Collision",
+       "youtube": "QtBZoxUgsuw",
+       "spotify": "https://open.spotify.com/track/33zjKwA7SyRioy4Or0DnWS",
+       "apple": "https://music.apple.com/us/album/the-quiet-collision/1866020241?i=1866020245"
+      },
+      {
+       "n": 4,
+       "title": "Static in the Blood",
+       "youtube": "zAlDEiOhDPw",
+       "spotify": "https://open.spotify.com/track/2EGOhZkHbCretGSIHsH4MO",
+       "apple": "https://music.apple.com/us/album/static-in-the-blood/1866020241?i=1866020247"
+      },
+      {
+       "n": 5,
+       "title": "Half A Memory",
+       "youtube": "OiJn1wypKw0",
+       "spotify": "https://open.spotify.com/track/77wKr2aiKeV23JhyihlLUU",
+       "apple": "https://music.apple.com/us/album/half-a-memory/1866020241?i=1866020518"
+      },
+      {
+       "n": 6,
+       "title": "Smoke in My Shadow",
+       "youtube": "6ldUkssMKQE",
+       "spotify": "https://open.spotify.com/track/4cz7PuJQQuC6kwX3Qvn5MU",
+       "apple": "https://music.apple.com/us/album/smoke-in-my-shadow/1866020241?i=1866020520"
+      },
+      {
+       "n": 7,
+       "title": "The Weight of Fire",
+       "youtube": "vkFLutBQLGg",
+       "spotify": "https://open.spotify.com/track/6CvwwyuHy4M8wWmz0PYRRL",
+       "apple": "https://music.apple.com/us/album/the-weight-of-fire/1866020241?i=1866020522"
+      },
+      {
+       "n": 8,
+       "title": "Pull Me Back Through",
+       "youtube": "EHCtkY6OgmA",
+       "spotify": "https://open.spotify.com/track/2oemWkk9yFn8h6L4Oo7T0K",
+       "apple": "https://music.apple.com/us/album/pull-me-back-through/1866020241?i=1866020525"
+      },
+      {
+       "n": 9,
+       "title": "The Name Behind Silence",
+       "youtube": "mEKlXMTG-sI",
+       "spotify": "https://open.spotify.com/track/1spSoasVt2nHDqcvI1Jqae",
+       "apple": "https://music.apple.com/us/album/the-name-behind-silence/1866020241?i=1866020528"
+      },
+      {
+       "n": 10,
+       "title": "Shifting Lines",
+       "youtube": "CXHAjoZIfEY",
+       "spotify": "https://open.spotify.com/track/1xGAoWnteOAnbonVTSVOkS",
+       "apple": "https://music.apple.com/us/album/shifting-lines/1866020241?i=1866020531"
+      },
+      {
+       "n": 11,
+       "title": "The Known Stranger",
+       "youtube": "2Ukk9RHjA-A",
+       "spotify": "https://open.spotify.com/track/0iAjvTTRNwn6L9FhrjysXA",
+       "apple": "https://music.apple.com/us/album/the-known-stranger/1866020241?i=1866020532"
+      },
+      {
+       "n": 12,
+       "title": "Run Me Through The Light",
+       "youtube": "wz1WtbOKrcA",
+       "spotify": "https://open.spotify.com/track/0Iyys9ZxZeE6LcbEPlXGjU",
+       "apple": "https://music.apple.com/us/album/run-me-through-the-light/1866020241?i=1866020533"
+      },
+      {
+       "n": 13,
+       "title": "Echoes of the Tender Kind",
+       "youtube": "pc0BO6D_Msk",
+       "spotify": "https://open.spotify.com/track/12vRmAphZjpPnAQN3dJr2j",
+       "apple": "https://music.apple.com/us/album/echoes-of-the-tender-heart/1866020241?i=1866020534"
+      },
+      {
+       "n": 14,
+       "title": "Thread The Fuse",
+       "youtube": "cx3c4RE8GyA",
+       "spotify": "https://open.spotify.com/track/1gzQR4RYIbdgXufqZYuIx4",
+       "apple": "https://music.apple.com/us/album/thread-the-fuse/1866020241?i=1866020535"
+      },
+      {
+       "n": 15,
+       "title": "A Door That Knows My Name",
+       "youtube": "EzQjJ3YOwgk",
+       "spotify": "https://open.spotify.com/track/3Tw2WWyjvGza3d62fbNtjx",
+       "apple": "https://music.apple.com/us/album/a-door-that-knows-my-name/1866020241?i=1866020536"
+      }
+     ]
+    },
+    {
+     "path": "after-the-last-mask-falls",
+     "band": "iron-pulse",
+     "n": 11,
+     "title": "After The Last Mask Falls",
+     "released": "2026-02-08",
+     "story": "This record moves through collapse and confession into something steadier and unmasked. It begins in fracture, where mirrors crack, bones remember, and the weight of unspoken truths presses hard against the chest. Track by track, the silence breaks open, identities fall away, and the fire that once destroyed becomes the light that clarifies. By the final notes, what remains is not perfection but honesty: a grounded strength earned through facing the dark and choosing to stand anyway.",
+     "story_fr": "",
+     "color": "#53A7C9",
+     "youtube": "https://www.youtube.com/playlist?list=PLAD0lqoH7fFc",
+     "spotify": "https://open.spotify.com/album/3pmlYtz3jIDpZXHmKlW77A",
+     "apple": "https://music.apple.com/us/album/after-the-last-mak-falls/1866163316",
+     "clip": {
+      "n": 11,
+      "title": "After the Last Mask Falls",
+      "length": 23.41
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Open Hands in the Dark",
+       "youtube": "uBpQ7HwCXXc",
+       "spotify": "https://open.spotify.com/track/24qnEAqOztAHqsyXbaMgPv",
+       "apple": "https://music.apple.com/us/album/open-hands-in-the-dark/1866163316?i=1866163317"
+      },
+      {
+       "n": 2,
+       "title": "Grave in the Mirror",
+       "youtube": "_dTr0HsX7B0",
+       "spotify": "https://open.spotify.com/track/1dnbMMXH9q7TXH2pJhwWBv",
+       "apple": "https://music.apple.com/us/album/grave-in-the-mirror/1866163316?i=1866163318"
+      },
+      {
+       "n": 3,
+       "title": "What the Silence Carried",
+       "youtube": "kllkaeigMMw",
+       "spotify": "https://open.spotify.com/track/2wMMFLNY7jBglYaoySQgUi",
+       "apple": "https://music.apple.com/us/album/what-the-silence-carried/1866163316?i=1866163319"
+      },
+      {
+       "n": 4,
+       "title": "Cold Light Rising",
+       "youtube": "EzBMX430D10",
+       "spotify": "https://open.spotify.com/track/3sCj23aOsLfAIZwxG3dxAu",
+       "apple": "https://music.apple.com/us/album/cold-light-rising/1866163316?i=1866163320"
+      },
+      {
+       "n": 5,
+       "title": "The Quiet Knife",
+       "youtube": "4ixf8XdeuY4",
+       "spotify": "https://open.spotify.com/track/6bkffYBLPtwVe7ORKMPzTV",
+       "apple": "https://music.apple.com/us/album/the-quiet-knife/1866163316?i=1866163321"
+      },
+      {
+       "n": 6,
+       "title": "Bones That Remember",
+       "youtube": "HaZZ5ri9Xzs",
+       "spotify": "https://open.spotify.com/track/2vulHUtSQMQmoZ2sWuVFE7",
+       "apple": "https://music.apple.com/us/album/bones-that-remember/1866163316?i=1866163322"
+      },
+      {
+       "n": 7,
+       "title": "Sky Without a Door",
+       "youtube": "TX3JS8C5hrg",
+       "spotify": "https://open.spotify.com/track/5rROqfORFtdD14F6RGzv4I",
+       "apple": "https://music.apple.com/us/album/sky-without-a-door/1866163316?i=1866163323"
+      },
+      {
+       "n": 8,
+       "title": "Ashes We Didn’t Name",
+       "youtube": "EtbJK6yy8mg",
+       "spotify": "https://open.spotify.com/track/42DspdSixaQdZ5RjDLlyjc",
+       "apple": "https://music.apple.com/us/album/ashes-we-didnt-name/1866163316?i=1866163324"
+      },
+      {
+       "n": 9,
+       "title": "Lanterns Underwater",
+       "youtube": "yfZMTJZiZcI",
+       "spotify": "https://open.spotify.com/track/7rISiZM0YUx98sdUYZbumi",
+       "apple": "https://music.apple.com/us/album/lanterns-underwater/1866163316?i=1866163325"
+      },
+      {
+       "n": 10,
+       "title": "Collapse Into Clarity",
+       "youtube": "hepQjs_GYYk",
+       "spotify": "https://open.spotify.com/track/6KBVpe34XHfZn3tbNNFIQl",
+       "apple": "https://music.apple.com/us/album/collapse-into-clarity/1866163316?i=1866163326"
+      },
+      {
+       "n": 11,
+       "title": "After the Last Mask Falls",
+       "youtube": "ZGGRZWTvWrI",
+       "spotify": "https://open.spotify.com/track/77x5edZJqAUBfpietkKtam",
+       "apple": "https://music.apple.com/us/album/after-the-last-mask-falls/1866163316?i=1866163327"
+      },
+      {
+       "n": 12,
+       "title": "Burn What Tried to Stay",
+       "youtube": "Av631CPqIIE",
+       "spotify": "https://open.spotify.com/track/0F2ob6W3MFoRXOMidcBOQG",
+       "apple": "https://music.apple.com/us/album/burn-what-tried-to-stay/1866163316?i=1866163328"
+      },
+      {
+       "n": 13,
+       "title": "All the Names I Never Kept",
+       "youtube": "qbGuHiKXjmU",
+       "spotify": "https://open.spotify.com/track/1I15n9C4g3aful0DpmIZyB",
+       "apple": "https://music.apple.com/us/album/all-the-names-i-never-kept/1866163316?i=1866163329"
+      },
+      {
+       "n": 14,
+       "title": "Carry Me Through the Quiet",
+       "youtube": "vY3UTdbG_KM",
+       "spotify": "https://open.spotify.com/track/497RUwIaY9N3V77SzwwZaf",
+       "apple": "https://music.apple.com/us/album/carry-me-through-the-quiet/1866163316?i=1866163330"
+      },
+      {
+       "n": 15,
+       "title": "When the Last Light Breaks",
+       "youtube": "BETi8fPD1Pg",
+       "spotify": "https://open.spotify.com/track/4UrdTScCaKSDV5pqiBzv52",
+       "apple": "https://music.apple.com/us/album/when-the-last-light-breaks/1866163316?i=1866163331"
+      }
+     ]
+    },
+    {
+     "path": "the-four-seasons",
+     "band": "iron-pulse",
+     "n": 12,
+     "title": "The Four Seasons",
+     "released": "2026-02-14",
+     "story": "The Four Seasons moves through change the way real life does, not in grand gestures, but in quiet fractures, hard conversations, and moments that refuse to fade. Each chapter carries the weight of memory, broken promises, resilience, and the stubborn hope that something stronger can grow from what burned. Elias and Ari trade confession and confrontation across a landscape of hard rock intensity, turning loss into clarity and tension into momentum. By the final note, the album does not promise perfection: it promises endurance, the kind that survives winter and still chooses to bloom again.",
+     "story_fr": "",
+     "color": "#D39B5D",
+     "youtube": "https://www.youtube.com/playlist?list=PLaeGM_mkJYVo",
+     "spotify": "https://open.spotify.com/album/6aRqBxQR63JOAn2GsKwPRI",
+     "apple": "https://music.apple.com/us/album/the-four-seasons/1866193379",
+     "clip": {
+      "n": 5,
+      "title": "Hold Me Through the Longest Night",
+      "length": 20.26
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Ashes Before the Turning",
+       "youtube": "cEo4Y9n6XTk",
+       "spotify": "https://open.spotify.com/track/6mQefmOfCideP9iNMucO4J",
+       "apple": "https://music.apple.com/us/album/ashes-before-the-turning/1866193379?i=1866193380"
+      },
+      {
+       "n": 2,
+       "title": "The Heart That Finally Spoke",
+       "youtube": "g2CWm2PqXIk",
+       "spotify": "https://open.spotify.com/track/0bXciyKBOyNYa1ffIpT9bd",
+       "apple": "https://music.apple.com/us/album/the-heart-that-finally-spoke/1866193379?i=1866193381"
+      },
+      {
+       "n": 3,
+       "title": "Every Door You Don’t Return Through",
+       "youtube": "PVgjF5Pu7hE",
+       "spotify": "https://open.spotify.com/track/3pFJaQystbeblVkO6vsfCD",
+       "apple": "https://music.apple.com/us/album/every-door-you-dont-return-through/1866193379?i=1866193382"
+      },
+      {
+       "n": 4,
+       "title": "The Fall of All My Names",
+       "youtube": "mIIH45fmzGM",
+       "spotify": "https://open.spotify.com/track/6lbU40y3ds5T7MrYknAdoy",
+       "apple": "https://music.apple.com/us/album/the-fall-of-all-my-names/1866193379?i=1866193383"
+      },
+      {
+       "n": 5,
+       "title": "Hold Me Through the Longest Night",
+       "youtube": "pgRL_OICCJ0",
+       "spotify": "https://open.spotify.com/track/112cMyJi1RJUFwuXt1owKP",
+       "apple": "https://music.apple.com/us/album/hold-me-through-the-longest-night/1866193379?i=1866193384"
+      },
+      {
+       "n": 6,
+       "title": "Memory With Teeth",
+       "youtube": "a-O3BMrVbt4",
+       "spotify": "https://open.spotify.com/track/2KVwdu7OnW9PvI39h0VyaC",
+       "apple": "https://music.apple.com/us/album/memory-with-teeth/1866193379?i=1866193385"
+      },
+      {
+       "n": 7,
+       "title": "Frostline Oath",
+       "youtube": "KTYJ2SaCYVw",
+       "spotify": "https://open.spotify.com/track/3pdcp6NXZMIjxonOblElUl",
+       "apple": "https://music.apple.com/us/album/frostline-oath/1866193379?i=1866193386"
+      },
+      {
+       "n": 8,
+       "title": "The Ones Who Stayed Awake",
+       "youtube": "hdb0t2skwTY",
+       "spotify": "https://open.spotify.com/track/1CNQ3sIOE2tX2scZbsFQvd",
+       "apple": "https://music.apple.com/us/album/the-ones-who-stayed-awake/1866193379?i=1866193387"
+      },
+      {
+       "n": 9,
+       "title": "When the Light Fights Back",
+       "youtube": "aZXzpsgodbw",
+       "spotify": "https://open.spotify.com/track/0NDc8039MXsS7lqE4aAnjt",
+       "apple": "https://music.apple.com/us/album/when-the-light-fights-back/1866193379?i=1866193388"
+      },
+      {
+       "n": 10,
+       "title": "Break Me Into Bloom",
+       "youtube": "RUXwVwwbh0s",
+       "spotify": "https://open.spotify.com/track/0Wvv75pfWqDlWCZmlL45ch",
+       "apple": "https://music.apple.com/us/album/break-me-into-bloom/1866193379?i=1866193389"
+      },
+      {
+       "n": 11,
+       "title": "The First Breath That Cut Me Open",
+       "youtube": "FHJyWkfxBX0",
+       "spotify": "https://open.spotify.com/track/1wQ3impr1wqFIfB7zZfOjN",
+       "apple": "https://music.apple.com/us/album/the-first-breath-that-cut-me-open/1866193379?i=1866193390"
+      },
+      {
+       "n": 12,
+       "title": "Until the Morning Finds Us",
+       "youtube": "zlTfOnBphMA",
+       "spotify": "https://open.spotify.com/track/4y09RZY8P46G4NxQ7nU0n7",
+       "apple": "https://music.apple.com/us/album/until-the-morning-finds-us/1866193379?i=1866193391"
+      },
+      {
+       "n": 13,
+       "title": "Heat Like a Reckoning",
+       "youtube": "wA32QcTYtXk",
+       "spotify": "https://open.spotify.com/track/19M9jWolghIAWj0NmUlmPd",
+       "apple": "https://music.apple.com/us/album/heat-like-a-reckoning/1866193379?i=1866193392"
+      },
+      {
+       "n": 14,
+       "title": "Burn the Breath Between Us",
+       "youtube": "-1HO6tkGSr8",
+       "spotify": "https://open.spotify.com/track/5vt6bFRYjkexu8nynOl8iT",
+       "apple": "https://music.apple.com/us/album/burn-the-breath-between-us/1866193379?i=1866193393"
+      },
+      {
+       "n": 15,
+       "title": "The Fire That Chose Our Hands",
+       "youtube": "vNRnBut1-4o",
+       "spotify": "https://open.spotify.com/track/2P5jvBvcNTlLCAoCRER1th",
+       "apple": "https://music.apple.com/us/album/the-fire-that-chose-our-hands/1866193379?i=1866193394"
+      },
+      {
+       "n": 16,
+       "title": "Where the Season Never Ends",
+       "youtube": "xcWdC39NJgQ",
+       "spotify": "https://open.spotify.com/track/3fCy9j5CjVCnasbPiw3O3I",
+       "apple": "https://music.apple.com/us/album/where-the-season-never-ends/1866193379?i=1866193485"
+      },
+      {
+       "n": 17,
+       "title": "Hold Me Through the Longest Night (Reprise)",
+       "youtube": "FbIjjHyLG2o",
+       "spotify": "https://open.spotify.com/track/2h9npcp8u4K6xJPlxRUT7F",
+       "apple": "https://music.apple.com/us/album/hold-me-through-the-longest-night-reprise/1866193379?i=1866193486"
+      }
+     ]
+    },
+    {
+     "path": "a-quiet-kind-of-gravity",
+     "band": "iron-pulse",
+     "n": 13,
+     "title": "A Quiet Kind Of Gravity",
+     "released": "2026-02-19",
+     "story": "This record traces the arc of a love that does not arrive gently but carves its way through fire, fracture, and silence. It begins in tension and gravity, where desire feels dangerous and truth trembles beneath the surface, then moves through ashes, distance, and reckoning. Instead of collapsing under the weight, the songs choose honesty, allowing what breaks to reshape what remains. By the final notes, the album does not promise perfection, only something stronger: two people standing in earned light, unafraid of what it took to get there.",
+     "story_fr": "",
+     "color": "#DD856D",
+     "youtube": "https://www.youtube.com/playlist?list=PLf-KbHDW6xlI",
+     "spotify": "https://open.spotify.com/album/0D7FlkNrd59MeSEi9OXvLf",
+     "apple": "https://music.apple.com/us/album/a-quiet-kind-of-gravity/1866486504",
+     "clip": {
+      "n": 11,
+      "title": "A Quiet Kind of Gravity",
+      "length": 26.72
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Hold Me Like a Warning",
+       "youtube": "TQeyxYyXwLw",
+       "spotify": "https://open.spotify.com/track/5qwjhcBQbhQDJpMFsKjSEk",
+       "apple": "https://music.apple.com/us/album/hold-me-like-a-warning/1866486504?i=1866486505"
+      },
+      {
+       "n": 2,
+       "title": "The Distance We Carry",
+       "youtube": "UL1zw5eTwgs",
+       "spotify": "https://open.spotify.com/track/6uzaynX1FgQVfV3eFBJtkN",
+       "apple": "https://music.apple.com/us/album/the-distance-we-carry/1866486504?i=1866486506"
+      },
+      {
+       "n": 3,
+       "title": "Sparks Under the Skin",
+       "youtube": "EXkW__TNM00",
+       "spotify": "https://open.spotify.com/track/2eHDaeXIrnTzZ8bVcFw6Ev",
+       "apple": "https://music.apple.com/us/album/sparks-under-the-skin/1866486504?i=1866486507"
+      },
+      {
+       "n": 4,
+       "title": "Break Me If You Stay",
+       "youtube": "c1NYio4n6jw",
+       "spotify": "https://open.spotify.com/track/13mtgsSBZK3vApEsc6efbP",
+       "apple": "https://music.apple.com/us/album/break-me-if-you-stay/1866486504?i=1866486508"
+      },
+      {
+       "n": 5,
+       "title": "The Echo You Left Burning",
+       "youtube": "ZFUMBQeZmPA",
+       "spotify": "https://open.spotify.com/track/5pLmgFiNF1qkcmXH4eTPgd",
+       "apple": "https://music.apple.com/us/album/the-echo-you-left-burning/1866486504?i=1866486509"
+      },
+      {
+       "n": 6,
+       "title": "What We Hold in the Dark",
+       "youtube": "m08AzqXvwac",
+       "spotify": "https://open.spotify.com/track/7jmSYpa1lLcD8uAbMhRse4",
+       "apple": "https://music.apple.com/us/album/what-we-hold-in-the-dark/1866486504?i=1866486510"
+      },
+      {
+       "n": 7,
+       "title": "Two Fires Trying",
+       "youtube": "Jl8HtiSpFco",
+       "spotify": "https://open.spotify.com/track/6Tzb36MFkHtOHB9LoyrGyB",
+       "apple": "https://music.apple.com/us/album/two-fires-trying/1866486504?i=1866486511"
+      },
+      {
+       "n": 8,
+       "title": "Nothing Breaks the Same",
+       "youtube": "RRtL8lXc4eI",
+       "spotify": "https://open.spotify.com/track/3gl6J0C3dfhOnXlTyfQMOK",
+       "apple": "https://music.apple.com/us/album/nothing-breaks-the-same/1866486504?i=1866486512"
+      },
+      {
+       "n": 9,
+       "title": "Gravity Before the Fall",
+       "youtube": "X2_cI28YPJY",
+       "spotify": "https://open.spotify.com/track/36IYg1Qg9zkIzIdMsnPxsK",
+       "apple": "https://music.apple.com/us/album/gravity-before-the-fall/1866486504?i=1866486513"
+      },
+      {
+       "n": 10,
+       "title": "Ashes in the Quiet Hours",
+       "youtube": "8Vem5PZVGlg",
+       "spotify": "https://open.spotify.com/track/3MI0ISgusmxBVE9HXFmA19",
+       "apple": "https://music.apple.com/us/album/ashes-in-the-quiet-hour/1866486504?i=1866486514"
+      },
+      {
+       "n": 11,
+       "title": "A Quiet Kind of Gravity",
+       "youtube": "-z7dXaMEQN4",
+       "spotify": "https://open.spotify.com/track/3ZQR5neXb7UjBHz8H4RJDP",
+       "apple": "https://music.apple.com/us/album/a-quiet-kind-of-gravity/1866486504?i=1866486515"
+      },
+      {
+       "n": 12,
+       "title": "After the Silence Broke",
+       "youtube": "UNWPlPMO9rQ",
+       "spotify": "https://open.spotify.com/track/43xnFq9d8wCBrvCRcEvvk3",
+       "apple": "https://music.apple.com/us/album/after-the-silence-broke/1866486504?i=1866486516"
+      },
+      {
+       "n": 13,
+       "title": "The Fire We Keep Now",
+       "youtube": "pGd_AgOqRag",
+       "spotify": "https://open.spotify.com/track/5XUrAc6HZ6wSYuTWKbasBS",
+       "apple": "https://music.apple.com/us/album/the-fire-we-keep-now/1866486504?i=1866486517"
+      },
+      {
+       "n": 14,
+       "title": "Soft Steps Through the Ruins",
+       "youtube": "wccEBE-VM48",
+       "spotify": "https://open.spotify.com/track/5saMsgecrGQZm8nRCjrfrk",
+       "apple": "https://music.apple.com/us/album/soft-steps-through-the-ruins/1866486504?i=1866486518"
+      },
+      {
+       "n": 15,
+       "title": "When the Light Found Us",
+       "youtube": "bcBF1rt3Z50",
+       "spotify": "https://open.spotify.com/track/4EaB1TGEbO5Yw7zx9jJJSJ",
+       "apple": "https://music.apple.com/us/album/when-the-light-found-us/1866486504?i=1866486519"
+      },
+      {
+       "n": 16,
+       "title": "A Quiet Kind of Gravity (Reprise)",
+       "youtube": "-l2-IRtXcME",
+       "spotify": "https://open.spotify.com/track/32E7fiep4D2CPNhWVc46V9",
+       "apple": "https://music.apple.com/us/album/a-quiet-kind-of-gravity-reprise/1866486504?i=1866486520"
+      }
+     ]
+    },
+    {
+     "path": "the-sight-of-what-survives",
+     "band": "iron-pulse",
+     "n": 14,
+     "title": "The Sight Of What Survives",
+     "released": "2026-02-25",
+     "story": "The Sight of What Survives is a record about pressure turning into motion. It moves through fracture, memory, doubt, and buried fire, tracing the quiet wars we fight inside before we finally decide to step forward. The songs do not glorify the damage, they examine it, then build from it, finding strength not in noise but in clarity. By the final track, survival is no longer about endurance alone. It is about standing in the light of what remains and choosing to move anyway.",
+     "story_fr": "",
+     "color": "#CE9660",
+     "youtube": "https://www.youtube.com/playlist?list=PLAt6pdRGDCW0",
+     "spotify": "https://open.spotify.com/album/4vNu2qXAlqq0ndMjNmgf28",
+     "apple": "https://music.apple.com/us/album/the-sight-of-what-survives/1866872899",
+     "clip": {
+      "n": 14,
+      "title": "The Sight of What Survives",
+      "length": 25.07
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Shadows Start the Engines",
+       "youtube": "o_bSaCRcS84",
+       "spotify": "https://open.spotify.com/track/0oOUvMu6gq1RERsRSC62rr",
+       "apple": "https://music.apple.com/us/album/shadows-start-the-engines/1866872899?i=1866872900"
+      },
+      {
+       "n": 2,
+       "title": "Hollow Sparks Rising",
+       "youtube": "eSxc5t2Vaw0",
+       "spotify": "https://open.spotify.com/track/1ZBxvreyC0CQG1tEGalVW6",
+       "apple": "https://music.apple.com/us/album/hollow-sparks-rising/1866872899?i=1866872901"
+      },
+      {
+       "n": 3,
+       "title": "Break the Quiet Line",
+       "youtube": "_TOa8y21aR8",
+       "spotify": "https://open.spotify.com/track/2pVt4PO3m8aGeyzOrGgTRZ",
+       "apple": "https://music.apple.com/us/album/break-the-quiet-line/1866872899?i=1866872902"
+      },
+      {
+       "n": 4,
+       "title": "Tides Under Glass",
+       "youtube": "-dPfKSCN_Ow",
+       "spotify": "https://open.spotify.com/track/3Gu0TywuvjtoK6ByToqn2g",
+       "apple": "https://music.apple.com/us/album/tides-under-glass/1866872899?i=1866872903"
+      },
+      {
+       "n": 5,
+       "title": "The Slow Burn Keeps Watch",
+       "youtube": "I3XQqpWQ__g",
+       "spotify": "https://open.spotify.com/track/4TDr8gfkFlw5Y4omv5GaVG",
+       "apple": "https://music.apple.com/us/album/the-slow-burn-keeps-watch/1866872899?i=1866872904"
+      },
+      {
+       "n": 6,
+       "title": "Faultlines in the Echo",
+       "youtube": "Pu4xemv5AeU",
+       "spotify": "https://open.spotify.com/track/0rYK00o9A9FrUN3FrY7tK4",
+       "apple": "https://music.apple.com/us/album/faultlines-in-the-echo/1866872899?i=1866872906"
+      },
+      {
+       "n": 7,
+       "title": "When the Curtain Fractures",
+       "youtube": "j5h1ZDZWXek",
+       "spotify": "https://open.spotify.com/track/7xKdafoOY5LTmP7LDLNdCk",
+       "apple": "https://music.apple.com/us/album/when-the-curtain-fractures/1866872899?i=1866872907"
+      },
+      {
+       "n": 8,
+       "title": "Cold Frames of Midnight",
+       "youtube": "KB5_fB0O4bM",
+       "spotify": "https://open.spotify.com/track/3wxiaahVg3SGqgmxvS1sUJ",
+       "apple": "https://music.apple.com/us/album/cold-frames-of-midnight/1866872899?i=1866872909"
+      },
+      {
+       "n": 9,
+       "title": "A Room Left Unsaid",
+       "youtube": "z8mAbFm09eA",
+       "spotify": "https://open.spotify.com/track/3BhkH99fMkia39GLLHkFkY",
+       "apple": "https://music.apple.com/us/album/a-room-left-unsaid/1866872899?i=1866872910"
+      },
+      {
+       "n": 10,
+       "title": "All the Ways We Break Open",
+       "youtube": "o_zWFt-t9ek",
+       "spotify": "https://open.spotify.com/track/6yt77cHIyqJo1RPSGnMV1a",
+       "apple": "https://music.apple.com/us/album/all-the-ways-we-break-open/1866872899?i=1866872911"
+      },
+      {
+       "n": 11,
+       "title": "This Fire Remembers You",
+       "youtube": "IyTu24R82Fw",
+       "spotify": "https://open.spotify.com/track/5KMoY1YjW87UwU6xIT3e9u",
+       "apple": "https://music.apple.com/us/album/this-fire-remembers-you/1866872899?i=1866873122"
+      },
+      {
+       "n": 12,
+       "title": "Bright Wars in the Dark",
+       "youtube": "JUnkvbadF4Y",
+       "spotify": "https://open.spotify.com/track/7vuFQJSKWibrJ4Rf7jz3nH",
+       "apple": "https://music.apple.com/us/album/bright-wars-in-the-dark/1866872899?i=1866873123"
+      },
+      {
+       "n": 13,
+       "title": "What the Wound Remembers",
+       "youtube": "fE2H6ZkgQLo",
+       "spotify": "https://open.spotify.com/track/3JdgmqeE5t1XZaQ4Xj9m3O",
+       "apple": "https://music.apple.com/us/album/what-the-wound-remembers/1866872899?i=1866873124"
+      },
+      {
+       "n": 14,
+       "title": "The Sight of What Survives",
+       "youtube": "TsnQahXFPII",
+       "spotify": "https://open.spotify.com/track/6hH2GAvvz9GqQ04mvhvAcJ",
+       "apple": "https://music.apple.com/us/album/the-sight-of-what-survives/1866872899?i=1866873125"
+      },
+      {
+       "n": 15,
+       "title": "Quiet Roads After the Storm",
+       "youtube": "OvCpJB354X8",
+       "spotify": "https://open.spotify.com/track/4tiV4F0mTFb1u7wo7DlZWC",
+       "apple": "https://music.apple.com/us/album/quiet-roads-after-the-storm/1866872899?i=1866873126"
+      }
+     ]
+    },
+    {
+     "path": "the-last-shape-we-kept",
+     "band": "iron-pulse",
+     "n": 15,
+     "title": "The Last Shape We Kept",
+     "released": "2026-03-01",
+     "story": "The Last Shape We Kept is a record about pressure, not performance. Across grinding riffs, exposed acoustic turns, and moments of hard-earned stillness, the songs trace what remains after strain has done its work. This is not a story of reinvention, but of form: what holds, what drags, what rises again without ceremony. By the final track, nothing explodes and nothing begs to be understood; what's left standing is simply the shape that refused to disappear.",
+     "story_fr": "",
+     "color": "#FC716D",
+     "youtube": "https://www.youtube.com/playlist?list=PLXVV6xaW5Qjc",
+     "spotify": "https://open.spotify.com/album/3IKpGKo0Q1C8nMmNWWwkVA",
+     "apple": "https://music.apple.com/us/album/the-last-shape-we-kept/1868120131",
+     "clip": {
+      "n": 10,
+      "title": "The Last Shape We Kept",
+      "length": 21.55
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Where the Weight Starts",
+       "youtube": "n1RtbkW0Nc4",
+       "spotify": "https://open.spotify.com/track/4dJwad6Jsjnv1CaTjqmv7y",
+       "apple": "https://music.apple.com/us/album/where-the-weight-starts/1868120131?i=1868120132"
+      },
+      {
+       "n": 2,
+       "title": "Cut From One Line",
+       "youtube": "eYphNH_Gx3A",
+       "spotify": "https://open.spotify.com/track/20MSLLolRn4FTS594zRjLX",
+       "apple": "https://music.apple.com/us/album/cut-from-one-line/1868120131?i=1868120133"
+      },
+      {
+       "n": 3,
+       "title": "Edges at Close Distance",
+       "youtube": "r1OUgqvXGrg",
+       "spotify": "https://open.spotify.com/track/03AmadVMXWCcUc9JBDMHT2",
+       "apple": "https://music.apple.com/us/album/edges-at-close-distance/1868120131?i=1868120134"
+      },
+      {
+       "n": 4,
+       "title": "Inside the Working Shape",
+       "youtube": "BKuNKZoEqy0",
+       "spotify": "https://open.spotify.com/track/5ubqO0IMtlzXwSLDtNpAHo",
+       "apple": "https://music.apple.com/us/album/inside-the-working-shape/1868120131?i=1868120135"
+      },
+      {
+       "n": 5,
+       "title": "Built Without Excess",
+       "youtube": "qa3XUpOvKEY",
+       "spotify": "https://open.spotify.com/track/5G56IPZwdCGjJfH0MzEB5L",
+       "apple": "https://music.apple.com/us/album/built-without-excess/1868120131?i=1868120136"
+      },
+      {
+       "n": 6,
+       "title": "After It Happens Enough",
+       "youtube": "0T4w6aiRb7I",
+       "spotify": "https://open.spotify.com/track/71r2FtDypStSwlKlFNcMM1",
+       "apple": "https://music.apple.com/us/album/after-it-happens-enough/1868120131?i=1868120137"
+      },
+      {
+       "n": 7,
+       "title": "The Weight in the Grip",
+       "youtube": "yOs4aIFLcfE",
+       "spotify": "https://open.spotify.com/track/1w2K6M0pBfjDZmPrxXZJsj",
+       "apple": "https://music.apple.com/us/album/the-weight-in-the-grip/1868120131?i=1868120138"
+      },
+      {
+       "n": 8,
+       "title": "What Pressure Doesn’t Say",
+       "youtube": "Pba4W2AY31Y",
+       "spotify": "https://open.spotify.com/track/3jbT1eTYTKkxcC89QV6SKE",
+       "apple": "https://music.apple.com/us/album/what-pressure-doesnt-say/1868120131?i=1868120139"
+      },
+      {
+       "n": 9,
+       "title": "Close to the Grind",
+       "youtube": "Hb73fTD4cBU",
+       "spotify": "https://open.spotify.com/track/5RlOiqseyA1x5DNhYtZ56y",
+       "apple": "https://music.apple.com/us/album/close-to-the-grind/1868120131?i=1868120140"
+      },
+      {
+       "n": 10,
+       "title": "The Last Shape We Kept",
+       "youtube": "kP9x3hxyrow",
+       "spotify": "https://open.spotify.com/track/5USh2vIjQvtCljOcvSP1Q2",
+       "apple": "https://music.apple.com/us/album/the-last-shape-we-kept/1868120131?i=1868120141"
+      },
+      {
+       "n": 11,
+       "title": "Between What Holds and What Drops",
+       "youtube": "pmf2QSxF3t0",
+       "spotify": "https://open.spotify.com/track/5CaxuyvC3TBlOpT6ximsfE",
+       "apple": "https://music.apple.com/us/album/between-what-holds-and-what-drops/1868120131?i=1868120142"
+      },
+      {
+       "n": 12,
+       "title": "Still Carrying It Forward",
+       "youtube": "nTDRvVTZECk",
+       "spotify": "https://open.spotify.com/track/5QxjUSna4W5zfeMeKROb2b",
+       "apple": "https://music.apple.com/us/album/still-carrying-it-forward/1868120131?i=1868120143"
+      },
+      {
+       "n": 13,
+       "title": "Nothing Given Back",
+       "youtube": "Fn7vwSEJV7s",
+       "spotify": "https://open.spotify.com/track/1M7bzAbIr87AxGc8f8SlFv",
+       "apple": "https://music.apple.com/us/album/nothing-given-back/1868120131?i=1868120144"
+      },
+      {
+       "n": 14,
+       "title": "Set Without Ceremony",
+       "youtube": "IdDlOXX4PZ4",
+       "spotify": "https://open.spotify.com/track/6Ld3n8LNbLX61xyEs9wubi",
+       "apple": "https://music.apple.com/us/album/set-without-ceremony/1868120131?i=1868120145"
+      },
+      {
+       "n": 15,
+       "title": "Left Where It Fell",
+       "youtube": "oDgys_6_7Fg",
+       "spotify": "https://open.spotify.com/track/7CBzgjW5YlfjNEtSvpMFJU",
+       "apple": "https://music.apple.com/us/album/left-where-it-fell/1868120131?i=1868120146"
+      },
+      {
+       "n": 16,
+       "title": "The Weight in the Grip (Acoustic)",
+       "youtube": "hJ1qhSf7GR0",
+       "spotify": "https://open.spotify.com/track/0I2TiuQZdez27RWBcY6vx8",
+       "apple": "https://music.apple.com/us/album/the-weight-in-the-grip-acoustic/1868120131?i=1868120147"
+      },
+      {
+       "n": 17,
+       "title": "Cut From One Line (Reprise)",
+       "youtube": "9tLZ7t8CPQI",
+       "spotify": "https://open.spotify.com/track/39tyLckMSaqhrdMmXAmch9",
+       "apple": "https://music.apple.com/us/album/cut-from-one-line-acoustic/1868120131?i=1868120148"
+      }
+     ]
+    },
+    {
+     "path": "the-space-between-strikes",
+     "band": "iron-pulse",
+     "n": 16,
+     "title": "The Space Between Strikes",
+     "released": "2026-10-14",
+     "story": "The Space Between Strikes explores the power found between reaction and choice, where restraint can carry more weight than force. Driven by muscular hard-rock riffs, melodic vocals, organic drums, and expressive guitar work, the album moves through endurance, identity, unspoken truths, pressure, and the things we choose to carry forward. Its sixteen tracks travel from ignition and momentum into gravity and reflection before arriving at something harder won: resolve without surrender, confidence without noise, and the understanding that sometimes what defines us most is what we choose to do between the strikes.",
+     "story_fr": "",
+     "color": "#BFAB9A",
+     "youtube": "https://www.youtube.com/playlist?list=PLZ3vPwqFQuBI",
+     "spotify": "https://open.spotify.com/album/6YAqq3lsWr6mIdjLGMfLCc",
+     "apple": "https://music.apple.com/us/album/the-space-between-strikes/6820549118",
+     "clip": {
+      "n": 11,
+      "title": "The Space Between Strikes",
+      "length": 22.32
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Strike the First Ground",
+       "youtube": "W6IFvH3SfPI",
+       "spotify": "https://open.spotify.com/track/5FL376tY1CtZaIeA45tR3G",
+       "apple": "https://music.apple.com/us/album/strike-the-first-ground/6820549118?i=6820549119"
+      },
+      {
+       "n": 2,
+       "title": "No Apologies Left",
+       "youtube": "NVkfCX0IMW4",
+       "spotify": "https://open.spotify.com/track/1q30OLhLnYpbWsnu7dtj8l",
+       "apple": "https://music.apple.com/us/album/no-apologies-left/6820549118?i=6820549120"
+      },
+      {
+       "n": 3,
+       "title": "Built to Hold",
+       "youtube": "hWaaxoDTwXQ",
+       "spotify": "https://open.spotify.com/track/3OSOLM7w1FvJQoQwyfCT1A",
+       "apple": "https://music.apple.com/us/album/built-to-hold/6820549118?i=6820549121"
+      },
+      {
+       "n": 4,
+       "title": "Teeth in the Wire",
+       "youtube": "K731BzKuh_U",
+       "spotify": "https://open.spotify.com/track/5XYkvILhD8km0MwUm3Ovzd",
+       "apple": "https://music.apple.com/us/album/teeth-in-the-wire/6820549118?i=6820549122"
+      },
+      {
+       "n": 5,
+       "title": "Hold the Weight",
+       "youtube": "Kgu1D468iFA",
+       "spotify": "https://open.spotify.com/track/6BPTyoi4y7m1C1gYce7zoR",
+       "apple": "https://music.apple.com/us/album/hold-the-weight/6820549118?i=6820549123"
+      },
+      {
+       "n": 6,
+       "title": "In the Pause of Motion",
+       "youtube": "YwkelDfQulU",
+       "spotify": "https://open.spotify.com/track/0VPwwUvvK1H6w3yfFidXGZ",
+       "apple": "https://music.apple.com/us/album/in-the-pause-of-motion/6820549118?i=6820549124"
+      },
+      {
+       "n": 7,
+       "title": "What We Carry Forward",
+       "youtube": "6b5Wt_7kFFE",
+       "spotify": "https://open.spotify.com/track/067LMf5anXqd4Ghf8AvXQm",
+       "apple": "https://music.apple.com/us/album/what-we-carry-forward/6820549118?i=6820549305"
+      },
+      {
+       "n": 8,
+       "title": "Between the Blow and the Breath",
+       "youtube": "ASnMt81VoOQ",
+       "spotify": "https://open.spotify.com/track/3oxXFSEXWFICn3zriSlg2a",
+       "apple": "https://music.apple.com/us/album/between-the-blow-and-the-breath/6820549118?i=6820549306"
+      },
+      {
+       "n": 9,
+       "title": "The Shape of What Remains",
+       "youtube": "ArH4OJj1AQA",
+       "spotify": "https://open.spotify.com/track/5Qtyj6EF97UbkX4cAaxEMT",
+       "apple": "https://music.apple.com/us/album/the-shape-of-what-remains/6820549118?i=6820549307"
+      },
+      {
+       "n": 10,
+       "title": "Words We Never Used",
+       "youtube": "L_iKy9kz1TY",
+       "spotify": "https://open.spotify.com/track/1kCyCGJHOHcEMHtVIo3ZXw",
+       "apple": "https://music.apple.com/us/album/words-we-never-used/6820549118?i=6820549308"
+      },
+      {
+       "n": 11,
+       "title": "The Space Between Strikes",
+       "youtube": "Nbk_nGo2NlE",
+       "spotify": "https://open.spotify.com/track/5fPb3IryYTv0wgIpyXLRZU",
+       "apple": "https://music.apple.com/us/album/the-space-between-strikes/6820549118?i=6820549309"
+      },
+      {
+       "n": 12,
+       "title": "A Quiet Refusal",
+       "youtube": "45Z3a-fsLC4",
+       "spotify": "https://open.spotify.com/track/5Sgwt25WdU3u47syQODF4N",
+       "apple": "https://music.apple.com/us/album/a-quiet-refusal/6820549118?i=6820549310"
+      },
+      {
+       "n": 13,
+       "title": "Where It Holds",
+       "youtube": "gbG9LLZ2MMw",
+       "spotify": "https://open.spotify.com/track/6ktCCeDM4r2thg0GkelESn",
+       "apple": "https://music.apple.com/us/album/where-it-holds/6820549118?i=6820549311"
+      },
+      {
+       "n": 14,
+       "title": "Keep Your Name",
+       "youtube": "JLGnTznzUu8",
+       "spotify": "https://open.spotify.com/track/1E5YhVJwubsGoxekIcKpIn",
+       "apple": "https://music.apple.com/us/album/keep-your-name/6820549118?i=6820549312"
+      },
+      {
+       "n": 15,
+       "title": "Nothing to Prove Tonight",
+       "youtube": "yR0PCYV2C5s",
+       "spotify": "https://open.spotify.com/track/5TGT9q1732cCWUBdWU1hgw",
+       "apple": "https://music.apple.com/us/album/nothing-to-prove-tonight/6820549118?i=6820549313"
+      },
+      {
+       "n": 16,
+       "title": "When the Weight Settles",
+       "youtube": "as2sCvjOpUg",
+       "spotify": "https://open.spotify.com/track/6nAWtm0FfqWAUFiVXg79R0",
+       "apple": "https://music.apple.com/us/album/when-the-weight-settles/6820549118?i=6820549314"
+      },
+      {
+       "n": 17,
+       "title": "In the Pause of Motion (Reprise)",
+       "youtube": "OGrGuajigiE",
+       "spotify": "https://open.spotify.com/track/6W9zIy4OlwucpNJYf8dyIN",
+       "apple": "https://music.apple.com/us/album/in-the-pause-of-motion-reprise/6820549118?i=6820549315"
+      },
+      {
+       "n": 18,
+       "title": "The Shape of What Remains (Reprise)",
+       "youtube": "XNSNjiLgAXk",
+       "spotify": "https://open.spotify.com/track/6kdiIOYfkyomToOzlAgNkV",
+       "apple": "https://music.apple.com/us/album/the-shape-of-what-remains-reprise/6820549118?i=6820549316"
+      }
+     ]
+    },
+    {
+     "path": "the-weight-of-clear-skies",
+     "band": "iron-pulse",
+     "n": 17,
+     "title": "The Weight Of Clear Skies",
+     "released": "2026-03-05",
+     "story": "The Weight of Clear Skies is the sound of a man who survived everything he was afraid of and now has to figure out who he is without the war. Across seventeen tracks, Elias Vale walks through the disorientation of peace, the restlessness of a body built for storms, and the slow reckoning that the hurricanes he kept chasing were habits, not callings. From the cracked earth of old roads to the quiet of rooms that hold more truth than any battlefield, this album maps the hardest journey Iron Pulse has ever taken: the one where standing still requires more strength than running ever did. The sky is clear. The weight is real. And the man underneath it is finally whole.",
+     "story_fr": "",
+     "color": "#CEAE8B",
+     "youtube": "https://www.youtube.com/playlist?list=PLfz1ad2eVTR0",
+     "spotify": "https://open.spotify.com/album/7dG43D2XvH4btfvbscKRAc",
+     "apple": "https://music.apple.com/us/album/the-weight-of-clear-skies/1881416746",
+     "clip": {
+      "n": 16,
+      "title": "Clear Sky Walking",
+      "length": 20.26
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "The Arrival No One Warned About",
+       "youtube": "VPaE67huYxk",
+       "spotify": "https://open.spotify.com/track/4C9WwiIbkw0DXlDmHM7Qw0",
+       "apple": "https://music.apple.com/us/album/the-arrival-no-one-warned-about/1881416746?i=1881416747"
+      },
+      {
+       "n": 2,
+       "title": "Still Rooms",
+       "youtube": "Du0bpgeKbUk",
+       "spotify": "https://open.spotify.com/track/56D1J6sHoXH2CVtrhu5KmC",
+       "apple": "https://music.apple.com/us/album/still-rooms/1881416746?i=1881416748"
+      },
+      {
+       "n": 3,
+       "title": "Bright and Nowhere",
+       "youtube": "2k6ub6A-sJk",
+       "spotify": "https://open.spotify.com/track/3NBs253AcFaYWd8yUqUm2b",
+       "apple": "https://music.apple.com/us/album/bright-and-nowhere/1881416746?i=1881416749"
+      },
+      {
+       "n": 4,
+       "title": "The Sound After",
+       "youtube": "Emgq6cCxNSo",
+       "spotify": "https://open.spotify.com/track/0ndQ8T0SIHwytmXvYBPYxD",
+       "apple": "https://music.apple.com/us/album/the-sound-after/1881416746?i=1881416750"
+      },
+      {
+       "n": 5,
+       "title": "Toward the Unnamed",
+       "youtube": "mysil6DDAms",
+       "spotify": "https://open.spotify.com/track/4O92HhsrNUt11mrM3XyFdt",
+       "apple": "https://music.apple.com/us/album/toward-the-unnamed/1881416746?i=1881416751"
+      },
+      {
+       "n": 6,
+       "title": "Burn the Compass",
+       "youtube": "ZMnd8i67Uv4",
+       "spotify": "https://open.spotify.com/track/05SylFckSCL07zFBHFXsRt",
+       "apple": "https://music.apple.com/us/album/burn-the-compass/1881416746?i=1881416752"
+      },
+      {
+       "n": 7,
+       "title": "Louder Than the Calm",
+       "youtube": "UaIyAnlwdwI",
+       "spotify": "https://open.spotify.com/track/52m1uDUSu0PleXpJqSPsZB",
+       "apple": "https://music.apple.com/us/album/louder-than-the-calm/1881416746?i=1881416753"
+      },
+      {
+       "n": 8,
+       "title": "Iron in the Bloodline",
+       "youtube": "o7ldOerPe5k",
+       "spotify": "https://open.spotify.com/track/0VyhNCtb18UVbhB0Or6JAJ",
+       "apple": "https://music.apple.com/us/album/iron-in-the-bloodline/1881416746?i=1881416754"
+      },
+      {
+       "n": 9,
+       "title": "The Habit of Hurricanes",
+       "youtube": "cI_OK9LTyPE",
+       "spotify": "https://open.spotify.com/track/3aWLH1UowqvxMoVl9MGOfX",
+       "apple": "https://music.apple.com/us/album/the-habit-of-hurricanes/1881416746?i=1881416755"
+      },
+      {
+       "n": 10,
+       "title": "Bones of the Old Road",
+       "youtube": "Av2Wf254vrY",
+       "spotify": "https://open.spotify.com/track/68lYJ9w1Ns6zvLxIsEzBAF",
+       "apple": "https://music.apple.com/us/album/bones-of-the-old-road/1881416746?i=1881416756"
+      },
+      {
+       "n": 11,
+       "title": "What the Silence Kept",
+       "youtube": "cfs-WShKxyk",
+       "spotify": "https://open.spotify.com/track/4TwcpmrD0aKFkhPR4QP06L",
+       "apple": "https://music.apple.com/us/album/what-the-silence-kept/1881416746?i=1881416757"
+      },
+      {
+       "n": 12,
+       "title": "Chose the Ground",
+       "youtube": "qD3G8s1XH9A",
+       "spotify": "https://open.spotify.com/track/2WE3QfHai2mfTctFtPOaeT",
+       "apple": "https://music.apple.com/us/album/chose-the-ground/1881416746?i=1881416758"
+      },
+      {
+       "n": 13,
+       "title": "Past the Glass",
+       "youtube": "3PcVPNBQf0g",
+       "spotify": "https://open.spotify.com/track/2nxrMarp9seAEKCP00jVHV",
+       "apple": "https://music.apple.com/us/album/past-the-glass/1881416746?i=1881416759"
+      },
+      {
+       "n": 14,
+       "title": "No Map No Mercy",
+       "youtube": "Lnx7SHUZUds",
+       "spotify": "https://open.spotify.com/track/4z40N6OJaOsaMIddfjUmjW",
+       "apple": "https://music.apple.com/us/album/no-map-no-mercy/1881416746?i=1881416760"
+      },
+      {
+       "n": 15,
+       "title": "The Long Want",
+       "youtube": "2Xnsh742W8M",
+       "spotify": "https://open.spotify.com/track/6zcbOlxuhp3Xjo7jcCLXzA",
+       "apple": "https://music.apple.com/us/album/the-long-want/1881416746?i=1881416761"
+      },
+      {
+       "n": 16,
+       "title": "Clear Sky Walking",
+       "youtube": "INgWxgeHbpc",
+       "spotify": "https://open.spotify.com/track/0zwv6nViUAIZwaOAxK8wlH",
+       "apple": "https://music.apple.com/us/album/clear-sky-walking/1881416746?i=1881416762"
+      },
+      {
+       "n": 17,
+       "title": "Iron in the Bloodline (Acoustic Reprise)",
+       "youtube": "948Iovde1J8",
+       "spotify": "https://open.spotify.com/track/1BEwIoPbMz4RJylHR2fRVl",
+       "apple": "https://music.apple.com/us/album/iron-in-the-bloodline-acoustic-reprise/1881416746?i=1881416763"
+      }
+     ]
+    },
+    {
+     "path": "foundations-and-their-ghosts",
+     "band": "iron-pulse",
+     "n": 18,
+     "title": "Foundations And Their Ghosts",
+     "released": "2026-11-04",
+     "story": "Foundations and Their Ghosts is the record where the wanderer stops. Across seventeen tracks, Elias Vale trades the burning fields for the slow work of building something that lasts, from the first stone set in \"The Architecture of Staying\" to the load-bearing truth of \"The Load-Bearing Self.\" Every footing he pours has a ghost in it: the people who left, the walls that cracked, the woman who still haunts the frame. The album does not pretend the past stays buried. It builds on top of it, crack by crack and scar by scar, until what remained becomes the wall that holds. He searched. Now he stays.",
+     "story_fr": "",
+     "color": "#9BABBF",
+     "youtube": "https://www.youtube.com/playlist?list=PLE3kdeiTuHhY",
+     "spotify": "https://open.spotify.com/album/7jcni6TLMiRHqgPr6MtBwH",
+     "apple": "https://music.apple.com/us/album/foundations-and-their-ghosts/6828673284",
+     "clip": {
+      "n": 16,
+      "title": "Foundations and Their Ghosts",
+      "length": 25.27
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "The Architecture of Staying",
+       "youtube": "T-n5Z_fOkEA",
+       "spotify": "https://open.spotify.com/track/6Sv3EGfdOryhaeEDYEXp9m",
+       "apple": "https://music.apple.com/us/album/the-architecture-of-staying/6828673284?i=6828673285"
+      },
+      {
+       "n": 2,
+       "title": "The First Stone",
+       "youtube": "DzfiPATe8K8",
+       "spotify": "https://open.spotify.com/track/2yypROExWs8iAKHfx1CuIF",
+       "apple": "https://music.apple.com/us/album/the-first-stone/6828673284?i=6828673286"
+      },
+      {
+       "n": 3,
+       "title": "What the Ground Teaches",
+       "youtube": "JkItcNuQqbM",
+       "spotify": "https://open.spotify.com/track/264VvDYXgGTSF20p9K0qNf",
+       "apple": "https://music.apple.com/us/album/what-the-ground-teaches/6828673284?i=6828673287"
+      },
+      {
+       "n": 4,
+       "title": "The Hands That Stay",
+       "youtube": "f1BrZMVRF-U",
+       "spotify": "https://open.spotify.com/track/5rR2SoHZW9RFgBUk74A9NB",
+       "apple": "https://music.apple.com/us/album/the-hands-that-stay/6828673284?i=6828673288"
+      },
+      {
+       "n": 5,
+       "title": "Ghosts Don't Yield",
+       "youtube": "zn_LcOhmP8w",
+       "spotify": "https://open.spotify.com/track/1dxJDuwxd33nRFIzOcFZls",
+       "apple": "https://music.apple.com/us/album/ghosts-dont-yield/6828673284?i=6828673289"
+      },
+      {
+       "n": 6,
+       "title": "The Hard Work of Permanence",
+       "youtube": "bTuATmC_CFw",
+       "spotify": "https://open.spotify.com/track/2dU2eUXIzvjVk9uEoXxfOr",
+       "apple": "https://music.apple.com/us/album/the-hard-work-of-permanence/6828673284?i=6828673290"
+      },
+      {
+       "n": 7,
+       "title": "The Weight of the Unfinished",
+       "youtube": "yb25_15PWuM",
+       "spotify": "https://open.spotify.com/track/771ix7CZtrwPJ8XnZM0Bwg",
+       "apple": "https://music.apple.com/us/album/the-weight-of-the-unfinished/6828673284?i=6828673291"
+      },
+      {
+       "n": 8,
+       "title": "Where the Cracks Learn Names",
+       "youtube": "NrDQf45TcMY",
+       "spotify": "https://open.spotify.com/track/3AsPQiKZ2dd1JKkJOFpseE",
+       "apple": "https://music.apple.com/us/album/where-the-cracks-learn-names/6828673284?i=6828673292"
+      },
+      {
+       "n": 9,
+       "title": "She Haunts the Foundation",
+       "youtube": "Z_fv-uHmD34",
+       "spotify": "https://open.spotify.com/track/5QY0Ac1Ndsd6sGevtBdeh7",
+       "apple": "https://music.apple.com/us/album/she-haunts-the-foundation/6828673284?i=6828673293"
+      },
+      {
+       "n": 10,
+       "title": "The Carpenter and the Ruin",
+       "youtube": "QgfVyJSw1QY",
+       "spotify": "https://open.spotify.com/track/4iHhtK3yLHAa3HSljIAVUF",
+       "apple": "https://music.apple.com/us/album/the-carpenter-and-the-ruin/6828673284?i=6828673294"
+      },
+      {
+       "n": 11,
+       "title": "Blueprints in the Bedrock",
+       "youtube": "eIN-6lj6Jf0",
+       "spotify": "https://open.spotify.com/track/0rRY4K6VHm6ZvjmZUwqRZl",
+       "apple": "https://music.apple.com/us/album/blueprints-in-the-bedrock/6828673284?i=6828673295"
+      },
+      {
+       "n": 12,
+       "title": "What I Buried Here",
+       "youtube": "sWLV7F55zN0",
+       "spotify": "https://open.spotify.com/track/0ff7RqKpW0yuZnOKgTeDWd",
+       "apple": "https://music.apple.com/us/album/what-i-buried-here/6828673284?i=6828673296"
+      },
+      {
+       "n": 13,
+       "title": "The Scar Becomes the Wall",
+       "youtube": "KDmT1SZe-XU",
+       "spotify": "https://open.spotify.com/track/0UBDuWLQrKAfEsxBFOAuut",
+       "apple": "https://music.apple.com/us/album/the-scar-becomes-the-wall/6828673284?i=6828673297"
+      },
+      {
+       "n": 14,
+       "title": "Made of What Remained",
+       "youtube": "vzaazhYTrW4",
+       "spotify": "https://open.spotify.com/track/1acENVlKeXBlbL2UxzXuti",
+       "apple": "https://music.apple.com/us/album/made-of-what-remained/6828673284?i=6828673298"
+      },
+      {
+       "n": 15,
+       "title": "The Load-Bearing Self",
+       "youtube": "gtfWnERcPmM",
+       "spotify": "https://open.spotify.com/track/4GwVMWoUPit5iv39YfKwj5",
+       "apple": "https://music.apple.com/us/album/the-load-bearing-self/6828673284?i=6828673299"
+      },
+      {
+       "n": 16,
+       "title": "Foundations and Their Ghosts",
+       "youtube": "4-pAcvY33u4",
+       "spotify": "https://open.spotify.com/track/1vKuqSW9hhWbZV8WMH2YbE",
+       "apple": "https://music.apple.com/us/album/foundations-and-their-ghosts/6828673284?i=6828673300"
+      },
+      {
+       "n": 17,
+       "title": "The Hands That Stay (Reprise)",
+       "youtube": "3uTkPcLyZg4",
+       "spotify": "https://open.spotify.com/track/3ytKVQhInYl54O6hT4GHMl",
+       "apple": "https://music.apple.com/us/album/the-hands-that-stay-reprise/6828673284?i=6828673301"
+      }
+     ]
+    },
+    {
+     "path": "velocity-of-the-saved",
+     "band": "iron-pulse",
+     "n": 19,
+     "title": "Velocity Of The Saved",
+     "released": "2026-07-17",
+     "story": "Velocity of the Saved is the sound of a man who learned to stay: and then chose to burn. Across sixteen tracks, Elias Vale strikes the match against everything he built, not out of destruction but out of a hunger that stillness could never answer. From the first snare crack of “The Match and the Stillness” through the church bells of “Burn and Be,” this album maps the most dangerous journey in the trilogy: the one where forward motion becomes identity, and the fire stops being a threat and starts being a name. He searched. He stayed. Now he burns. And the burning is not the enemy. The burning is what he’s always been.",
+     "story_fr": "",
+     "color": "#ECA05A",
+     "youtube": "https://www.youtube.com/playlist?list=PLa5oHoTy0PN8",
+     "spotify": "https://open.spotify.com/album/6YSBwPlpNIIP4lqCocLl7T",
+     "apple": "https://music.apple.com/us/album/velocity-of-the-saved/6790006183",
+     "clip": {
+      "n": 15,
+      "title": "Velocity of the Saved",
+      "length": 19.38
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "The Match and the Stillness",
+       "youtube": "2XGXlf9dzL0",
+       "spotify": "https://open.spotify.com/track/5pbGWaz8pXotrxzpj4QaSA",
+       "apple": "https://music.apple.com/us/album/the-match-and-the-stillness/6790006183?i=6790006184"
+      },
+      {
+       "n": 2,
+       "title": "The Day I Stopped Waiting",
+       "youtube": "eTKwjStKqxk",
+       "spotify": "https://open.spotify.com/track/6jrJq2f3BYmoPf9R5wWfhb",
+       "apple": "https://music.apple.com/us/album/the-day-i-stopped-waiting/6790006183?i=6790006185"
+      },
+      {
+       "n": 3,
+       "title": "Everything I Set Loose",
+       "youtube": "6MikdvkpF_4",
+       "spotify": "https://open.spotify.com/track/64YDqYKgDTbcJHVahxEt8A",
+       "apple": "https://music.apple.com/us/album/everything-i-set-loose/6790006183?i=6790006186"
+      },
+      {
+       "n": 4,
+       "title": "Open Road Open Wound",
+       "youtube": "dEZnjVeOgU4",
+       "spotify": "https://open.spotify.com/track/3FVUCVry7tz4OLeZNiAICe",
+       "apple": "https://music.apple.com/us/album/open-road-open-wound/6790006183?i=6790006187"
+      },
+      {
+       "n": 5,
+       "title": "Wide and Unmapped",
+       "youtube": "9h8f3Z9TKHI",
+       "spotify": "https://open.spotify.com/track/4BbfipsXlIVcLUjBb6xQK1",
+       "apple": "https://music.apple.com/us/album/wide-and-unmapped/6790006183?i=6790006188"
+      },
+      {
+       "n": 6,
+       "title": "Forward Like a Wound",
+       "youtube": "XIUNjhQ-I8I",
+       "spotify": "https://open.spotify.com/track/1kQrlX9GuyzekuE0HZcBQ8",
+       "apple": "https://music.apple.com/us/album/forward-like-a-wound/6790006183?i=6790006189"
+      },
+      {
+       "n": 7,
+       "title": "Burning Through the Names",
+       "youtube": "Ks4OsjVmI6Y",
+       "spotify": "https://open.spotify.com/track/6pYHXsGny0f8gtMb6MIy7X",
+       "apple": "https://music.apple.com/us/album/burning-through-the-names/6790006183?i=6790006190"
+      },
+      {
+       "n": 8,
+       "title": "The Shape of Forward",
+       "youtube": "KsOz8pBpL1A",
+       "spotify": "https://open.spotify.com/track/0xpaKKeKWQlVpmScLI6yhr",
+       "apple": "https://music.apple.com/us/album/the-shape-of-forward/6790006183?i=6790006191"
+      },
+      {
+       "n": 9,
+       "title": "The Weight of Speed",
+       "youtube": "qHvClyIlBU8",
+       "spotify": "https://open.spotify.com/track/4r5EKM1xvSUI3mGlxDd9sf",
+       "apple": "https://music.apple.com/us/album/the-weight-of-speed/6790006183?i=6790006192"
+      },
+      {
+       "n": 10,
+       "title": "Smoke Behind My Eyes",
+       "youtube": "OVZJoO_gQfI",
+       "spotify": "https://open.spotify.com/track/2SEv4b1jlHx58L9gS6euWq",
+       "apple": "https://music.apple.com/us/album/smoke-behind-my-eyes/6790006183?i=6790006193"
+      },
+      {
+       "n": 11,
+       "title": "What Fire Costs",
+       "youtube": "VcuvfbrLRR4",
+       "spotify": "https://open.spotify.com/track/1Maco5U1IYOnekVTXx53tw",
+       "apple": "https://music.apple.com/us/album/what-fire-costs/6790006183?i=6790006194"
+      },
+      {
+       "n": 12,
+       "title": "Kindled and Unbound",
+       "youtube": "DrbE4DZklTk",
+       "spotify": "https://open.spotify.com/track/4fqZJoLkFct7WYkaZRvr4E",
+       "apple": "https://music.apple.com/us/album/kindled-and-unbound/6790006183?i=6790006435"
+      },
+      {
+       "n": 13,
+       "title": "A Fire That Knows My Name",
+       "youtube": "d2HAj4FgPJQ",
+       "spotify": "https://open.spotify.com/track/3l1N5AKHmL6v62X9Ufofrg",
+       "apple": "https://music.apple.com/us/album/a-fire-that-knows-my-name/6790006183?i=6790006436"
+      },
+      {
+       "n": 14,
+       "title": "The Burning Meridian",
+       "youtube": "6RTsTnaKutU",
+       "spotify": "https://open.spotify.com/track/3t1gDhl5FNIUpqCNLxB3qB",
+       "apple": "https://music.apple.com/us/album/the-burning-meridian/6790006183?i=6790006437"
+      },
+      {
+       "n": 15,
+       "title": "Velocity of the Saved",
+       "youtube": "oauLvG0E-FA",
+       "spotify": "https://open.spotify.com/track/5iiMovrC1dl0QMWVnT10Ay",
+       "apple": "https://music.apple.com/us/album/velocity-of-the-saved/6790006183?i=6790006438"
+      },
+      {
+       "n": 16,
+       "title": "Burn and Be",
+       "youtube": "q9nQqM_R1t4",
+       "spotify": "https://open.spotify.com/track/1mrs1O7m9ay3vLf55GVimM",
+       "apple": "https://music.apple.com/us/album/burn-and-be/6790006183?i=6790006439"
+      }
+     ]
+    },
+    {
+     "path": "the-slow-inheritance",
+     "band": "iron-pulse",
+     "n": 20,
+     "title": "The Slow Inheritance",
+     "released": "2026-07-08",
+     "story": "The Slow Inheritance is an 18-track concept album about loss and the long work of carrying what remains. Across four tiers (The Naming, The Inventory, The Carrying, The Continuing), Iron Pulse traces the full arc from the hour before the call to the first anniversary and beyond.\n\nElias Vale and Ari Solenne share lead vocals throughout, two voices grieving the same person from parallel angles. The songs live in specific places: the kitchen, the chair that stays empty, the voicemail saved, the garden planted in a name, moments anyone who has lost someone will recognize.\n\nNot a grief album in the conventional sense. An album about continuation, about how the ones we lose don’t leave so much as change addresses, and how the carrying becomes who you are. The slow inheritance is slow because it never finishes. An album for anyone still walking.",
+     "story_fr": "",
+     "color": "#D5A151",
+     "youtube": "https://www.youtube.com/playlist?list=PLA-4x2yAFFUg",
+     "spotify": "https://open.spotify.com/album/0sMOi5tDA2LKGRJiFDjqW6",
+     "apple": "https://music.apple.com/us/album/the-slow-inheritance/6786215404",
+     "clip": {
+      "n": 12,
+      "title": "Through You I Am Still",
+      "length": 23.33
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "The Hour Before The Call",
+       "youtube": "tTwymNVa4B8",
+       "spotify": "https://open.spotify.com/track/7LZnc1ps1dMuxYhoiOu20z",
+       "apple": "https://music.apple.com/us/album/the-hour-before-the-call/6786215404?i=6786215405"
+      },
+      {
+       "n": 2,
+       "title": "Late In Every Way",
+       "youtube": "YVEDLKXAg_Y",
+       "spotify": "https://open.spotify.com/track/5o3NT0Ez8rbsHtqENSb6vL",
+       "apple": "https://music.apple.com/us/album/late-in-every-way/6786215404?i=6786215406"
+      },
+      {
+       "n": 3,
+       "title": "Everything That Kept Going",
+       "youtube": "1XQI_tRiHe8",
+       "spotify": "https://open.spotify.com/track/2DnqLra8mdBkZECEV6IXSC",
+       "apple": "https://music.apple.com/us/album/everything-that-kept-going/6786215404?i=6786215407"
+      },
+      {
+       "n": 4,
+       "title": "Useless Hands",
+       "youtube": "-xR9YD2lqI4",
+       "spotify": "https://open.spotify.com/track/0Ax2AdQfQno2mFM0rSOJk4",
+       "apple": "https://music.apple.com/us/album/useless-hands/6786215404?i=6786215408"
+      },
+      {
+       "n": 5,
+       "title": "Morning Without Permission",
+       "youtube": "4rhoZMrE3dM",
+       "spotify": "https://open.spotify.com/track/2obmIeQ4L7Ln3W74U2rjIS",
+       "apple": "https://music.apple.com/us/album/morning-without-permission/6786215404?i=6786215409"
+      },
+      {
+       "n": 6,
+       "title": "The Last Thing I Said",
+       "youtube": "2jjk8sJ8_X0",
+       "spotify": "https://open.spotify.com/track/7c3K50Rl5OdMj2Yd5OQwfc",
+       "apple": "https://music.apple.com/us/album/the-last-thing-i-said/6786215404?i=6786215410"
+      },
+      {
+       "n": 7,
+       "title": "Coats In The Closet",
+       "youtube": "DnSGHt2Ypek",
+       "spotify": "https://open.spotify.com/track/12BmcTkNQZbbN1lm2PXkQq",
+       "apple": "https://music.apple.com/us/album/coats-in-the-closet/6786215404?i=6786215411"
+      },
+      {
+       "n": 8,
+       "title": "I Keep Your Voicemail",
+       "youtube": "IT8dc8_c4V0",
+       "spotify": "https://open.spotify.com/track/3lgoSh0XIjhHVhBjNn9iqF",
+       "apple": "https://music.apple.com/us/album/i-kept-your-voicemail/6786215404?i=6786215412"
+      },
+      {
+       "n": 9,
+       "title": "What I Should Have Asked",
+       "youtube": "5c0rAcogHtc",
+       "spotify": "https://open.spotify.com/track/03oyLEKQV5LR7KcTC5VxDA",
+       "apple": "https://music.apple.com/us/album/what-i-should-have-asked/6786215404?i=6786215413"
+      },
+      {
+       "n": 10,
+       "title": "Different Rooms",
+       "youtube": "_QsWiKd2zX4",
+       "spotify": "https://open.spotify.com/track/08fEfBWf1vfZbmE0OK4Sxb",
+       "apple": "https://music.apple.com/us/album/different-rooms/6786215404?i=6786215414"
+      },
+      {
+       "n": 11,
+       "title": "The Weight Trained",
+       "youtube": "8UwS5yuHa4M",
+       "spotify": "https://open.spotify.com/track/2DOu6Z2zwgAWRRQVSo6K4K",
+       "apple": "https://music.apple.com/us/album/the-weight-trained/6786215404?i=6786215415"
+      },
+      {
+       "n": 12,
+       "title": "Through You I Am Still",
+       "youtube": "hwp6-5KBK4w",
+       "spotify": "https://open.spotify.com/track/7vn5lLGOmvpofkidprcPf5",
+       "apple": "https://music.apple.com/us/album/through-you-i-am-still/6786215404?i=6786215416"
+      },
+      {
+       "n": 13,
+       "title": "Anniversary Light",
+       "youtube": "O9JO6ET45gQ",
+       "spotify": "https://open.spotify.com/track/2158OUaxXecOkZjuwSNA3Z",
+       "apple": "https://music.apple.com/us/album/anniversary-light/6786215404?i=6786215417"
+      },
+      {
+       "n": 14,
+       "title": "What You Made of Me",
+       "youtube": "FxVU4mTpE0Q",
+       "spotify": "https://open.spotify.com/track/5Lv71l13RoxORdM3lpoJuU",
+       "apple": "https://music.apple.com/us/album/what-you-made-of-me/6786215404?i=6786215418"
+      },
+      {
+       "n": 15,
+       "title": "Soft Inheritance",
+       "youtube": "H1IiRktyoAI",
+       "spotify": "https://open.spotify.com/track/19Ws0Q3MCZY1vjkfwuXRg8",
+       "apple": "https://music.apple.com/us/album/soft-inheritance/6786215404?i=6786215419"
+      },
+      {
+       "n": 16,
+       "title": "What We Choose",
+       "youtube": "uPSGjhx3_UE",
+       "spotify": "https://open.spotify.com/track/6SQgx2SRdF1UvSSiFR2NSG",
+       "apple": "https://music.apple.com/us/album/what-we-choose/6786215404?i=6786215420"
+      },
+      {
+       "n": 17,
+       "title": "Carry On Both Names",
+       "youtube": "VI2Hk8lcmMo",
+       "spotify": "https://open.spotify.com/track/2ZRKYHS3gy4i4QdouMs6EU",
+       "apple": "https://music.apple.com/us/album/carry-on-both-names/6786215404?i=6786215421"
+      },
+      {
+       "n": 18,
+       "title": "What We Choose (Reprise)",
+       "youtube": "o82gPQSQVhs",
+       "spotify": "https://open.spotify.com/track/3fudZYa3eXXnAB5rXhJMr5",
+       "apple": "https://music.apple.com/us/album/what-we-choose-reprise/6786215404?i=6786215422"
+      }
+     ]
+    },
+    {
+     "path": "the-last-light-standing",
+     "band": "iron-pulse",
+     "n": 21,
+     "title": "The Last Light Standing",
+     "released": "2026-11-04",
+     "story": "The Last Light Standing is the story of a city that refuses to go dark. Across sixteen tracks, a man and a woman stand on its walls as the world outside goes gray, keeping ten thousand lamps burning against the night. From the defiant opening of \"City Of Ten Thousand Lamps,\" through the arguments over whether to hold the wall or take the roads out, to the moment the walls come down in ash and architecture, the album asks what is worth defending once the stones are gone. The answer walks out with the survivors in \"Out Into the Dark\": the light was never the city. It was the people carrying it.",
+     "story_fr": "",
+     "color": "#C9944D",
+     "youtube": "https://www.youtube.com/playlist?list=PLSqsRFE8_-_E",
+     "spotify": "https://open.spotify.com/album/2kcF5e1yP7NMIBYQjgPrGn",
+     "apple": "https://music.apple.com/us/album/the-last-light-standing/6828695061",
+     "clip": {
+      "n": 15,
+      "title": "The Last Light Standing",
+      "length": 26.35
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "City Of Ten Thousand Lamps",
+       "youtube": "yaPRhkfn7nA",
+       "spotify": "https://open.spotify.com/track/3Q9B2Q4MMKYAjPtPYA8Exk",
+       "apple": "https://music.apple.com/us/album/city-of-ten-thousand-lamps/6828695061?i=6828695062"
+      },
+      {
+       "n": 2,
+       "title": "The First To Know",
+       "youtube": "y6HLFIcG3fo",
+       "spotify": "https://open.spotify.com/track/1eOKvGiK6xB7qbbbubYlxa",
+       "apple": "https://music.apple.com/us/album/the-first-to-know/6828695061?i=6828695063"
+      },
+      {
+       "n": 3,
+       "title": "This City Doesn't Die",
+       "youtube": "hUNPq5keJT4",
+       "spotify": "https://open.spotify.com/track/58TKUzsdUm0d8qFMNLUIJa",
+       "apple": "https://music.apple.com/us/album/this-city-doesnt-die/6828695061?i=6828695064"
+      },
+      {
+       "n": 4,
+       "title": "Two Ways to Hold a Wall",
+       "youtube": "9ko2oGu2JgA",
+       "spotify": "https://open.spotify.com/track/2kF8bzx75BYNPHnZHUn6F7",
+       "apple": "https://music.apple.com/us/album/two-ways-to-hold-a-wall/6828695061?i=6828695065"
+      },
+      {
+       "n": 5,
+       "title": "Draw the Line",
+       "youtube": "fylGbDhc9tc",
+       "spotify": "https://open.spotify.com/track/3RW0WHzZ7DcWhsRJtReHhM",
+       "apple": "https://music.apple.com/us/album/draw-the-line/6828695061?i=6828695066"
+      },
+      {
+       "n": 6,
+       "title": "The Underneath",
+       "youtube": "ACWRDggHDGI",
+       "spotify": "https://open.spotify.com/track/3v55kPuuzGaTe3AybAv7Mj",
+       "apple": "https://music.apple.com/us/album/the-underneath/6828695061?i=6828695067"
+      },
+      {
+       "n": 7,
+       "title": "The Roads Out",
+       "youtube": "8B0i0bHrXng",
+       "spotify": "https://open.spotify.com/track/34ttJvq6lz6GZzDRoc7Fki",
+       "apple": "https://music.apple.com/us/album/the-roads-out/6828695061?i=6828695068"
+      },
+      {
+       "n": 8,
+       "title": "Still Mine",
+       "youtube": "NuVtISGPKdo",
+       "spotify": "https://open.spotify.com/track/4DMDr2IVm2iIZUEB5UY6tM",
+       "apple": "https://music.apple.com/us/album/still-mine/6828695061?i=6828695069"
+      },
+      {
+       "n": 9,
+       "title": "Sundown on the Walls",
+       "youtube": "QsAcDMxqvxA",
+       "spotify": "https://open.spotify.com/track/3I92aT1xdlR9PJuypqVxan",
+       "apple": "https://music.apple.com/us/album/sundown-on-the-walls/6828695061?i=6828695070"
+      },
+      {
+       "n": 10,
+       "title": "Come With Me",
+       "youtube": "uGS7CPA8qXc",
+       "spotify": "https://open.spotify.com/track/3D8x9F2mHcpLHGazfavHju",
+       "apple": "https://music.apple.com/us/album/come-with-me/6828695061?i=6828695071"
+      },
+      {
+       "n": 11,
+       "title": "I Am These Walls",
+       "youtube": "g9LbIrtmx4Q",
+       "spotify": "https://open.spotify.com/track/4xNOx8fNiDP7y8TEn2e0lj",
+       "apple": "https://music.apple.com/us/album/i-am-these-walls/6828695061?i=6828695072"
+      },
+      {
+       "n": 12,
+       "title": "Two Roads at the Gate",
+       "youtube": "hLpScRXjS3Y",
+       "spotify": "https://open.spotify.com/track/5wz65QGolspumwJJPxXj99",
+       "apple": "https://music.apple.com/us/album/two-roads-at-the-gate/6828695061?i=6828695073"
+      },
+      {
+       "n": 13,
+       "title": "When the Walls Come Down",
+       "youtube": "4FVb2GznC5s",
+       "spotify": "https://open.spotify.com/track/5Twh0sBVoGJlz0B3FhSJ1Y",
+       "apple": "https://music.apple.com/us/album/when-the-walls-come-down/6828695061?i=6828695074"
+      },
+      {
+       "n": 14,
+       "title": "Ash and Architecture",
+       "youtube": "b4D-32PL4Hw",
+       "spotify": "https://open.spotify.com/track/0UG1KdJkjgjoBJUdv0cZk5",
+       "apple": "https://music.apple.com/us/album/ash-and-architecture/6828695061?i=6828695075"
+      },
+      {
+       "n": 15,
+       "title": "The Last Light Standing",
+       "youtube": "MF0VWMtQ7O0",
+       "spotify": "https://open.spotify.com/track/23qSgOBEcgBbGySbze5uye",
+       "apple": "https://music.apple.com/us/album/the-last-light-standing/6828695061?i=6828695076"
+      },
+      {
+       "n": 16,
+       "title": "Out Into the Dark",
+       "youtube": "2XpFtLYxSvA",
+       "spotify": "https://open.spotify.com/track/5BJMuvIlgmTCBjZqT96AIb",
+       "apple": "https://music.apple.com/us/album/out-into-the-dark/6828695061?i=6828695077"
+      }
+     ]
+    },
+    {
+     "path": "the-weight-we-chose",
+     "band": "iron-pulse",
+     "n": 22,
+     "title": "The Weight We Chose",
+     "released": "",
+     "story": "",
+     "story_fr": "",
+     "color": "#D48B6C",
+     "youtube": "https://www.youtube.com/playlist?list=PLBck8IMdhVv8",
+     "spotify": "",
+     "apple": "",
+     "clip": {
+      "n": 16,
+      "title": "The Weight We Chose",
+      "length": 26.81
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Both Hands Full",
+       "youtube": "UumFMOiq2ts",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 2,
+       "title": "Faster Than the Fall",
+       "youtube": "x89cEOIMiyE",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 3,
+       "title": "Break Ground",
+       "youtube": "d3oS3Vepo4c",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 4,
+       "title": "Nothing Left to Guard",
+       "youtube": "mml6UC9l9fU",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 5,
+       "title": "The Room I Never Left",
+       "youtube": "Tjhj_q8hqJs",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 6,
+       "title": "Paid in Distance",
+       "youtube": "U81HEdTwGms",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 7,
+       "title": "The First Fault",
+       "youtube": "qPoFZgsf7iI",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 8,
+       "title": "Two Kinds of Faith",
+       "youtube": "VbgHwnZnFGY",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 9,
+       "title": "We Ride Anyway",
+       "youtube": "iSSP32zHStM",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 10,
+       "title": "Outrun the Silence",
+       "youtube": "V_ciP0j0q5g",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 11,
+       "title": "Bury Me Standing",
+       "youtube": "bEzRHxUhjg0",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 12,
+       "title": "What Still Holds",
+       "youtube": "vbO8KZ3xhF0",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 13,
+       "title": "Set It Down a While",
+       "youtube": "G9HE-8EnW4M",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 14,
+       "title": "The Far Side of the Fire",
+       "youtube": "Cx7vE6f4qlg",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 15,
+       "title": "The Marks We Leave",
+       "youtube": "xpI2GhStC8s",
+       "spotify": "",
+       "apple": ""
+      },
+      {
+       "n": 16,
+       "title": "The Weight We Chose",
+       "youtube": "Tdr6irsAX-I",
+       "spotify": "",
+       "apple": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "path": "other-life",
+   "name": "Other Life",
+   "genre": "French hard rock",
+   "language": "En français",
+   "links": {
+    "Spotify": "https://open.spotify.com/artist/7tHmdqxhSXaZn9oV0qTzcF",
+    "Apple Music": "https://music.apple.com/us/artist/other-life/1861218818",
+    "YouTube": "https://www.youtube.com/@OtherLifeRock"
+   },
+   "albums": [
+    {
+     "path": "les-miracles-sauvages",
+     "band": "other-life",
+     "n": 1,
+     "title": "Les Miracles Sauvages",
+     "released": "2025-12-22",
+     "story": "Les Miracles Sauvages is a collision of fire and asphalt: fourteen tracks that begin in tension, descend into fracture, and rise back up with scars still visible. The record moves through hidden cries, inner voids, shattered reflections, and the shadows that refuse to leave, never softening the truth of what it means to feel too much. It is an album about endurance, about standing inside the storm instead of running from it, about finding heat in the coldest streets. By the final note, nothing is neatly healed, but something has hardened, sharpened, and chosen to remain standing.",
+     "story_fr": "Les Miracles Sauvages, c'est la collision du feu et de l'asphalte : quatorze titres qui naissent dans la tension, descendent dans la fracture et remontent avec les cicatrices encore visibles. Le disque traverse les cris cachés, les gouffres intérieurs, les reflets brisés et les ombres qui refusent de partir, sans jamais adoucir ce que c'est que de trop ressentir. C'est un album sur l'endurance : tenir debout dans la tempête au lieu de la fuir, trouver de la chaleur dans les rues les plus froides. À la dernière note, rien n'est vraiment guéri, mais quelque chose s'est durci, aiguisé, et a choisi de rester debout.",
+     "color": "#50ADD4",
+     "youtube": "https://www.youtube.com/playlist?list=PLRZy2N9ctP9g",
+     "spotify": "",
+     "apple": "https://music.apple.com/us/album/les-miracles-sauvages/1861239352",
+     "clip": {
+      "n": 6,
+      "title": "Les Miracles Sauvages",
+      "length": 22.71
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Noir Jusqu’à l’Aube",
+       "youtube": "YD9C6J0q20A",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/noir-jusqu%C3%A0-laube/1861239352?i=1861239353"
+      },
+      {
+       "n": 2,
+       "title": "Le Cri Caché",
+       "youtube": "EqD0UDlCZjY",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/le-cri-cach%C3%A9/1861239352?i=1861239355"
+      },
+      {
+       "n": 3,
+       "title": "Mirages En Feu",
+       "youtube": "1ax-fHc_NaM",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/mirages-en-feu/1861239352?i=1861239356"
+      },
+      {
+       "n": 4,
+       "title": "Corps En Sursis",
+       "youtube": "diFA27GZFxs",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/corps-en-sursie/1861239352?i=1861239357"
+      },
+      {
+       "n": 5,
+       "title": "Jours De Foudre",
+       "youtube": "_Uzwc4Be0rg",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/jours-de-foudre/1861239352?i=1861239358"
+      },
+      {
+       "n": 6,
+       "title": "Les Miracles Sauvages",
+       "youtube": "InGrKTU242M",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/les-miracles-sauvages/1861239352?i=1861239359"
+      },
+      {
+       "n": 7,
+       "title": "Rien Ne Meurt Jamais",
+       "youtube": "ymIPiajmK0s",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/rien-ne-meurt-jamais/1861239352?i=1861239360"
+      },
+      {
+       "n": 8,
+       "title": "Sang Contre Sang",
+       "youtube": "uQqpxk0GQf0",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/sang-contre-sang/1861239352?i=1861239361"
+      },
+      {
+       "n": 9,
+       "title": "La Faille Invisible",
+       "youtube": "2iobujFTIUQ",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/la-faille-invisible/1861239352?i=1861239362"
+      },
+      {
+       "n": 10,
+       "title": "L’Ombre Qui Reste",
+       "youtube": "7nRU4vgvEpA",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/lombre-qui-reste/1861239352?i=1861239363"
+      },
+      {
+       "n": 11,
+       "title": "Gouffre Intérieur",
+       "youtube": "xYU_LZbjhxg",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/gouffre-int%C3%A9rieur/1861239352?i=1861239364"
+      },
+      {
+       "n": 12,
+       "title": "Éclats de Toi",
+       "youtube": "IwQFS-Sg03A",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/%C3%A9clats-de-toi/1861239352?i=1861239365"
+      },
+      {
+       "n": 13,
+       "title": "L’Âme Défigurée",
+       "youtube": "K9JbvnAKbC4",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/l%C3%A2me-d%C3%A9figur%C3%A9e/1861239352?i=1861239366"
+      },
+      {
+       "n": 14,
+       "title": "Avant Le Fracas",
+       "youtube": "Fef9Lr-mstQ",
+       "spotify": "",
+       "apple": "https://music.apple.com/us/album/avant-le-fracas/1861239352?i=1861239367"
+      }
+     ]
+    },
+    {
+     "path": "sans-retour",
+     "band": "other-life",
+     "n": 2,
+     "title": "Sans Retour",
+     "released": "2025-12-30",
+     "story": "Sans Retour is the sound of a line crossed and a life that refuses to turn back. Across rain-soaked streets, fractured promises, and voices that finally meet in truth, the record moves from tension and isolation toward clarity and hard-earned light. It explores what breaks, what burns, and what remains when illusions fall away. By the final track, the chaos has settled into something quieter but stronger: not untouched, but transformed, carrying forward the instant that still matters.",
+     "story_fr": "Sans Retour, c'est le bruit d'une ligne franchie et d'une vie qui refuse de faire demi-tour. Entre rues trempées de pluie, promesses fendues et voix qui finissent par se rejoindre dans la vérité, le disque avance de la tension et de l'isolement vers la clarté et une lumière durement gagnée. Il raconte ce qui casse, ce qui brûle, et ce qui reste quand les illusions tombent. Au dernier titre, le chaos s'est posé en quelque chose de plus calme et de plus fort : pas intact, mais transformé, emportant l'instant qui compte encore.",
+     "color": "#BFA791",
+     "youtube": "https://www.youtube.com/playlist?list=PLQEQroadsPIs",
+     "spotify": "https://open.spotify.com/album/3IUzLk5wxAxABKQS9mmKEG",
+     "apple": "https://music.apple.com/us/album/sans-retour/1861239960",
+     "clip": {
+      "n": 13,
+      "title": "Sans Retour",
+      "length": 21.75
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Ligne Rouge",
+       "youtube": "6yUpliDahq8",
+       "spotify": "https://open.spotify.com/track/6j3ezlzNYECgs9rBn9lLzE",
+       "apple": "https://music.apple.com/us/album/ligne-rouge/1861239960?i=1861239961"
+      },
+      {
+       "n": 2,
+       "title": "Courants Sauvages",
+       "youtube": "4H6DwgJJm_o",
+       "spotify": "https://open.spotify.com/track/0IRina00AwnTssHEqEfXMi",
+       "apple": "https://music.apple.com/us/album/courants-sauvages/1861239960?i=1861239962"
+      },
+      {
+       "n": 3,
+       "title": "Plus Loin Que La Nuit",
+       "youtube": "rAHI1p-SK0w",
+       "spotify": "https://open.spotify.com/track/08lxwIaYACalPL2ukmvwDa",
+       "apple": "https://music.apple.com/us/album/plus-loin-que-la-nuit/1861239960?i=1861239963"
+      },
+      {
+       "n": 4,
+       "title": "Vertige Contrôlé",
+       "youtube": "06anQOY7_jA",
+       "spotify": "https://open.spotify.com/track/7ArgrqJOQx9kV7jft4J37j",
+       "apple": "https://music.apple.com/us/album/vertige-contr%C3%B4l%C3%A9/1861239960?i=1861239964"
+      },
+      {
+       "n": 5,
+       "title": "Sans Respiration",
+       "youtube": "Kcbqje8DKqg",
+       "spotify": "https://open.spotify.com/track/145lREv886VM6eQp9b4Gvc",
+       "apple": "https://music.apple.com/us/album/sans-respiration/1861239960?i=1861239965"
+      },
+      {
+       "n": 6,
+       "title": "Brûle Encore",
+       "youtube": "U6WEHb0dNUY",
+       "spotify": "https://open.spotify.com/track/6gAv4FcSCeGFDaehMlf8K9",
+       "apple": "https://music.apple.com/us/album/br%C3%BBle-encore/1861239960?i=1861239966"
+      },
+      {
+       "n": 7,
+       "title": "Cœur Hors Ligne",
+       "youtube": "SSS3DtPyZzo",
+       "spotify": "https://open.spotify.com/track/3eAWPDflDNJ98iuDeoKfmk",
+       "apple": "https://music.apple.com/us/album/c%C5%93ur-hors-ligne/1861239960?i=1861239967"
+      },
+      {
+       "n": 8,
+       "title": "Les Angles Perdus",
+       "youtube": "5Fmu2zp6MpY",
+       "spotify": "https://open.spotify.com/track/5huUEzdp2PyaIaNyuA6t8j",
+       "apple": "https://music.apple.com/us/album/les-angles-perdus/1861239960?i=1861239968"
+      },
+      {
+       "n": 9,
+       "title": "Comme Une Promesse",
+       "youtube": "eaKtonM5i6I",
+       "spotify": "https://open.spotify.com/track/0Nc12QSHPWDlbRBIXP4aYq",
+       "apple": "https://music.apple.com/us/album/comme-une-promesse/1861239960?i=1861239969"
+      },
+      {
+       "n": 10,
+       "title": "Chute Libre",
+       "youtube": "-i08x_uvguw",
+       "spotify": "https://open.spotify.com/track/70eBDoMLPHkiysc4TfwinB",
+       "apple": "https://music.apple.com/us/album/chute-libre/1861239960?i=1861239970"
+      },
+      {
+       "n": 11,
+       "title": "À Deux Voix",
+       "youtube": "51PrfN0zPLw",
+       "spotify": "https://open.spotify.com/track/5jNvvbDA6wxxEKj5ZXiRpC",
+       "apple": "https://music.apple.com/us/album/%C3%A0-deux-voix/1861239960?i=1861239971"
+      },
+      {
+       "n": 12,
+       "title": "Tout Ce Qui S’Arrête",
+       "youtube": "zQzQvyZUbeE",
+       "spotify": "https://open.spotify.com/track/44wmdCbdYu7SnDhv4CqRq1",
+       "apple": "https://music.apple.com/us/album/tout-ce-qui-sarr%C3%AAte/1861239960?i=1861239972"
+      },
+      {
+       "n": 13,
+       "title": "Sans Retour",
+       "youtube": "L135r_8Or6w",
+       "spotify": "https://open.spotify.com/track/51aLLp8GnhnqwpLWXKQ403",
+       "apple": "https://music.apple.com/us/album/sans-retour/1861239960?i=1861239973"
+      },
+      {
+       "n": 14,
+       "title": "Lumière Sur Les Ruines",
+       "youtube": "gXfSJYte2Gg",
+       "spotify": "https://open.spotify.com/track/2kQBfQVvkeHoZsKxmcosWe",
+       "apple": "https://music.apple.com/us/album/lumi%C3%A8re-sur-les-ruines/1861239960?i=1861239974"
+      },
+      {
+       "n": 15,
+       "title": "L'instant Qui Reste",
+       "youtube": "Kn5rn0Ao0jc",
+       "spotify": "https://open.spotify.com/track/17AP0ImiWrYJPHjKIs2Cib",
+       "apple": "https://music.apple.com/us/album/linstant-qui-reste/1861239960?i=1861239975"
+      }
+     ]
+    },
+    {
+     "path": "sous-la-peau-du-monde",
+     "band": "other-life",
+     "n": 3,
+     "title": "Sous La Peau Du Monde",
+     "released": "2026-02-17",
+     "story": "Sous La Peau Du Monde begins with polished surfaces and practiced smiles, then spends the rest of the record peeling them away, layer by layer, room by room, scar by scar. It's an album about what happens when you stop protecting yourself from your own life: the erosion of promises no one kept, the wars fought in silence between people who share a bed, the strange grace of finding something still standing in the wreckage. By the time the final piano note fades, the answer isn't a revelation but a recognition: what you find beneath the skin of the world is what you brought with you. Two voices, one French, one journey through fire and back.",
+     "story_fr": "Sous La Peau Du Monde commence par des surfaces polies et des sourires appris, puis passe le reste du disque à les arracher, couche après couche, pièce après pièce, cicatrice après cicatrice. C'est un album sur ce qui arrive quand on cesse de se protéger de sa propre vie : l'usure des promesses que personne n'a tenues, les guerres silencieuses entre deux personnes qui partagent un lit, l'étrange grâce de trouver quelque chose encore debout dans les décombres. Quand la dernière note de piano s'éteint, la réponse n'est pas une révélation mais une reconnaissance : ce qu'on trouve sous la peau du monde, c'est ce qu'on y a apporté.",
+     "color": "#DE8D54",
+     "youtube": "https://www.youtube.com/playlist?list=PLeQtzzrn-xM8",
+     "spotify": "https://open.spotify.com/album/2iurS6LMJoGgDnbxqRge2j",
+     "apple": "https://music.apple.com/us/album/sous-la-peau-du-monde/1877596779",
+     "clip": {
+      "n": 16,
+      "title": "Sous la peau du monde",
+      "length": 24.51
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Le vernis des heures",
+       "youtube": "ta-UmK60VdE",
+       "spotify": "https://open.spotify.com/track/4nbRZWLvrcauSgXae0gLaf",
+       "apple": "https://music.apple.com/us/album/le-vernis-des-heures/1877596779?i=1877596780"
+      },
+      {
+       "n": 2,
+       "title": "Les visages qu'on porte",
+       "youtube": "VIzQpy9PfjA",
+       "spotify": "https://open.spotify.com/track/7Lnu9kNrxMsZHygjYfpGjA",
+       "apple": "https://music.apple.com/us/album/les-visages-quon-porte/1877596779?i=1877596783"
+      },
+      {
+       "n": 3,
+       "title": "Lignes de faille",
+       "youtube": "TMsv73Kt_HA",
+       "spotify": "https://open.spotify.com/track/1FRlrBbNFpupP8J7ks7SUf",
+       "apple": "https://music.apple.com/us/album/lignes-de-faille/1877596779?i=1877596784"
+      },
+      {
+       "n": 4,
+       "title": "Les mots sous la langue",
+       "youtube": "Xn4m_NaG5i8",
+       "spotify": "https://open.spotify.com/track/18UdfwHFuPGYmorhPJJZnm",
+       "apple": "https://music.apple.com/us/album/les-mots-sous-la-langue/1877596779?i=1877596785"
+      },
+      {
+       "n": 5,
+       "title": "L'usure des promesses",
+       "youtube": "9kDt2Z_D5oE",
+       "spotify": "https://open.spotify.com/track/18DBx1ezbLbJuaRvTNNhgJ",
+       "apple": "https://music.apple.com/us/album/lusure-des-promesses/1877596779?i=1877596786"
+      },
+      {
+       "n": 6,
+       "title": "Les mains dans les cendres",
+       "youtube": "45VSzwE5VS4",
+       "spotify": "https://open.spotify.com/track/50E3CwkJO2nwmkrCOm9Nhs",
+       "apple": "https://music.apple.com/us/album/les-mains-dans-les-cendres/1877596779?i=1877596787"
+      },
+      {
+       "n": 7,
+       "title": "Contre le cours des choses",
+       "youtube": "hmdFmmhqhkw",
+       "spotify": "https://open.spotify.com/track/4FpqgYDNwjnb99sLtcstGk",
+       "apple": "https://music.apple.com/us/album/contre-le-cours-des-choses/1877596779?i=1877596788"
+      },
+      {
+       "n": 8,
+       "title": "À même la peau",
+       "youtube": "uRraYVXAj9M",
+       "spotify": "https://open.spotify.com/track/3cFpsfphtn0L6znCkVM8la",
+       "apple": "https://music.apple.com/us/album/%C3%A0-m%C3%AAme-la-peau/1877596779?i=1877596789"
+      },
+      {
+       "n": 9,
+       "title": "La brûlure du réel",
+       "youtube": "Qin9GcgkA4w",
+       "spotify": "https://open.spotify.com/track/0OBDz9Grupz2i7SKUhPbb7",
+       "apple": "https://music.apple.com/us/album/la-br%C3%BBlure-du-r%C3%A9el/1877596779?i=1877596792"
+      },
+      {
+       "n": 10,
+       "title": "Les guerres silencieuses",
+       "youtube": "IGn7m6bJ-wI",
+       "spotify": "https://open.spotify.com/track/2i4H3sNNJPfWp6Ef3456we",
+       "apple": "https://music.apple.com/us/album/les-guerres-silencieuses/1877596779?i=1877596793"
+      },
+      {
+       "n": 11,
+       "title": "Ce qui tient debout",
+       "youtube": "7Oe8w6MzZTU",
+       "spotify": "https://open.spotify.com/track/55VShVNt1MdpgqQnLnmX2V",
+       "apple": "https://music.apple.com/us/album/ce-qui-tient-debout/1877596779?i=1877596794"
+      },
+      {
+       "n": 12,
+       "title": "Cicatrices ouvertes",
+       "youtube": "yYm9xH25rDk",
+       "spotify": "https://open.spotify.com/track/3afpeGk06Z1ElKYkqh0hot",
+       "apple": "https://music.apple.com/us/album/cicatrices-ouvertes/1877596779?i=1877596795"
+      },
+      {
+       "n": 13,
+       "title": "Les terres qu'on garde",
+       "youtube": "Cw67eSqqSVk",
+       "spotify": "https://open.spotify.com/track/6j5UJ7gW2MjHlChmmaNpnf",
+       "apple": "https://music.apple.com/us/album/les-terres-quon-garde/1877596779?i=1877596796"
+      },
+      {
+       "n": 14,
+       "title": "Sous la lumière noire",
+       "youtube": "DBEM8SScpsw",
+       "spotify": "https://open.spotify.com/track/5b4wSSpi625mvWj5ntTybo",
+       "apple": "https://music.apple.com/us/album/sous-la-lumi%C3%A8re-noire/1877596779?i=1877596797"
+      },
+      {
+       "n": 15,
+       "title": "Debout dans les flammes",
+       "youtube": "q-wYRVkyiJ4",
+       "spotify": "https://open.spotify.com/track/5gepW4npDoLqcP0qqDfpk8",
+       "apple": "https://music.apple.com/us/album/debout-dans-les-flammes/1877596779?i=1877596798"
+      },
+      {
+       "n": 16,
+       "title": "Sous la peau du monde",
+       "youtube": "4m35WEYzjFM",
+       "spotify": "https://open.spotify.com/track/4bcwxAhnPJ7lMIq4AaqmNT",
+       "apple": "https://music.apple.com/us/album/sous-la-peau-du-monde/1877596779?i=1877596799"
+      },
+      {
+       "n": 17,
+       "title": "Les mots sous la langue (Version Orchestrale)",
+       "youtube": "b2mdhfSDfvs",
+       "spotify": "https://open.spotify.com/track/26S0DNx8ZQ9ER9uARphRST",
+       "apple": "https://music.apple.com/us/album/les-mots-sous-la-langue-version-orchestrale/1877596779?i=1877596800"
+      },
+      {
+       "n": 18,
+       "title": "Ce qui tient debout (Version Acoustique)",
+       "youtube": "IwHZfSiS6b4",
+       "spotify": "https://open.spotify.com/track/1MOCBfHItQw4CLjTW4G9KJ",
+       "apple": "https://music.apple.com/us/album/ce-qui-tient-debout-version-acoustique/1877596779?i=1877596801"
+      }
+     ]
+    },
+    {
+     "path": "a-ciel-ouvert",
+     "band": "other-life",
+     "n": 4,
+     "title": "À Ciel Ouvert",
+     "released": "2026-02-23",
+     "story": "À Ciel Ouvert begins where most stories end: after the war is over, when the silence is louder than anything that came before. A man who built his life around surviving learns the most terrifying thing he'll ever do: stay. He buries the version of himself that kept him alive, counts three seconds of happiness and tries for four, and discovers that coffee on a table can be more violent than any departure. This is an album about what it costs to stand in the open with no armor, no walls, and no guarantee, and to call that a life worth choosing.",
+     "story_fr": "À Ciel Ouvert commence là où la plupart des histoires finissent : après la guerre, quand le silence est plus fort que tout ce qui l'a précédé. Un homme qui a bâti sa vie autour de la survie apprend la chose la plus terrifiante qu'il fera jamais : rester. Il enterre la version de lui-même qui le gardait en vie, compte trois secondes de bonheur et tente la quatrième, et découvre qu'un café posé sur une table peut être plus violent que n'importe quel départ. C'est un album sur ce qu'il en coûte de se tenir à découvert, sans armure, sans murs et sans garantie, et d'appeler ça une vie qui vaut d'être choisie.",
+     "color": "#C9986D",
+     "youtube": "https://www.youtube.com/playlist?list=PLFLwieyH0TqM",
+     "spotify": "https://open.spotify.com/album/7f7J7NaCsoLvq1kVW5NUIL",
+     "apple": "https://music.apple.com/us/album/%C3%A0-ciel-ouvert/1878688222",
+     "clip": {
+      "n": 14,
+      "title": "À ciel ouvert",
+      "length": 22.65
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "Le silence après",
+       "youtube": "INDq92CAWZI",
+       "spotify": "https://open.spotify.com/track/68ztEE5fv42ZdDVxEIOefG",
+       "apple": "https://music.apple.com/us/album/le-silence-apr%C3%A8s/1878688222?i=1878688223"
+      },
+      {
+       "n": 2,
+       "title": "Terrain inconnu",
+       "youtube": "fizGwo73K90",
+       "spotify": "https://open.spotify.com/track/3L64GsWjpr0LW2bo6Vzw8a",
+       "apple": "https://music.apple.com/us/album/terrain-inconnu/1878688222?i=1878688224"
+      },
+      {
+       "n": 3,
+       "title": "Les mains qui tremblent",
+       "youtube": "IIEXljikfuQ",
+       "spotify": "https://open.spotify.com/track/1aioCzbDfdph9ZO2ZDbbZ5",
+       "apple": "https://music.apple.com/us/album/les-mains-qui-tremblent/1878688222?i=1878688225"
+      },
+      {
+       "n": 4,
+       "title": "Quelqu'un reste",
+       "youtube": "_xJgDnqx3Xc",
+       "spotify": "https://open.spotify.com/track/2krEiz29e5AUFVHptqL70w",
+       "apple": "https://music.apple.com/us/album/quelquun-reste/1878688222?i=1878688226"
+      },
+      {
+       "n": 5,
+       "title": "Apprendre à rester",
+       "youtube": "rgJagEon5HI",
+       "spotify": "https://open.spotify.com/track/1RY4Qmciw2biiWo7pYwLjQ",
+       "apple": "https://music.apple.com/us/album/apprendre-%C3%A0-rester/1878688222?i=1878688227"
+      },
+      {
+       "n": 6,
+       "title": "Le premier matin",
+       "youtube": "WZYY2piuY3c",
+       "spotify": "https://open.spotify.com/track/1NDXvpOqpfznwg2Tkmc5gI",
+       "apple": "https://music.apple.com/us/album/le-premier-matin/1878688222?i=1878688378"
+      },
+      {
+       "n": 7,
+       "title": "Ce que le corps sait",
+       "youtube": "bp4iWSay7_U",
+       "spotify": "https://open.spotify.com/track/0M4Ks2zK1VDC5fxIdRUUmw",
+       "apple": "https://music.apple.com/us/album/ce-que-le-corps-sait/1878688222?i=1878688379"
+      },
+      {
+       "n": 8,
+       "title": "La guerre est finie",
+       "youtube": "a5hbluFAkeg",
+       "spotify": "https://open.spotify.com/track/3NqMwerRWQRQLeYJUk8GHM",
+       "apple": "https://music.apple.com/us/album/la-guerre-est-finie/1878688222?i=1878688380"
+      },
+      {
+       "n": 9,
+       "title": "Vertige ordinaire",
+       "youtube": "sRSW0JPucUY",
+       "spotify": "https://open.spotify.com/track/1n6onCkAVJq3tB107DjTep",
+       "apple": "https://music.apple.com/us/album/vertige-ordinaire/1878688222?i=1878688381"
+      },
+      {
+       "n": 10,
+       "title": "Deuil de l'ombre",
+       "youtube": "5Bh8ejvWkGw",
+       "spotify": "https://open.spotify.com/track/29P4N1DmEAQGHzS8Qsqx3y",
+       "apple": "https://music.apple.com/us/album/deuil-de-lombre/1878688222?i=1878688382"
+      },
+      {
+       "n": 11,
+       "title": "Tomber sans tomber",
+       "youtube": "i94nBpCDJ1A",
+       "spotify": "https://open.spotify.com/track/5teJHslb2WyweSTW6lLa3j",
+       "apple": "https://music.apple.com/us/album/tomber-sans-tomber/1878688222?i=1878688384"
+      },
+      {
+       "n": 12,
+       "title": "Les yeux ouverts",
+       "youtube": "EL3oZPu8OuM",
+       "spotify": "https://open.spotify.com/track/1Z8qjhWkYIynYnexB4RPmQ",
+       "apple": "https://music.apple.com/us/album/les-yeux-ouverts/1878688222?i=1878688385"
+      },
+      {
+       "n": 13,
+       "title": "Le courage du matin",
+       "youtube": "mqxRMjDLMas",
+       "spotify": "https://open.spotify.com/track/1cVLl3wlPePunH92dhdBNH",
+       "apple": "https://music.apple.com/us/album/le-courage-du-matin/1878688222?i=1878688386"
+      },
+      {
+       "n": 14,
+       "title": "À ciel ouvert",
+       "youtube": "JKzKiiLLhpk",
+       "spotify": "https://open.spotify.com/track/3VWyOr4pD7zjmxRM5czGg3",
+       "apple": "https://music.apple.com/us/album/%C3%A0-ciel-ouvert/1878688222?i=1878688387"
+      },
+      {
+       "n": 15,
+       "title": "Quelqu'un reste (Orchestral)",
+       "youtube": "IkwfXkAsg8c",
+       "spotify": "https://open.spotify.com/track/5a2o9m9p3aRR4FqUCvqYvY",
+       "apple": "https://music.apple.com/us/album/quelquun-reste-version-orchestrale/1878688222?i=1878688388"
+      },
+      {
+       "n": 16,
+       "title": "Tomber sans tomber (Chamber Rock)",
+       "youtube": "VEjS8a8aAUY",
+       "spotify": "https://open.spotify.com/track/1IE8F6Idb9zH1f5gdVb3qj",
+       "apple": "https://music.apple.com/us/album/tomber-sans-tomber-chamber-rock/1878688222?i=1878688389"
+      }
+     ]
+    },
+    {
+     "path": "lorbite-des-heures",
+     "band": "other-life",
+     "n": 5,
+     "title": "L'Orbite Des Heures",
+     "released": "2026-03-04",
+     "story": "L'Orbite Des Heures is the sound of a mind caught in its own gravity: eighteen tracks tracing the full weight of fixation, from the first unnamed pull through the grinding cost of obsession to the fragile, terrifying act of letting go. Adrien Corren's voice carries every crack and confession while Anaïs Ardent moves through the album like something waiting underneath the damage, emerging only when the walls come down. The lyrics stay physical, bone under the tongue, cracks that sing, gardens burned to heat empty rooms, because the body always knows before the mind does. This is not a record about healing; it's a record about the exhausted, human moment when you stop making the same turn and finally walk through.",
+     "story_fr": "L'Orbite Des Heures, c'est le son d'un esprit pris dans sa propre gravité : dix-huit titres qui suivent tout le poids de la fixation, de la première attraction sans nom au prix usant de l'obsession, jusqu'au geste fragile et terrifiant de lâcher prise. La voix d'Adrien Corren porte chaque fêlure et chaque aveu, tandis qu'Anaïs Ardent traverse l'album comme une présence qui attend sous les dégâts et ne sort que lorsque les murs tombent. Les paroles restent physiques, l'os sous la langue, les fissures qui chantent, les jardins brûlés pour chauffer des pièces vides, parce que le corps sait toujours avant la tête. Ce n'est pas un disque sur la guérison ; c'est un disque sur ce moment humain, épuisé, où l'on cesse de prendre le même virage et où l'on passe enfin.",
+     "color": "#C89E87",
+     "youtube": "https://www.youtube.com/playlist?list=PLKWGGxUQUEoU",
+     "spotify": "https://open.spotify.com/album/68IQISHbZ1JL7i0hWaQCQF",
+     "apple": "https://music.apple.com/us/album/lorbite-des-heures/1880983692",
+     "clip": {
+      "n": 1,
+      "title": "L'heure sans nom",
+      "length": 23.19
+     },
+     "songs": [
+      {
+       "n": 1,
+       "title": "L'heure sans nom",
+       "youtube": "utrvDuOb7fQ",
+       "spotify": "https://open.spotify.com/track/0avmyMK58wdtz9dthDWfBm",
+       "apple": "https://music.apple.com/us/album/lheure-sans-nom/1880983692?i=1880983693"
+      },
+      {
+       "n": 2,
+       "title": "Le geste et son ombre",
+       "youtube": "E2_-fNq-WAE",
+       "spotify": "https://open.spotify.com/track/6moZ5ifmEcIV9UqJnVhfSR",
+       "apple": "https://music.apple.com/us/album/le-geste-et-son-nombre/1880983692?i=1880983694"
+      },
+      {
+       "n": 3,
+       "title": "Le mur respire",
+       "youtube": "7_CgoRYOgj0",
+       "spotify": "https://open.spotify.com/track/2JEhLSWzMHW417VQQuXDV0",
+       "apple": "https://music.apple.com/us/album/le-mur-respire/1880983692?i=1880983695"
+      },
+      {
+       "n": 4,
+       "title": "Les brouillons de nous",
+       "youtube": "88Ido-vu5iM",
+       "spotify": "https://open.spotify.com/track/5PeZJkBKlbLeQSXzFtqtcK",
+       "apple": "https://music.apple.com/us/album/les-brouillons-de-nous/1880983692?i=1880983696"
+      },
+      {
+       "n": 5,
+       "title": "La douceur qui creuse",
+       "youtube": "qRpZh-XOBIs",
+       "spotify": "https://open.spotify.com/track/4VUAjAgymaV7DLHs60GOIe",
+       "apple": "https://music.apple.com/us/album/la-douceur-qui-creuse/1880983692?i=1880983697"
+      },
+      {
+       "n": 6,
+       "title": "La ville sous la ville",
+       "youtube": "-nIDPW_bfEY",
+       "spotify": "https://open.spotify.com/track/2NhbK6TF6nls6efnHsY0rk",
+       "apple": "https://music.apple.com/us/album/la-ville-sous-la-ville/1880983692?i=1880983698"
+      },
+      {
+       "n": 7,
+       "title": "L'encre après la page",
+       "youtube": "110ecKloAqc",
+       "spotify": "https://open.spotify.com/track/5HsMVPjfN3hxddxWAdSOX3",
+       "apple": "https://music.apple.com/us/album/lencre-apr%C3%A8s-la-page/1880983692?i=1880983699"
+      },
+      {
+       "n": 8,
+       "title": "L'horlogerie du sang",
+       "youtube": "vK86Li1qAzA",
+       "spotify": "https://open.spotify.com/track/5v5unFS5QecH4B8yj8gb15",
+       "apple": "https://music.apple.com/us/album/lhorlogerie-du-sang/1880983692?i=1880983700"
+      },
+      {
+       "n": 9,
+       "title": "Les heures blanches",
+       "youtube": "iHB3vUs_x9Y",
+       "spotify": "https://open.spotify.com/track/2PWCAMmyyi7OsApIJY1eas",
+       "apple": "https://music.apple.com/us/album/les-heures-blanches/1880983692?i=1880983701"
+      },
+      {
+       "n": 10,
+       "title": "L'animal qui veille",
+       "youtube": "M3tPECOy_ho",
+       "spotify": "https://open.spotify.com/track/6lnBeFdRxqX68RTzPlcAJh",
+       "apple": "https://music.apple.com/us/album/lanimal-qui-veille/1880983692?i=1880983702"
+      },
+      {
+       "n": 11,
+       "title": "La fissure chante",
+       "youtube": "yrHRpcoXf8Y",
+       "spotify": "https://open.spotify.com/track/6xgTdFsJneySTKyP0fmvG8",
+       "apple": "https://music.apple.com/us/album/la-fissure-chante/1880983692?i=1880983703"
+      },
+      {
+       "n": 12,
+       "title": "Le jardin de cendres",
+       "youtube": "p8tbFTIEmJg",
+       "spotify": "https://open.spotify.com/track/6NjBQBKbZJhr3FivQGBR1v",
+       "apple": "https://music.apple.com/us/album/le-jardin-de-cendres/1880983692?i=1880983704"
+      },
+      {
+       "n": 13,
+       "title": "La peau neuve",
+       "youtube": "rU5XO7Z-qx8",
+       "spotify": "https://open.spotify.com/track/3LpXd11mY3MCR3En7QHKmk",
+       "apple": "https://music.apple.com/us/album/la-peau-neuve/1880983692?i=1880983705"
+      },
+      {
+       "n": 14,
+       "title": "L'air après l'incendie",
+       "youtube": "wpmrcTs35_g",
+       "spotify": "https://open.spotify.com/track/423HwsLjBPwsUBzQGBXjqB",
+       "apple": "https://music.apple.com/us/album/lair-apr%C3%A8s-lincendie/1880983692?i=1880983706"
+      },
+      {
+       "n": 15,
+       "title": "La traversée consciente",
+       "youtube": "cPOq2gGlfMw",
+       "spotify": "https://open.spotify.com/track/7dfyyTRe9GSYeNfa5JoLms",
+       "apple": "https://music.apple.com/us/album/la-travers%C3%A9e-consciente/1880983692?i=1880983707"
+      },
+      {
+       "n": 16,
+       "title": "Ce qu'on rend au silence",
+       "youtube": "-IWlXgELbpQ",
+       "spotify": "https://open.spotify.com/track/2PX8hso3sig3ySRjCZCqhP",
+       "apple": "https://music.apple.com/us/album/ce-quon-rend-au-silence/1880983692?i=1880983739"
+      },
+      {
+       "n": 17,
+       "title": "Les brouillons de nous (acoustic)",
+       "youtube": "jjTmR_6xX_8",
+       "spotify": "https://open.spotify.com/track/5dP3w8KeuWFR6UwUAuPHku",
+       "apple": "https://music.apple.com/us/album/les-brouillons-de-nous-version-acoustique/1880983692?i=1880983741"
+      },
+      {
+       "n": 18,
+       "title": "L'horlogerie du sang  (chamber rock)",
+       "youtube": "RnVU4nmMAPY",
+       "spotify": "https://open.spotify.com/track/7IpSj5AxzoI6PQp3XTM4N5",
+       "apple": "https://music.apple.com/us/album/lhorlogerie-du-sang-chamber-rock/1880983692?i=1880983742"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -18,26 +18,17 @@
     });
   }, { passive: true });
 
-  // The phone menu is a strip that scrolls. It stays where it was left from page to page, and only moves
-  // when the current page's name would be out of sight.
-  const strip = document.querySelector(".bar nav");
-  if (strip) {
-    const store = v => { try { if (v === undefined) return sessionStorage.getItem("menu"); sessionStorage.setItem("menu", v); } catch { return null; } };
-    const [left, tapped] = (store() || "0").split(" ");
-    strip.scrollLeft = Number(left) || 0;
-    let tap = "";
-    strip.addEventListener("click", e => { if (e.target.closest("a")) tap = " tapped"; });
-    const here = strip.querySelector("[aria-current]");
-    const show = () => {
-      // The strip fades out over its last 12 percent, so a name in there counts as out of sight. Move only as far as needed.
-      const a = here.getBoundingClientRect(), b = strip.getBoundingClientRect();
-      const end = strip.scrollWidth > strip.clientWidth ? b.right - b.width * .12 : b.right;
-      if (a.left < b.left) strip.scrollLeft += Math.floor(a.left - b.left); else if (a.right > end) strip.scrollLeft += Math.ceil(a.right - end);
-    };
-    // Somebody who came by tapping the menu saw the name to tap it, so the menu does not move for them at all.
-    if (here && !tapped) { show(); document.fonts?.ready.then(show); } // again once the font is in, because the names get wider
-    addEventListener("pagehide", () => store(strip.scrollLeft + tap));
+  // The Apps menu opens by itself (it is a <details>). Here it only learns to close: a click elsewhere, Escape, or leaving it.
+  const menu = document.querySelector(".apps-menu");
+  if (menu) {
+    addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+    menu.addEventListener("focusout", e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false; });
+    addEventListener("pageshow", () => { menu.open = false; }); // coming back with the back button
   }
+
+  const still = document.getElementById("still"); // the sliding covers on the home page stop when asked
+  if (still) still.addEventListener("click", () => still.setAttribute("aria-pressed", document.documentElement.classList.toggle("hold", document.querySelector(".reel").classList.toggle("still"))));
 
   const seams = [];
   for (const seam of document.querySelectorAll(".seam")) {

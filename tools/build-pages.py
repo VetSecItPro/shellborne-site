@@ -2,14 +2,20 @@
 """Build shellborne.dev's pages from one shared head, bar and footer.
 
 Run from the repo root: python3 tools/build-pages.py
-Writes index.html, one folder per app, privacy/ and terms/ (generic legal pages, operator 2026-12-12).
+Writes index.html, one folder per app, music/ (tools/music_pages.py), privacy/ and terms/ (generic legal pages, operator 2026-12-12).
 """
 import pathlib
 import re
 
+import book_pages
+import music_pages
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-NAV = [("/", "Home"), ("/vocalina/", "Vocalina"), ("/quillby/", "Quillby"), ("/steelcut/", "SteelCut"), ("/ferry/", "Ferry"),
-       ("/ripcord/", "Ripcord"), ("/porchlight/", "Porchlight")]
+# The menu is Home, Apps, Music, Books. A new app goes in this list and nowhere else.
+APPS = [("vocalina", "Vocalina", "Edit lyrics, play albums, make the videos"), ("quillby", "Quillby", "Plan, write, check, listen"), ("steelcut", "SteelCut", "One call in, a whole show out"),
+        ("ferry", "Ferry", "Every inbox, minus the fakes"), ("ripcord", "Ripcord", "Clicks, types, finds, answers"), ("porchlight", "Porchlight", "Finds, reads up, asks nicely")]
+# What each app is for, beside its name on its own page and on the home page. Two words, three at most.
+FOR = {"vocalina": "lyric studio", "quillby": "novel studio", "steelcut": "podcast studio", "ferry": "private email", "ripcord": "voice assistant", "porchlight": "customer scout"}
 # Pages drawn as one file each in tools/pages/; only the menu is shared with them.
 WHOLE = {"home": "/", "vocalina": "/vocalina/", "quillby": "/quillby/", "steelcut": "/steelcut/", "ferry": "/ferry/", "ripcord": "/ripcord/", "porchlight": "/porchlight/"}
 
@@ -32,13 +38,20 @@ def head(title, desc, path, extra_head=""):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/redaction-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/travel.js"></script>
 {extra_head}</head>"""
 
 
 def bar(path):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
+    """The same on every page. Apps is a <details>, so it opens without scripts; site.js only closes it."""
+    def link(h, t):
+        now = ' aria-current="page"' if h == path else ' aria-current="true"' if h != "/" and path.startswith(h) else ""
+        return f'<a href="{h}"{now}>{t}</a>'
+    here = path.strip("/")
+    apps = "".join(f'<li><a href="/{p}/"{" aria-current=\"page\"" if p == here else ""}><img src="/{p}/{p}-icon.webp" alt="" width="104" height="104"><span><b>{n}</b><small>{d}</small></span></a></li>' for p, n, d in APPS)
+    on = ' class="on"' if here in [p for p, _n, _d in APPS] else ""
     return f"""<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
-<nav aria-label="Site">{links}</nav></header>"""
+<nav aria-label="Site">{link("/", "Home")}<details class="apps-menu"><summary{on}>Apps</summary><ul>{apps}</ul></details>{link("/music/", "Music")}{link("/books/", "Books")}</nav></header>"""
 
 
 FOOT = """<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
@@ -81,11 +94,30 @@ def legal(path, title):
 
 
 def whole(name, path):
-    """A page kept as one file in tools/pages/. A new page in NAV reaches its menu too."""
+    """A page kept as one file in tools/pages/. The menu, and the row of covers where it asks for one, come from here."""
     html = (ROOT / f"tools/pages/{name}.html").read_text()
     html, n = re.subn(r'<header class="bar">.*?</header>', lambda m: bar(path), html, flags=re.S)
     assert n == 1, name
-    return html
+    if name in FOR:
+        html, n = re.subn(r'(<p class="brand">.*?)</p>', rf'\1<em class="for">{FOR[name]}</em></p>', html, count=1, flags=re.S)
+        assert n == 1, name
+    for p, _n, _d in APPS:
+        html = re.sub(rf'(<h3 class="nm"><img src="/{p}/[^>]*>[^<]*)</h3>', rf'\1<em class="for">{FOR[p]}</em></h3>', html)
+    html = html.replace("<!-- count -->", str(len(book_pages.ENGLISH)))  # so a new book never leaves an old number behind
+    if name == "home":
+        # The doors borrow the app pages' own drawings, so a door never looks older than the room behind it.
+        def art(page, mark):
+            src = (ROOT / f"tools/pages/{page}.html").read_text()
+            i = src.rindex("<svg", 0, src.index(mark))
+            return src[i:src.index("</svg>", i) + 6]
+        lamp = re.sub(r'<[^>]*class="hit"[^>]*/>', "", art("quillby", 'class="lampart"'))
+        html = html.replace("<!-- lamp -->", lamp).replace("<!-- machine -->", art("steelcut", 'id="machine"'))
+        for mark in ("boat.svg", "houses.html"):  # drawn by the app pages' own scripts, kept here as plain markup
+            html = html.replace(f"<!-- {mark} -->", (ROOT / "tools/art" / mark).read_text().strip())
+        assert "<!-- lamp" not in html and "<!-- machine" not in html
+        assert html.count('class="for"') == len(APPS)
+    html = html.replace('<link rel="stylesheet" href="/assets/site.css">', '<link rel="stylesheet" href="/assets/site.css">\n<script src="/assets/travel.js"></script>')
+    return html.replace("<!-- covers -->", music_pages.strip()).replace("<!-- books -->", book_pages.row())
 
 
 def main():
@@ -94,12 +126,17 @@ def main():
         "privacy/index.html": legal("/privacy/", "Privacy policy"),
         "terms/index.html": legal("/terms/", "Terms of service"),
     }
+    pages |= music_pages.pages(head, bar, FOOT) | book_pages.pages(head, bar, FOOT)
+    (ROOT / "music/songs.json").write_text(music_pages.songs_index())
+    addresses = "".join(f"<url><loc>https://shellborne.dev/{rel.removesuffix('index.html')}</loc></url>\n" for rel in pages)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{addresses}</urlset>\n')
+    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://shellborne.dev/sitemap.xml\n")
     for rel, html in pages.items():
         assert "—" not in html and "–" not in html, rel
         out = ROOT / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html)
-    print("wrote", ", ".join(pages))
+    print("wrote", len(pages), "pages")
 
 
 if __name__ == "__main__":

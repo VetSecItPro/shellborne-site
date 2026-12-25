@@ -39,11 +39,11 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
   const ids = Object.keys(ASK), said = {}, W = 7, total = DESK.reduce((n, d) => n + d.p.length, 0), len = DESK.reduce((n, d) => n + d.d, 0);
   const NS = 'http://www.w3.org/2000/svg', strip = $('strip'), script = $('script'); let at = 'a', line;
   DESK.forEach((d, i) => {
-    const g = document.createElement('div'), svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'), n = d.p.length;
+    const g = document.createElement('div'), svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path'), core = document.createElementNS(NS, 'path'), n = d.p.length;
     g.className = `g ${d.s}${d.c ? ' p' : ''}`; g.style.width = `${n / total * 100}%`;
     svg.setAttribute('viewBox', `0 0 ${n * W} 100`); svg.setAttribute('preserveAspectRatio', 'none');
-    path.setAttribute('d', [...d.p].map((c, k) => { const h = Math.max(1.5, (c.charCodeAt(0) - 97) / 25 * 42); return `M${k * W + W / 2} ${50 - h}V${50 + h}`; }).join(''));
-    path.setAttribute('stroke', 'currentColor'); path.setAttribute('stroke-width', '4'); svg.append(path); g.append(svg); strip.insertBefore(g, $('head')); d.g = g; d.svg = svg;
+    const bars = z => [...d.p].map((c, k) => { const h = Math.max(1.5, (c.charCodeAt(0) - 97) / 25 * 42) * z; return `M${k * W + W / 2} ${52 - h}V${52 + h}`; }).join(''); path.setAttribute('d', bars(1)); path.setAttribute('opacity', '.5'); core.setAttribute('d', bars(.56)); core.setAttribute('stroke', 'currentColor'); core.setAttribute('stroke-width', '4');
+    path.setAttribute('stroke', 'currentColor'); path.setAttribute('stroke-width', '4'); svg.append(path, core); g.append(svg); strip.insertBefore(g, $('head')); d.g = g; d.svg = svg;
     if (!line || line.dataset.s !== d.s) { line = document.createElement('p'); line.className = line.dataset.s = d.s; const b = document.createElement('b'); b.textContent = d.s === 'J' ? 'Jordan' : 'Maya'; line.append(b); script.append(line); }
     d.w = document.createElement(d.c ? 'button' : 'span'); d.w.textContent = d.x || 'two seconds of nothing'; if (d.c) { d.w.type = 'button'; d.w.addEventListener('click', () => { at = d.c; show(); }); }
     line.append(d.w, ' ');
@@ -53,7 +53,7 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
   const gone = d => d.c && said[d.c] === 'cut', secs = () => DESK.reduce((n, d) => n + (gone(d) ? 0 : d.d), 0);
   const mood = m => { const src = `/steelcut/armadillo-${m}.webp`, i = $('mood'); if (i.src.endsWith(src)) return; i.src = src; if (!still()) i.animate([{ transform: 'scale(1.12,.84)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); };
   // The piece you cut falls off the tape.
-  const drop = d => { if (still()) return; const r = d.g.getBoundingClientRect(), o = $('desk').getBoundingClientRect(), c = document.createElement('div'), g = d.g.cloneNode(true); c.className = 'strip'; g.style.cssText = 'width:100%;transition:none'; c.append(g); Object.assign(c.style, { background: 'none', border: 0, position: 'absolute', left: `${r.left - o.left}px`, top: `${r.top - o.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: 3, pointerEvents: 'none' }); $('desk').append(c); c.animate([{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-4deg)', offset: .2 }, { transform: 'translateY(420px) rotate(38deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.9,.6)' }).finished.finally(() => c.remove()); };
+  const drop = d => { if (still()) return; const r = d.g.getBoundingClientRect(), o = $('desk').getBoundingClientRect(), c = document.createElement('div'), g = d.g.cloneNode(true); c.className = 'strip fall'; g.style.cssText = 'width:100%;transition:none'; c.append(g); Object.assign(c.style, { background: 'none', border: 0, position: 'absolute', left: `${r.left - o.left}px`, top: `${r.top - o.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: 3, pointerEvents: 'none' }); $('desk').append(c); c.animate([{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-4deg)', offset: .2 }, { transform: 'translateY(420px) rotate(38deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.9,.6)' }).finished.finally(() => c.remove()); };
   function show(after) {
     const [q, why, y, n] = ASK[at], v = said[at];
     $('an').textContent = `Spot ${ids.indexOf(at) + 1} of 6`; $('aq').textContent = q; $('aw').textContent = v ? (v === 'cut' ? y : n) : why;
@@ -65,6 +65,7 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
     DESK.forEach(d => { if (!d.c) return; const s = said[d.c], sel = d.c === at;
       d.w.className = `${sel ? 'sel ' : ''}${s === 'cut' ? 'gone2' : s ? 'kept' : ''}`; d.w.setAttribute('aria-label', `${d.x || 'two seconds of nothing'}: ${s === 'cut' ? 'cut' : s ? 'left in' : 'not decided'}`);
       d.g.classList.toggle('sel', sel); d.g.classList.toggle('kept', s === 'keep'); d.g.style.width = s === 'cut' ? '0' : `${d.p.length / total * 100}%`; });
+    DESK.forEach((d, i) => d.g.classList.toggle('splice', i > 0 && !gone(d) && !!gone(DESK[i - 1]))); // a bit of tape where two ends meet
     $('clock').textContent = secs().toFixed(1);
     if (after && !next && !(at === 'e' && v === 'cut')) $('aw').textContent += said.e === 'cut' ? ' That’s all six. One of them still bothers me, though. Play your cut and listen for a missing word.' : ` That’s all six. You took out ${(len - secs()).toFixed(1)} seconds, and I’d put my name on it.`;
   }
@@ -76,10 +77,10 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
   // Sound: one file, the pieces that stay are played back to back.
   let ctx, buf, live = null;
   const label = { raw: 'Play the original', mine: 'Play your cut' };
-  function stop() { if (!live) return; live.nodes.forEach(n => { try { n.stop(); } catch { /* already over */ } }); cancelAnimationFrame(live.f); DESK.forEach(d => d.w.classList.remove('now')); $('head').style.opacity = 0; $(live.id).textContent = label[live.id]; live = null; }
+  function stop() { if (!live) return; live.nodes.forEach(n => { try { n.stop(); } catch { /* already over */ } }); cancelAnimationFrame(live.f); DESK.forEach(d => d.w.classList.remove('now')); $('head').style.opacity = 0; $(live.id).textContent = label[live.id]; $(live.id).classList.remove('on'); live = null; }
   async function play(id) {
     if (live) { const same = live.id === id; stop(); if (same) return; }
-    const mine = live = { id, nodes: [], f: 0 }; $(id).textContent = 'Stop';
+    const mine = live = { id, nodes: [], f: 0 }; $(id).textContent = 'Stop'; $(id).classList.add('on');
     try {
       ctx ??= new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume();
       buf ??= await fetch('/steelcut/desk.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b));
@@ -103,7 +104,7 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
 
   // The clip plays when asked.
   $('clip').controls = false; // the browser's own buttons are only for visitors without scripts
-  const clip = $('clip'), cp = $('cplay'), lab = () => { cp.textContent = clip.paused ? 'Play' : 'Pause'; };
+  const clip = $('clip'), cp = $('cplay'), lab = () => { cp.textContent = clip.paused ? 'Play' : 'Pause'; cp.classList.toggle('on', !clip.paused); };
   cp.addEventListener('click', () => clip.paused ? clip.play().catch(lab) : clip.pause()); clip.addEventListener('play', lab); clip.addEventListener('pause', lab);
 
   // The yes that only counts for what was watched.

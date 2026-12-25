@@ -119,6 +119,9 @@ main.legal h2{font-size:clamp(24px,2.6vw,32px);margin:28px 0 8px}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
 ::view-transition-old(root){animation:none}
 ::view-transition-new(root){animation:splice 220ms cubic-bezier(.25,.8,.25,1) both}}
+::view-transition-group(traveler){animation-duration:520ms;animation-timing-function:cubic-bezier(.3,.9,.25,1);z-index:9}::view-transition-old(traveler),::view-transition-new(traveler){height:100%;width:100%;object-fit:cover}
+/* what an app is for, beside its name: a small drawn dash, then the words */
+.for{display:inline-flex;align-items:center;font:500 .56em/1.15 var(--sans);letter-spacing:0;color:color-mix(in srgb,var(--c,var(--accent)) 72%,#fff)}.nm,.brand{flex-wrap:wrap}.for{white-space:nowrap}.for::before{content:"";flex:none;width:18px;height:2px;margin-right:12px;background:currentColor;opacity:.75}
 @keyframes splice{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
 @media(max-width:600px){.seam{margin:26px 0 64px}.seam .cut{bottom:-50px}.seam .grip{top:auto;bottom:-50px;margin:0 0 0 -22px}.seam .tag{top:-22px;bottom:auto}
@@ -163,5 +166,32 @@ main.legal h2{font-size:clamp(24px,2.6vw,32px);margin:28px 0 8px}
 .path{margin:16px 0}
 .path .chip{cursor:default;display:inline-flex;align-items:center}
 .shots+p{margin:22px 0 0;font-size:15px}
-/* Phones: the menu is one row that slides sideways and starts at the current page (site.js). */
-@media(max-width:700px){.bar nav{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut))!important;padding-inline:calc(var(--gut) - 8px);scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}.bar nav::-webkit-scrollbar{display:none}.bar nav a{flex:none}.bar nav::after{content:"";flex:0 0 13%}}
+/* The menu: Home, Apps, Music. Apps opens a list under itself and moves nothing. */
+.bar nav{flex-wrap:nowrap;align-items:center}
+.apps-menu{position:relative}.apps-menu summary{position:relative;list-style:none;cursor:pointer;color:var(--ash);font-size:15px;padding:10px;min-height:44px;display:inline-flex;align-items:center;gap:7px;user-select:none}
+.apps-menu summary::-webkit-details-marker{display:none}.apps-menu summary::after{content:"";width:7px;height:7px;margin-top:-4px;border-right:2px solid;border-bottom:2px solid;rotate:45deg;transition:rotate 180ms,margin 180ms}.apps-menu[open] summary::after{rotate:225deg;margin-top:4px}
+.apps-menu summary::before{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 150ms cubic-bezier(.2,.75,.25,1)}.apps-menu summary:hover::before,.apps-menu summary.on::before,.apps-menu[open] summary::before{transform:none}
+.apps-menu summary:hover,.apps-menu summary.on,.apps-menu[open] summary{color:var(--bone)}
+.apps-menu ul{position:absolute;right:-84px;top:calc(100% + 8px);z-index:20;width:min(560px,calc(100vw - 2*var(--gut)));margin:0;padding:10px;list-style:none;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--hull);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px #000a}
+.apps-menu li{margin:0}.bar nav .apps-menu li a{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;min-height:60px;color:var(--bone)}.bar nav .apps-menu li a::after{display:none}.bar nav .apps-menu li a:hover,.bar nav .apps-menu li a[aria-current]{background:var(--raised)}
+.apps-menu li img{width:40px;height:40px;border-radius:9px;transition:transform 260ms cubic-bezier(.16,1,.3,1)}.apps-menu li a:hover img{transform:rotate(-8deg) scale(1.1)}.apps-menu li img[src*=ripcord]{scale:.84}.apps-menu li b{display:block;font:400 20px/1.15 var(--serif)}.apps-menu li small{display:block;font-size:14px;line-height:1.3;color:var(--ash)}
+@media(prefers-reduced-motion:no-preference){.apps-menu[open] ul{animation:drop 200ms cubic-bezier(.16,1,.3,1)}@keyframes drop{from{opacity:0;transform:translateY(-8px)}}}
+@media(max-width:600px){.bar{flex-wrap:nowrap;gap:8px}.bar .home{font-size:20px;gap:8px}.bar nav{margin-inline:0 -8px}.apps-menu summary{font-size:14px;padding:8px}.apps-menu ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.apps-menu{position:static}.apps-menu ul{right:var(--gut);top:calc(100% + 4px)}}
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* A row of covers that slides by itself: the home page. */
+.reel{overflow:hidden;margin:22px calc(50% - 50vw) 0;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}.reel .run,.reel .again{display:flex;gap:16px}.reel .run{width:max-content;animation:reel 110s linear infinite}.reel.still .run,.reel:is(:hover,:focus-within) .run{animation-play-state:paused}@keyframes reel{to{transform:translateX(calc(-50% - 8px))}}
+.reel a{flex:none;width:clamp(130px,15vw,200px);border-radius:8px;overflow:hidden;transition:transform 260ms cubic-bezier(.16,1,.3,1)}.reel a:hover{transform:scale(1.05)}.reel img{display:block;width:100%;height:auto}.reel{padding-block:10px}
+@media(prefers-reduced-motion:reduce){.reel{overflow-x:auto}.reel .again,#still{display:none}}
+
+/* The crew, moving: assets/crew.js draws over the still picture. */
+.crew4 .who{position:relative}.puppet{position:absolute;pointer-events:none;max-width:none!important}
+
+/* Where to listen: each place in its own color, with its own small mark. */
+.to-youtube{--s:#FF5A5F;--fill:#C4001D;--on:#fff;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm5 4.200v7.600l6.200-3.800z'/%3E%3C/svg%3E")}
+.to-spotify{--s:#1ED760;--fill:#1ED760;--on:#04130a;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22z'/%3E%3C/svg%3E")}
+.to-apple{--s:#FF6F86;--fill:linear-gradient(135deg,#FF8A9B,#FA4D68);--on:#22040a;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.200 20 2.500v13.700a3.600 3.200 0 1 1-2.200-3V7.400L10.200 9v9.800a3.600 3.200 0 1 1-2.200-3z'/%3E%3C/svg%3E")}
+:is(.to-youtube,.to-spotify,.to-apple){position:relative;overflow:hidden;isolation:isolate}:is(.to-youtube,.to-spotify,.to-apple)::before{content:"";flex:none;width:18px;height:18px;margin-right:8px;background:var(--s);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background 160ms,transform 260ms cubic-bezier(.16,1,.3,1)}
+.to-spotify::before{-webkit-mask:none!important;mask:none!important;border-radius:50%;background:radial-gradient(130% 120% at 42% 125%,#0000 57%,var(--k,#110D0C) 58% 66%,#0000 67% 77%,var(--k,#110D0C) 78% 86%,#0000 87%),var(--s)!important}
+:is(.to-youtube,.to-spotify,.to-apple)::after{content:""!important;position:absolute!important;inset:0!important;z-index:-1;height:auto!important;background:var(--fill)!important;transform:translateY(101%)!important;transition:transform 260ms cubic-bezier(.16,1,.3,1)!important}
+:is(.to-youtube,.to-spotify,.to-apple):is(:hover,:focus-visible){color:var(--on)!important;border-color:#0000}:is(.to-youtube,.to-spotify,.to-apple):is(:hover,:focus-visible)::after{transform:none!important}:is(.to-youtube,.to-apple):is(:hover,:focus-visible)::before{background:var(--on);transform:scale(1.12) rotate(-6deg)}.to-spotify:is(:hover,:focus-visible){--s:#04130a;--k:#1ED760}.to-spotify:is(:hover,:focus-visible)::before{transform:scale(1.12) rotate(-6deg)}

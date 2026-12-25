@@ -8,3 +8,4 @@ docs/
 *-handoff.md
 DESIGN.md
 docs
+__pycache__/
