@@ -7,6 +7,7 @@ Writes index.html, one folder per app, music/ (tools/music_pages.py), privacy/ a
 import pathlib
 import re
 
+import signup
 import book_pages
 import music_pages
 
@@ -62,11 +63,13 @@ FOOT = """<footer class="foot"><span>shellborne.dev, built and used by Anouar Be
 
 
 PRIVACY = """<h1>Privacy policy</h1>
-<p class="dim">Applies to shellborne.dev and the tools listed on it. Last updated December 12, 2026.</p>
+<p class="dim">Applies to shellborne.dev and the tools listed on it. Last updated December 25, 2026.</p>
 <h2>What this covers</h2>
 <p>This policy covers shellborne.dev and the personal tools listed on it, which are built and operated by their owner. The tools are not offered to the public as a service.</p>
 <h2>Information the tools use</h2>
 <p>Each tool uses only the information needed to do its job, such as files, recordings or text given to it, and data from accounts its owner connects. Information is used to provide the tool's features and for no other purpose. It is not sold, and it is not used for advertising.</p>
+<h2>Letters by email</h2>
+<p>If you sign up for letters, your email address, what you picked and the page you signed up on go to Steel Motion LLC, which keeps the list and sends the letters. They are used only to send what you picked. Every letter has a link that takes you off the list. The details are in <a href="https://steelmotionllc.com/privacy">Steel Motion's privacy policy</a>.</p>
 <h2>Google and YouTube data</h2>
 <p>Some tools connect to Google accounts through the YouTube Data API, with the account holder's permission. Data received from Google is used only to provide the features the account holder signed in for, such as managing videos, playlists, captions and thumbnails on their own channels.</p>
 <p>These tools' use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. They use YouTube API Services: see the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
@@ -167,6 +170,9 @@ def main():
     addresses = "".join(f"<url><loc>https://shellborne.dev/{rel.removesuffix('index.html')}</loc></url>\n" for rel in pages)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{addresses}</urlset>\n')
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://shellborne.dev/sitemap.xml\n")
+    for rel in ("index.html", "music/index.html", "books/index.html"):
+        body, foot = pages[rel].rsplit("</main>", 1)
+        pages[rel] = body + signup.signup() + "</main>" + foot.replace("</body>", signup.SCRIPT + "\n</body>")
     pages["404.html"] = lost()  # after the sitemap: it is not a place to visit
     for rel, html in pages.items():
         assert "—" not in html and "–" not in html, rel
