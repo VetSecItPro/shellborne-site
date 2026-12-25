@@ -173,7 +173,8 @@ def main():
     for rel in ("index.html", "music/index.html", "books/index.html"):
         body, foot = pages[rel].rsplit("</main>", 1)
         pages[rel] = body + signup.signup() + "</main>" + foot.replace("</body>", signup.SCRIPT + "\n</body>")
-    pages["404.html"] = lost()  # after the sitemap: it is not a place to visit
+    pages = {rel: signup.links(rel, html) for rel, html in pages.items()}
+    pages["404.html"] = signup.links("404.html", lost())  # after the sitemap: it is not a place to visit
     for rel, html in pages.items():
         assert "—" not in html and "–" not in html, rel
         out = ROOT / rel

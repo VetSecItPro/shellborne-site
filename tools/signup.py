@@ -27,3 +27,21 @@ def signup():
 
 
 SCRIPT = '<script src="/assets/signup.js"></script>'
+
+
+def links(rel, html):
+    """The way to the form from every page: Letters in the footer, and one line where a book or an album ends."""
+    shelf = rel.split("/")[0]
+    form = f"/{shelf}/#mail" if shelf in ("books", "music") else "/#mail"
+    legal = '<nav aria-label="Legal"><a href="/privacy/">Privacy</a>'
+    assert html.count(legal) == 1, rel
+    html = html.replace(legal, f'<nav aria-label="Letters and legal"><a class="needs-js" href="{form}">Letters</a><a href="/privacy/">Privacy</a>')
+    depth = rel.count("/")
+    if shelf == "books" and depth == 2:
+        end, line = "the link goes right here.</p>", "Want a letter when it comes out?"
+    elif shelf == "music" and depth == 3:
+        end, line = 'Back to the crate</a></p>', "Want a letter when the next album comes out?"
+    else:
+        return html
+    assert html.count(end) == 1, rel
+    return html.replace(end, f'{end}<p class="needs-js"><a href="{form}">{line}</a></p>')
