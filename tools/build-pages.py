@@ -103,6 +103,7 @@ def whole(name, path):
         assert n == 1, name
     for p, _n, _d in APPS:
         html = re.sub(rf'(<h3 class="nm"><img src="/{p}/[^>]*>[^<]*)</h3>', rf'\1<em class="for">{FOR[p]}</em></h3>', html)
+    html = html.replace("<!-- count -->", str(len(book_pages.ENGLISH)))  # so a new book never leaves an old number behind
     if name == "home":
         # The doors borrow the app pages' own drawings, so a door never looks older than the room behind it.
         def art(page, mark):

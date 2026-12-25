@@ -20,8 +20,12 @@ def size(p):
     return int.from_bytes(head[i:i + 3], "little") + 1, int.from_bytes(head[i + 3:i + 6], "little") + 1
 
 
-SIZES = {s["path"]: size(s["path"]) for s in SHELVES}
-NUMBER = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+SIZES = {s["path"]: size(s["path"]) for s in SHELVES if (ROOT / f"books/things/{s['path']}.webp").exists()}
+NUMBER = dict(enumerate("One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty".split(), 1))
+# A shelf holds six. The object beside the books keeps its places for good, so it never moves or shrinks when a book is added;
+# whatever does not fit opens another shelf of the same bookcase. An object that is not named here stands on top.
+SIX = 6
+KEEPS = {"reckoner": 2, "nowhere-traveler": 3, "texas": 1, "morocco": 2}
 
 
 def e(text):
@@ -49,11 +53,20 @@ def solid(b, tag="span", small=True, extra=""):
 def books_home():
     shelves = ""
     for s in SHELVES:
-        row = "".join(f"""<li><a href="{url(BOOKS[k])}">{solid(BOOKS[k])}<b class="t">{e(BOOKS[k]['title'])}</b><small>{'Book ' + NUMBER[BOOKS[k]['number']] if BOOKS[k]['number'] else e(BOOKS[k]['kind']) }{', also in French' if BOOKS[k]['other'] else ''}</small></a></li>""" for k in s["books"])
-        n = len(s["books"])
-        thing = f'<img class="thing" src="/books/things/{s["path"]}.webp" alt="" width="{SIZES[s["path"]][0]}" height="{SIZES[s["path"]][1]}" loading="lazy">'
-        room = f'<li class="space" aria-hidden="true" style="--w:{6 - n}">{thing}</li>' if n < 6 else ""
-        shelves += f"""<section class="bay {s['path']}{' full' if n == 6 else ''}" id="{s['path']}"><header><div><h3>{e(s['name'])}</h3><p>{e(s['line'])}</p></div><b class="many">{NUMBER[n]} {'novels' if s['path'] in ('morocco', 'alone') else 'books'}</b>{'' if room else thing}</header><div class="case"><div class="furn"><ul class="row">{row}{room}</ul></div></div></section>"""
+        def stand(k):
+            b = BOOKS[k]
+            return f"""<li><a href="{url(b)}">{solid(b)}<b class="t">{e(b['title'])}</b><small>{'Book ' + NUMBER[b['number']] if b['number'] else e(b['kind'])}{', also in French' if b['other'] else ''}</small></a></li>"""
+
+        p, books = s["path"], s["books"]
+        thing = f'<img class="thing" src="/books/things/{p}.webp" alt="" width="{SIZES[p][0]}" height="{SIZES[p][1]}" loading="lazy">' if p in SIZES else ""
+        keeps = KEEPS.get(p, 0) if thing else 0
+        first = SIX - keeps
+        rows = [books[:first]] + [books[i:i + SIX] for i in range(first, len(books), SIX)]
+        room = f'<li class="space" aria-hidden="true" style="--w:{keeps};--at:{first + 1}">{thing}</li>' if keeps else ""
+        case = "".join(f'<div class="furn"><ul class="row">{"".join(map(stand, r))}{room if not i else ""}</ul></div>' for i, r in enumerate(rows))
+        many = f"{NUMBER.get(len(books), len(books))} {'novel' if p in ('morocco', 'alone') else 'book'}{'s' if len(books) > 1 else ''}"
+        shelves += f"""<section class="bay {p}{' full' if thing and not keeps else ''}" id="{p}"><header><div><h3>{e(s['name'])}</h3><p>{e(s['line'])}</p></div><b class="many">{many}</b>{'' if keeps else thing}</header><div class="case">{case}</div></section>"""
+    assert shelves.count('<li><a href="/books/') == len(ENGLISH), "a book is missing from the shelves"
     lines = json.dumps([[BOOKS[k]["first"], BOOKS[k]["title"], url(BOOKS[k]), BOOKS[k]["path"], BOOKS[k]["color"], BOOKS[k]["edge"]] for k in ENGLISH], ensure_ascii=False).replace("</", "<\\/")
     b = BOOKS["reckoner1"]
     return f"""<main>
