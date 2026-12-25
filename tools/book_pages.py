@@ -7,6 +7,7 @@ import html
 import json
 import pathlib
 import re
+import textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "tools/books.json").read_text())
@@ -134,7 +135,7 @@ def pages(head, bar, foot):
             around = BOOKS[s["books"][i - 1]] if i else None, BOOKS[s["books"][i + 1]] if i + 1 < len(s["books"]) else None
             for key in filter(None, (k, b["other"])):
                 x = BOOKS[key]
-                add(url(x), f"{x['title']}, a novel", f"{x['title']} by {AUTHOR}. {html.unescape(x['blurb'][0])}"[:240], book_page(key, *around), f"/books/covers/{x['path']}.webp")
+                add(url(x), f"{x['title']}, a novel", textwrap.shorten(f"{x['title']} by {AUTHOR}. {html.unescape(x['blurb'][0])}", 240, placeholder="..."), book_page(key, *around), f"/books/covers/{x['path']}.webp")
     return made
 
 

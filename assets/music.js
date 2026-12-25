@@ -12,12 +12,14 @@
     const edge = [.955]; const len = Array.from({ length: songs }, () => .75 + rnd() * .5), sum = len.reduce((a, b) => a + b); len.forEach(l => edge.push(edge.at(-1) - l / sum * .5)); // where each song starts, from the outside in
     const loud = Array.from({ length: 900 }, (_, i) => .5 + .5 * Math.sin(i * .21 + ph) * Math.sin(i * .057 + ph * 2)), dots = style === 3 ? Array.from({ length: 170 }, () => [Math.sqrt(rnd()) * .97, rnd() * 6.283, .004 + rnd() * rnd() * .035, rnd()]) : [];
     const line = new Float32Array(1200), dark = new Float32Array(1200); for (let i = 0; i < 1200; i++) { const r = i / 1000; let k = 1, a = 0; if (r > .985) k = 1.35 - (r - .985) * 30; else if (r > .955) k = .8 + .12 * Math.sin(r * 700); else if (r > .455) { let gap = 1; for (const e of edge) gap = Math.min(gap, Math.abs(r - e)); a = gap < .0032 ? 0 : .2 + .2 * loud[Math.floor(r * 899)]; k = gap < .0032 ? 1.3 : .86 + .16 * loud[Math.floor(r * 899)]; } else if (r > .36) k = .98 + (Math.abs((r * 90) % 1 - .5) < .05 ? .3 : 0); line[i] = k; dark[i] = a; }
+    const spots = style === 3 ? new Float32Array(N * N) : null; // splatter: each dot is drawn once, only where it lands
+    for (const [a, b, s, c] of dots) { const cx = a * Math.cos(b), cy = a * Math.sin(b), px = q => Math.round((q + 1) * R), w = s * 1.3; for (let y = Math.max(0, px(cy - w)); y <= Math.min(N - 1, px(cy + w)); y++) for (let x = Math.max(0, px(cx - w)); x <= Math.min(N - 1, px(cx + w)); x++) { const u = (x + .5 - R) / R, v = (y + .5 - R) / R; if (!spots[y * N + x] && Math.hypot(u - cx, v - cy) < s * (1 + .3 * Math.sin(Math.atan2(v, u) * 40 + c * 9))) spots[y * N + x] = .75 + c * .25; } }
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const u = (x + .5 - R) / R, v = (y + .5 - R) / R, r = Math.hypot(u, v), o = (y * N + x) * 4; if (r > 1) continue; const t = Math.atan2(v, u); let m;
       if (style === 0) m = .5 + .5 * Math.sin(t * arms + r * swirl * 3 + ph + 1.3 * Math.sin(u * 5 + ph) + 1.1 * Math.sin(v * 6 - ph)); // marble
       else if (style === 1) m = .62 + .38 * Math.sin(u * 3.1 + 2.2 * Math.sin(v * 2.7 + ph) + ph) * Math.cos(v * 3.7 + 1.6 * Math.sin(u * 4 + ph)); // smoke
       else if (style === 2) m = Math.max(0, Math.min(1, .5 + 9 * Math.sin(t + ph + .25 * Math.sin(r * 9 + ph)))) * .7 + .2; // two halves
-      else { m = .16; for (const [a, b, s, c] of dots) { const q = Math.hypot(u - a * Math.cos(b), v - a * Math.sin(b)); if (q < s * (1 + .3 * Math.sin(t * 40 + c * 9))) { m = .75 + c * .25; break; } } } // splatter
+      else m = spots[y * N + x] || .16; // splatter
       const i = Math.min(1199, r * 1000 | 0), k = line[i], wave = 1 - dark[i] * (.5 + .5 * Math.sin(r * R * 2.05 + .5 * Math.sin(t * 60 + r * 220) * loud[(t * 90 + r * 400 | 0) % 900 < 0 ? 0 : (t * 90 + r * 400 | 0) % 900])), glass = 1 + .18 * (r - .5);
       for (let c = 0; c < 3; c++) { const base = style === 3 ? ink[c] * (1 - m) + bright[c] * m : deep[c] * (1 - m) + bright[c] * m; d[o + c] = base * k * wave * glass; } d[o + 3] = 255 * Math.min(1, (1 - r) * R);
     }
@@ -72,7 +74,7 @@
     $('prev').addEventListener('click', () => go(at - 1, true)); $('next').addEventListener('click', () => go(at + 1, true));
     crate.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); go(at + d, true); set[at].firstChild.focus({ preventScroll: true }); });
     $('lucky').addEventListener('click', () => { let li; do li = all[Math.floor(Math.random() * all.length)]; while (li === set[at]); pick(li.dataset.band, all.filter(x => x.dataset.band === li.dataset.band).indexOf(li), true); deck.start(); });
-    $('play').addEventListener('click', () => { own = true; });
+    $('play').addEventListener('click', () => { own = true; }); crate.addEventListener('focusin', () => { own = true; }); // the record you are standing on stays put
     // Drag or swipe flips; a plain click on the front record drops the needle, on one behind it brings it forward.
     let x0 = null, moved = false;
     crate.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; crate.classList.add('drag'); });
@@ -85,9 +87,6 @@
     let shows = 0; const demo = setInterval(() => { if (own || shows >= 4) return clearInterval(demo); if (seen && !document.hidden) { shows++; go(at + 1); } }, 1500);
     if (own) clearInterval(demo);
   }
-
-  // The cover you clicked turns into the big one on the next page, where the browser can do that.
-  if (!calm) document.addEventListener('click', e => { const img = e.target.closest?.('.sleeve,.near,.reel a')?.querySelector('img'); if (img) { document.querySelectorAll('.front').forEach(f => { f.style.viewTransitionName = 'none'; }); img.style.viewTransitionName = 'cover'; } });
 
   // ---- The song finder. Accents and capitals don't matter.
   const q = $('q');

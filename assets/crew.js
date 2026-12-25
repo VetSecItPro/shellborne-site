@@ -33,8 +33,8 @@
   const start = () => {
     glc = document.createElement('canvas'); gl = glc.getContext('webgl', { premultipliedAlpha: true, preserveDrawingBuffer: true }); if (!gl) return false;
     const sh = (k, s) => { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); return x; }, pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     U = Object.fromEntries(['asp', 'seg', 'mv', 'pv', 'eye', 'lid', 'gaze', 'shut', 'body'].map(k => [k, gl.getUniformLocation(pr, k)])); glc.addEventListener('webglcontextlost', () => all.forEach(p => p.rest())); return true;
   };
   class Puppet {
@@ -64,7 +64,7 @@
     }
   }
   let last = 0;
-  const tick = ms => { busy = 0; if (document.hidden || calm.matches) { if (calm.matches) all.forEach(p => p.rest()); return; } const on = all.filter(p => p.seen); if (!on.length) return; if (ms - last > 30 && !document.documentElement.classList.contains('hold')) { last = ms; on.forEach(p => p.draw(ms / 1000)); } busy = requestAnimationFrame(tick); };
+  const tick = ms => { busy = 0; if (gl?.isContextLost()) return all.forEach(p => p.rest()); if (document.hidden || calm.matches) { if (calm.matches) all.forEach(p => p.rest()); return; } const on = all.filter(p => p.seen); if (!on.length) return; if (ms - last > 30 && !document.documentElement.classList.contains('hold')) { last = ms; on.forEach(p => p.draw(ms / 1000)); } busy = requestAnimationFrame(tick); };
   const run = () => { if (!busy) busy = requestAnimationFrame(tick); };
   addEventListener('pointermove', e => { look.x = e.clientX; look.y = e.clientY; look.at = performance.now() / 1000; }, { passive: true }); document.addEventListener('visibilitychange', run); calm.addEventListener('change', run);
   const add = async img => { try { if (!img.complete || !img.naturalWidth) await new Promise((ok, no) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', no, { once: true }); }); if (!gl && start() === false) { gl = null; return; } const p = new Puppet(img); all.push(p); run(); } catch { /* the still picture stays */ } };
