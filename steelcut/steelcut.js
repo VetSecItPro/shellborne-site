@@ -1,8 +1,10 @@
 const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t":0,"d":2.575,"p":"htrrovtvqcghdnlppligjjillollopgdbaaaa"},{"s":"J","x":"The first thing,","c":"a","t":2.575,"d":1.256,"p":"hvfvvsnconiedbaaaa"},{"s":"J","x":"The first thing people buy is a microphone. Is that a mistake?","c":"","t":3.831,"d":4.318,"p":"pghtrpfojjjhfljqrtulilnipmmikenjdcbaaaaamplvorklonqsmbcbaaaaaa"},{"s":"M","x":"Um,","c":"b","t":8.149,"d":0.729,"p":"vpqkjdaaaaa"},{"s":"M","x":"Usually, yes. The room matters more","c":"","t":8.878,"d":2.214,"p":"jpooqljmqrhkjaaaisqpmvqmlmljjcaa"},{"s":"M","x":"than, uh,","c":"c","t":11.092,"d":0.912,"p":"mtomvlkheaaaaa"},{"s":"M","x":"than the microphone.","c":"","t":12.003,"d":1.385,"p":"ssuosrgqmvqihfbaaaaa"},{"s":"M","x":"","c":"d","t":13.388,"d":1.66,"p":"aaaaaaaaaaaaaaaaaaaaaaaa"},{"s":"M","x":"I walk in, I clap my hands, and I listen.","c":"","t":15.048,"d":2.81,"p":"rnpleolhfavmjtmljgjjiijjcmlnmkllhgcaaaaaa"},{"s":"M","x":"It's too loud,","c":"e","t":17.858,"d":1.036,"p":"vononmrqllkcaaa"},{"s":"M","x":"it's too bright, it's too empty.","c":"","t":18.894,"d":2.096,"p":"qlmnolvupjajojkmmrpkiigdaaaaaa"},{"s":"J","x":"So how do you fix it?","c":"","t":20.99,"d":1.572,"p":"kvsjtvniifpshkkfbaaaaaa"},{"s":"M","x":"Sorry, that's my dog.","c":"f","t":22.562,"d":1.735,"p":"lovpqmlqpppomprjjfgaaaaaa"},{"s":"M","x":"Soft things. A bookcase, a thick curtain, a couch.","c":"","t":24.297,"d":3.367,"p":"ivslfoomiiiaaaqqrghmljjvjbqlgfnnikmhmljeihaaaaaaa"}];
 // The SteelCut page: words get cut out of the headings, and the reader edits half a minute of a made-up show.
 {
-  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+  const $ = id => document.getElementById(id), less = matchMedia('(prefers-reduced-motion:reduce)'), calm = less.matches;
+  const still = () => calm || document.documentElement.classList.contains('held'); // the hold button on the belt
+  less.addEventListener('change', () => location.reload()); // switched while the page is open: start over in the right mode
+  const wait = ms => new Promise(r => setTimeout(r, still() ? 0 : ms));
   let ums = 0;
   const tally = () => { $('tally').textContent = ums ? `While you were reading, I cut ${ums} ${ums === 1 ? 'filler' : 'fillers'} out of this page. You probably noticed. In the real thing, you won't.` : ''; };
 
@@ -13,9 +15,9 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
     const eye = new IntersectionObserver(es => es.forEach(async e => {
       if (!e.isIntersecting) return; eye.unobserve(e.target);
       e.target.style.minHeight = e.target.offsetHeight + 'px'; // the text below must not jump when the heading gets shorter
-      await wait(650); await cut(e.target.querySelector('.um')); await wait(80);
-      const was = e.target.style.minHeight; e.target.style.minHeight = ''; e.target.querySelector('.um').style.display = 'none'; const now = e.target.offsetHeight; // close the empty line, if there is one
-      e.target.querySelector('.um').style.display = ''; e.target.style.minHeight = was; void e.target.offsetHeight; e.target.style.minHeight = now + 'px'; await wait(500); e.target.style.minHeight = '';
+      const um = e.target.querySelector('.um'); await wait(650); await cut(um); await wait(540); um.remove();
+      const was = e.target.style.minHeight; e.target.style.minHeight = ''; const now = e.target.offsetHeight; // close the empty line, if there is one
+      e.target.style.minHeight = was; void e.target.offsetHeight; e.target.style.minHeight = now + 'px'; await wait(500); e.target.style.minHeight = '';
     }), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
     document.querySelectorAll('h2').forEach(h => h.querySelector('.um') && eye.observe(h));
   }
@@ -49,9 +51,9 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
   const size = () => DESK.forEach(d => { d.svg.style.width = `${strip.clientWidth * d.p.length / total}px`; });
   new ResizeObserver(size).observe(strip); size();
   const gone = d => d.c && said[d.c] === 'cut', secs = () => DESK.reduce((n, d) => n + (gone(d) ? 0 : d.d), 0);
-  const mood = m => { const src = `/steelcut/armadillo-${m}.webp`, i = $('mood'); if (i.src.endsWith(src)) return; i.src = src; if (!calm) i.animate([{ transform: 'scale(1.12,.84)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); };
+  const mood = m => { const src = `/steelcut/armadillo-${m}.webp`, i = $('mood'); if (i.src.endsWith(src)) return; i.src = src; if (!still()) i.animate([{ transform: 'scale(1.12,.84)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); };
   // The piece you cut falls off the tape.
-  const drop = d => { if (calm) return; const r = d.g.getBoundingClientRect(), o = $('desk').getBoundingClientRect(), c = d.g.cloneNode(true); Object.assign(c.style, { position: 'absolute', left: `${r.left - o.left}px`, top: `${r.top - o.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: 3, transition: 'none', pointerEvents: 'none' }); $('desk').append(c); c.animate([{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-4deg)', offset: .2 }, { transform: 'translateY(420px) rotate(38deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.9,.6)' }).finished.finally(() => c.remove()); };
+  const drop = d => { if (still()) return; const r = d.g.getBoundingClientRect(), o = $('desk').getBoundingClientRect(), c = document.createElement('div'), g = d.g.cloneNode(true); c.className = 'strip'; g.style.cssText = 'width:100%;transition:none'; c.append(g); Object.assign(c.style, { background: 'none', border: 0, position: 'absolute', left: `${r.left - o.left}px`, top: `${r.top - o.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: 3, pointerEvents: 'none' }); $('desk').append(c); c.animate([{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-4deg)', offset: .2 }, { transform: 'translateY(420px) rotate(38deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.9,.6)' }).finished.finally(() => c.remove()); };
   function show(after) {
     const [q, why, y, n] = ASK[at], v = said[at];
     $('an').textContent = `Spot ${ids.indexOf(at) + 1} of 6`; $('aq').textContent = q; $('aw').textContent = v ? (v === 'cut' ? y : n) : why;
@@ -64,10 +66,10 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
       d.w.className = `${sel ? 'sel ' : ''}${s === 'cut' ? 'gone2' : s ? 'kept' : ''}`; d.w.setAttribute('aria-label', `${d.x || 'two seconds of nothing'}: ${s === 'cut' ? 'cut' : s ? 'left in' : 'not decided'}`);
       d.g.classList.toggle('sel', sel); d.g.classList.toggle('kept', s === 'keep'); d.g.style.width = s === 'cut' ? '0' : `${d.p.length / total * 100}%`; });
     $('clock').textContent = secs().toFixed(1);
-    if (after && !next && at !== 'e') $('aw').textContent += said.e === 'cut' ? ' That’s all six. One of them still bothers me, though. Play your cut and listen for a missing word.' : ` That’s all six. You took out ${(len - secs()).toFixed(1)} seconds, and I’d put my name on it.`;
+    if (after && !next && !(at === 'e' && v === 'cut')) $('aw').textContent += said.e === 'cut' ? ' That’s all six. One of them still bothers me, though. Play your cut and listen for a missing word.' : ` That’s all six. You took out ${(len - secs()).toFixed(1)} seconds, and I’d put my name on it.`;
   }
   const go = v => { stop(); if (v === 'cut') drop(DESK.find(d => d.c === at)); said[at] = v; show(true); };
-  const next = () => { const n = ids.find(i => !said[i]); if (!n) ids.forEach(i => delete said[i]); at = n || 'a'; show(); };
+  const next = () => { const n = ids.find(i => !said[i]); if (!n) { stop(); ids.forEach(i => delete said[i]); } at = n || 'a'; show(); };
   $('yes').addEventListener('click', () => { const v = said[at]; if (!v) go('cut'); else if (v === 'cut') go('keep'); else next(); });
   $('no').addEventListener('click', () => { const v = said[at]; if (!v) go('keep'); else if (v === 'cut') next(); else go('cut'); });
 
@@ -100,6 +102,7 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
   addEventListener('pagehide', stop); show();
 
   // The clip plays when asked.
+  $('clip').controls = false; // the browser's own buttons are only for visitors without scripts
   const clip = $('clip'), cp = $('cplay'), lab = () => { cp.textContent = clip.paused ? 'Play' : 'Pause'; };
   cp.addEventListener('click', () => clip.paused ? clip.play().catch(lab) : clip.pause()); clip.addEventListener('play', lab); clip.addEventListener('pause', lab);
 

@@ -23,13 +23,20 @@
   const strip = document.querySelector(".bar nav");
   if (strip) {
     const store = v => { try { if (v === undefined) return sessionStorage.getItem("menu"); sessionStorage.setItem("menu", v); } catch { return null; } };
-    strip.scrollLeft = Number(store()) || 0;
+    const [left, tapped] = (store() || "0").split(" ");
+    strip.scrollLeft = Number(left) || 0;
+    let tap = "";
+    strip.addEventListener("click", e => { if (e.target.closest("a")) tap = " tapped"; });
     const here = strip.querySelector("[aria-current]");
-    if (here) {
+    const show = () => {
+      // The strip fades out over its last 12 percent, so a name in there counts as out of sight. Move only as far as needed.
       const a = here.getBoundingClientRect(), b = strip.getBoundingClientRect();
-      if (a.left + a.width / 2 < b.left || a.left + a.width / 2 > b.right) strip.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
-    }
-    addEventListener("pagehide", () => store(strip.scrollLeft));
+      const end = strip.scrollWidth > strip.clientWidth ? b.right - b.width * .12 : b.right;
+      if (a.left < b.left) strip.scrollLeft += Math.floor(a.left - b.left); else if (a.right > end) strip.scrollLeft += Math.ceil(a.right - end);
+    };
+    // Somebody who came by tapping the menu saw the name to tap it, so the menu does not move for them at all.
+    if (here && !tapped) { show(); document.fonts?.ready.then(show); } // again once the font is in, because the names get wider
+    addEventListener("pagehide", () => store(strip.scrollLeft + tap));
   }
 
   const seams = [];
