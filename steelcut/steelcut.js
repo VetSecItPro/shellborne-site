@@ -20,18 +20,10 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
     document.querySelectorAll('h2').forEach(h => h.querySelector('.um') && eye.observe(h));
   }
 
-  // The headline
-  const h1 = $('h1'), hero = [...h1.querySelectorAll('.um')], snip = $('snip');
-  $('cap').textContent = 'this'; let clean = false;
-  const box = $('box'), hold = () => { box.style.minHeight = clean ? '' : h1.offsetHeight + 'px'; };
-  document.fonts.ready.then(hold);
-  snip.addEventListener('click', async () => {
-    if (snip.getAttribute('aria-disabled')) return;
-    snip.setAttribute('aria-disabled', 'true');
-    if (!clean) { for (const u of hero) await cut(u, 340); $('cap').textContent = 'This'; snip.textContent = 'Put them back'; $('after').textContent = 'Three cuts. Feels better already.'; $('after').classList.add('on'); }
-    else { hero.forEach(u => u.classList.remove('x', 'gone')); ums -= hero.length; tally(); $('cap').textContent = 'this'; snip.textContent = 'Cut the ums'; $('after').textContent = ''; $('after').classList.remove('on'); }
-    clean = !clean; snip.removeAttribute('aria-disabled');
-  });
+  // The headline edits itself once, a moment after it loads.
+  const h1 = $('h1'), hero = [...h1.querySelectorAll('.um')];
+  if (calm) hero.forEach(u => u.remove());
+  else document.fonts.ready.then(async () => { h1.style.minHeight = h1.offsetHeight + 'px'; await wait(1400); for (const u of hero) await cut(u, 420); await wait(500); const from = h1.style.minHeight; hero.forEach(u => u.remove()); h1.style.minHeight = ''; const to = h1.offsetHeight; h1.style.minHeight = from; void h1.offsetHeight; h1.style.minHeight = to + 'px'; await wait(500); h1.style.minHeight = ''; });
 
   // The desk
   const ASK = {
@@ -57,11 +49,13 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
   const size = () => DESK.forEach(d => { d.svg.style.width = `${strip.clientWidth * d.p.length / total}px`; });
   new ResizeObserver(size).observe(strip); size();
   const gone = d => d.c && said[d.c] === 'cut', secs = () => DESK.reduce((n, d) => n + (gone(d) ? 0 : d.d), 0);
-  const mood = m => { $('mood').src = `/steelcut/armadillo-${m}.webp`; };
+  const mood = m => { const src = `/steelcut/armadillo-${m}.webp`, i = $('mood'); if (i.src.endsWith(src)) return; i.src = src; if (!calm) i.animate([{ transform: 'scale(1.12,.84)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' }); };
+  // The piece you cut falls off the tape.
+  const drop = d => { if (calm) return; const r = d.g.getBoundingClientRect(), o = $('desk').getBoundingClientRect(), c = d.g.cloneNode(true); Object.assign(c.style, { position: 'absolute', left: `${r.left - o.left}px`, top: `${r.top - o.top}px`, width: `${r.width}px`, height: `${r.height}px`, zIndex: 3, transition: 'none', pointerEvents: 'none' }); $('desk').append(c); c.animate([{ transform: 'none' }, { transform: 'translateY(-14px) rotate(-4deg)', offset: .2 }, { transform: 'translateY(420px) rotate(38deg)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.4,0,.9,.6)' }).finished.finally(() => c.remove()); };
   function show(after) {
     const [q, why, y, n] = ASK[at], v = said[at];
     $('an').textContent = `Spot ${ids.indexOf(at) + 1} of 6`; $('aq').textContent = q; $('aw').textContent = v ? (v === 'cut' ? y : n) : why;
-    mood(!v ? 'working' : at === 'e' && v === 'cut' ? 'error' : 'done');
+    mood(!v ? 'working' : at === 'e' && v === 'cut' ? 'error' : v === 'cut' ? 'snip' : 'done');
     const next = ids.find(i => !said[i]);
     $('yes').textContent = !v ? 'Cut it' : v === 'cut' ? 'Put it back' : next ? 'Next spot' : 'Start over';
     $('no').textContent = !v ? 'Leave it in' : v === 'cut' ? (next ? 'Next spot' : 'Start over') : 'Cut it after all';
@@ -72,7 +66,7 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
     $('clock').textContent = secs().toFixed(1);
     if (after && !next && at !== 'e') $('aw').textContent += said.e === 'cut' ? ' That’s all six. One of them still bothers me, though. Play your cut and listen for a missing word.' : ` That’s all six. You took out ${(len - secs()).toFixed(1)} seconds, and I’d put my name on it.`;
   }
-  const go = v => { stop(); said[at] = v; show(true); };
+  const go = v => { stop(); if (v === 'cut') drop(DESK.find(d => d.c === at)); said[at] = v; show(true); };
   const next = () => { const n = ids.find(i => !said[i]); if (!n) ids.forEach(i => delete said[i]); at = n || 'a'; show(); };
   $('yes').addEventListener('click', () => { const v = said[at]; if (!v) go('cut'); else if (v === 'cut') go('keep'); else next(); });
   $('no').addEventListener('click', () => { const v = said[at]; if (!v) go('keep'); else if (v === 'cut') next(); else go('cut'); });
