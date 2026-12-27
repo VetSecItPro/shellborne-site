@@ -18,8 +18,8 @@
         if (r.ok) { form.classList.add('sent'); say('Check your inbox. There’s one link to press, and then you’re on the list.'); form.reset(); }
         else if (r.status === 400) say('Something in there wasn’t accepted. Check the address and try once more.', true);
         else if (r.status === 429) say('That’s a lot of tries. Give it a few minutes.', true);
-        else say('Sign-up isn’t open yet. Come back soon.', true);
-      } catch { say('Sign-up isn’t open yet. Come back soon.', true); }
+        else say('That didn’t go through. Please try again in a little while.', true);
+      } catch { say('That didn’t go through. Please try again in a little while.', true); }
       clearTimeout(late); go.disabled = false;
     });
   }
