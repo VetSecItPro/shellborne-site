@@ -19,8 +19,8 @@ def signup():
         f'<b>{name}</b><small>{promise}</small></span><i class="mark" aria-hidden="true"></i></label>' for k, name, promise, art in PROMISES)
     return f"""<section class="band t post needs-js" id="mail"><div class="v"><h2>Want a letter now and then?</h2>
 <p>Pick what you'd like to hear about. I write when there's something to say.</p>
-<form id="signup" novalidate><fieldset><legend class="vh">What should I write to you about?</legend>{stamps}</fieldset>
-<div class="to"><label for="mailto">Your email</label><input id="mailto" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="mailsaid"><button class="btn main" type="submit">Put me on the list</button></div>
+<form id="signup" method="post" novalidate><fieldset><legend class="vh">What should I write to you about?</legend>{stamps}</fieldset>
+<div class="to"><label for="mailto">Your email</label><input id="mailto" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="mailsaid"><button class="btn main" type="submit" disabled>Put me on the list</button></div>
 <div class="fax" aria-hidden="true"><label>Fax<input name="fax" type="text" tabindex="-1" autocomplete="off"></label></div>
 <p id="mailsaid" role="status"></p><p class="small">Every letter has a link to stop. Sent by Steel Motion LLC, my company. <a href="https://steelmotionllc.com/privacy">How it keeps your address</a>.</p></form></div></section>
 """
