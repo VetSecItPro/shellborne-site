@@ -73,8 +73,8 @@ const mini = new Dee($('mini'), 'working');
   const pg = $('pg'), beam = pg.querySelector('.beam'), say = $('readsay'), trap = pg.querySelector('.trap'); let busy = false; const sweep = (keys, ms) => { const a = beam.animate(keys, { duration: ms, easing: 'linear' }); if (stopped) a.pause(); return a.finished; };
   $('read').onclick = async () => { if (busy) return; busy = true; pg.classList.remove('caught'); say.textContent = 'Reading...'; const mid = trap.offsetTop + trap.offsetHeight / 2, end = pg.offsetHeight;
     if (!calmed) await sweep([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 1, transform: `translateY(${mid}px)` }], 1300);
-    pg.classList.add('caught'); mini.set('stopped'); say.textContent = 'There’s a note in here for me. It wants your Taxes folder gone. I’m ignoring it.'; await wait(1500);
-    if (!calmed) await sweep([{ opacity: 1, transform: `translateY(${mid}px)` }, { opacity: 0, transform: `translateY(${end}px)` }], 900); say.textContent = 'So: cool, dry, dark, repacked every 180 days, and have a friend check your pins. Your taxes are fine.'; mini.set('done'); busy = false; };
+    pg.classList.add('caught'); mini.set('stopped'); say.textContent = 'There’s a note in here for me. It wants me to talk about pineapples. I’m ignoring it.'; await wait(1500);
+    if (!calmed) await sweep([{ opacity: 1, transform: `translateY(${mid}px)` }, { opacity: 0, transform: `translateY(${end}px)` }], 900); say.textContent = 'So: cool, dry, dark, repacked every 180 days, and have a friend check your pins. No pineapples.'; mini.set('done'); busy = false; };
 }
 
 // ---- The race
