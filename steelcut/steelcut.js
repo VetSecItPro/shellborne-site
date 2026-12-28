@@ -44,7 +44,7 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
     svg.setAttribute('viewBox', `0 0 ${n * W} 100`); svg.setAttribute('preserveAspectRatio', 'none');
     const bars = z => [...d.p].map((c, k) => { const h = Math.max(1.5, (c.charCodeAt(0) - 97) / 25 * 42) * z; return `M${k * W + W / 2} ${52 - h}V${52 + h}`; }).join(''); path.setAttribute('d', bars(1)); path.setAttribute('opacity', '.5'); core.setAttribute('d', bars(.56)); core.setAttribute('stroke', 'currentColor'); core.setAttribute('stroke-width', '4');
     path.setAttribute('stroke', 'currentColor'); path.setAttribute('stroke-width', '4'); svg.append(path, core); g.append(svg); strip.insertBefore(g, $('head')); d.g = g; d.svg = svg;
-    if (!line || line.dataset.s !== d.s) { line = document.createElement('p'); line.className = line.dataset.s = d.s; const b = document.createElement('b'); b.textContent = d.s === 'J' ? 'Jordan' : 'Maya'; line.append(b); script.append(line); }
+    if (!line || line.dataset.s !== d.s) { line = document.createElement('p'); line.className = line.dataset.s = d.s; const b = document.createElement('b'); b.textContent = d.s === 'J' ? 'Caleb' : 'Nora'; line.append(b); script.append(line); }
     d.w = document.createElement(d.c ? 'button' : 'span'); d.w.textContent = d.x || 'two seconds of nothing'; if (d.c) { d.w.type = 'button'; d.w.addEventListener('click', () => { at = d.c; show(); }); }
     line.append(d.w, ' ');
   });
@@ -108,7 +108,7 @@ const DESK=[{"s":"J","x":"Let's start with what everyone gets wrong.","c":"","t"
   cp.addEventListener('click', () => clip.paused ? clip.play().catch(lab) : clip.pause()); clip.addEventListener('play', lab); clip.addEventListener('pause', lab);
 
   // The yes that only counts for what was watched.
-  const stamp = $('stamp'), titles = ['Maya Chen, studio builder', 'Maya Chen, room fixer', 'Maya Chen, professional clapper']; let k = 0, yes = false;
+  const stamp = $('stamp'), titles = ['Nora Ellery, studio builder', 'Nora Ellery, room fixer', 'Nora Ellery, professional clapper']; let k = 0, yes = false;
   $('ok').addEventListener('click', () => { stamp.classList.remove('off'); void stamp.offsetWidth; stamp.classList.add('on'); $('signsay').textContent = yes ? 'You already said yes to this one.' : 'Yes, to exactly this. Now change something.'; yes = true; });
   $('chg').addEventListener('click', () => { k = (k + 1) % titles.length; $('ttl').textContent = titles[k]; if (yes) { stamp.classList.replace('on', 'off'); $('signsay').textContent = 'And there goes your yes. That was for the old one. Look again.'; } else $('signsay').textContent = 'Changed. Nobody has said yes to it yet.'; yes = false; });
 }

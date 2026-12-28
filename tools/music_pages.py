@@ -108,7 +108,7 @@ def music_home():
 <section class="band t needs-js"><div class="v"><h2>Looking for one song?</h2><p>Type a word. It looks through all {SONGS} titles.</p>
 <div class="find"><label class="vh" for="q">Find a song</label><input id="q" type="search" autocomplete="off" placeholder="Try fire. There's a lot of fire."><p id="found" role="status"></p><ul id="hits"></ul></div></div></section>
 <section class="band t wine"><div class="v honest"><div><h2>So who's actually playing?</h2><p>Me and a computer. I write and produce these with AI music tools. The singers and the players are characters, and their pictures are made with AI too. The stories, the picking, the throwing away and the doing it again are mine.</p><p>The words you just saw light up come from <a href="/vocalina/">Vocalina</a>, the app I built because I couldn't stand a lyric video that drifts.</p></div>
-<ul class="did"><li>The songs are in the order I'd play them to you.</li><li>I watch every lyric video before it goes up. All {SONGS} of them.</li><li>If a store doesn't have a record yet, you won't find a link to it here.</li></ul></div></section>
+<ul class="did"><li>The songs are in the order I'd play them to you.</li><li>I watch every lyric video before it goes up. All {SONGS} of them.</li></ul></div></section>
 </main>"""
 
 

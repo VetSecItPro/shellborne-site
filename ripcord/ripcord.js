@@ -40,9 +40,9 @@ const mini = new Dee($('mini'), 'working');
     Files: () => `<div class="files">${w.dir ? `<div class="dir" data-at="dir"><b>${folder(w.in ? 3 : 0)}</b>Receipts</div>` : ''}${['Hotel', 'Taxi', 'Lunch'].map(n => `<div style="${w.in ? 'transform:translate(-90px,-10px) scale(.2);opacity:0' : ''}"><b>${ART[n]}</b>${n}</div>`).join('')}<div><b>${ART.Beach}</b>Beach</div></div>`,
     Music: () => `<div class="song">${cover}<div><p style="font-size:22px">Crown of Flame</p><p>Iron Pulse</p><div class="trk2"><i></i></div></div></div><div class="volrow"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.5h4L11 3v14l-5-4.5H2z" fill="#6f6675"/></svg><div class="vol" data-at="vol"><i style="width:${w.vol ?? 86}%"></i></div><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 7.5h4L10 3v14l-5-4.5H1z" fill="#6f6675"/><path d="M12.5 7q2.5 3 0 6M15 4.5q4.5 5.5 0 11" fill="none" stroke="#6f6675" stroke-width="1.7" stroke-linecap="round"/></svg></div>`,
     Settings: () => `<p style="font-size:22px">Appearance</p><div class="looks"><div>${look(0)}<span class="k">Light</span></div><div>${look(1)}<span class="k${w.dark ? ' on' : ''}" data-at="dark">Dark</span></div><div>${look(2)}<span class="k">Auto</span></div></div><p>Accent color, sidebar size and other things nobody asked about.</p><div class="dots" aria-hidden="true">${['#2f6fd0', '#8a4bbf', '#d6477e', '#d8402f', '#e8842c', '#edb63f', '#4f9f55'].map(c => `<i style="--c:${c}"></i>`).join('')}</div>` };
-  const J = [['Mail', 'Email Sam that lunch moves to Friday at noon.', [['Writing to Sam', 340, () => { w.to = 'Sam'; }], ['Adding a subject', 900, () => { w.sub = 'Lunch on Friday'; }], ['Typing the message', 800, () => { w.body = 'Hi Sam, lunch moves to Friday at noon. See you there.'; }], ['?Send this to Sam?', 800, () => { w.sent = 1; }, 'send']], 'Sent. Sam has been warned.', 'Not sent. It stays a draft, and our secret.'],
-    ['Files', 'Put the PDFs in a folder called Receipts.', [['Making the folder', 340, () => { w.dir = 1; }, 'dir'], ['Moving three PDFs', 800, () => { w.in = 1; }, 'dir']], 'Three receipts, one folder. Say “put it back” if you hate it.'],
-    ['Music', 'Turn it down, I’m on the phone.', [['Volume down', 60, () => { w.vol = 18; }, 'vol']], 'Shh. That took 60 ms.'], ['Settings', 'Show me where dark mode is.', [['Looking', 340, () => {}, 'dark']], 'Right there. You do the honors.']];
+  const J = [['Mail', 'Email Sam that lunch moves to Friday at noon.', [['Writing to Sam', 346, () => { w.to = 'Sam'; }], ['Adding a subject', 900, () => { w.sub = 'Lunch on Friday'; }], ['Typing the message', 800, () => { w.body = 'Hi Sam, lunch moves to Friday at noon. See you there.'; }], ['?Send this to Sam?', 800, () => { w.sent = 1; }, 'send']], 'Sent. Sam has been warned.', 'Not sent. It stays a draft, and our secret.'],
+    ['Files', 'Put the PDFs in a folder called Receipts.', [['Making the folder', 346, () => { w.dir = 1; }, 'dir'], ['Moving three PDFs', 800, () => { w.in = 1; }, 'dir']], 'Three receipts, one folder. Say “put it back” if you hate it.'],
+    ['Music', 'Turn it down, I’m on the phone.', [['Volume down', 60, () => { w.vol = 18; }, 'vol']], 'Shh. That took 60 ms.'], ['Settings', 'Show me where dark mode is.', [['Looking', 346, () => {}, 'dark']], 'Right there. You do the honors.']];
   const show = (s, a, b) => { dee.set(s); $('ct').textContent = a; $('cs').textContent = b; }, paint = () => { scene.innerHTML = S[J[pick][0]](); $('appname').textContent = $('wname').textContent = J[pick][0]; dock.querySelectorAll('svg').forEach(a => a.classList.toggle('on', a.dataset.app === J[pick][0])); dock.style.setProperty('--i', ['Files', 'Mail', 'Music', 'Settings'].indexOf(J[pick][0])); };
   const circle = at => { const el = at && scene.querySelector(`[data-at=${at}]`); ring.classList.toggle('on', !!el); ptr.classList.remove('tap'); if (!el) { if (!at) ptr.style.left = ptr.style.top = ''; return; } const a = el.getBoundingClientRect(), m = mac.getBoundingClientRect(); if (J[pick][0] !== 'Settings') { ptr.style.left = a.left - m.left + a.width * .72 + 'px'; ptr.style.top = a.top - m.top + a.height * .6 + 'px'; void ptr.getBoundingClientRect(); ptr.classList.add('tap'); } Object.assign(ring.style, { left: a.left - m.left - 9 + 'px', top: a.top - m.top - 9 + 'px', width: a.width + 18 + 'px', height: a.height + 18 + 'px' }); };
   const reset = n => { pick = n; run++; w = {}; reply = null; yes.hidden = true; circle(); paint(); show('idle', 'Ready', 'Hold the button and talk'); jobs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n)); };
@@ -77,14 +77,27 @@ const mini = new Dee($('mini'), 'working');
     if (!calmed) await sweep([{ opacity: 1, transform: `translateY(${mid}px)` }, { opacity: 0, transform: `translateY(${end}px)` }], 900); say.textContent = 'So: cool, dry, dark, repacked every 180 days, and have a friend check your pins. No pineapples.'; mini.set('done'); busy = false; };
 }
 
-// ---- The race
+// ---- The race. Dee rolls the whole road in 573 ms; the click sends you over it, and Dee stops where Dee was.
 {
-  const b = $('race'), words = $('racetxt'); let s = 'idle', t0, timer; const best = [];
-  const bars = ms => { const top = Math.max(ms, 340); $('l1').style.width = 340 / top * 100 + '%'; $('l2').style.width = Math.min(1, ms / top) * 100 + '%'; $('r2').textContent = `${ms} ms`; };
-  racing = () => { if (s === 'idle') return; clearTimeout(timer); s = 'idle'; b.classList.remove('wait'); b.classList.remove('go'); words.textContent = 'Stopped. Race again?'; };
-  const press = () => { if (s === 'idle') { s = 'wait'; b.classList.add('wait'); words.textContent = 'Wait for green...'; timer = setTimeout(() => { s = 'go'; b.classList.replace('wait', 'go'); words.textContent = 'NOW!'; t0 = performance.now(); }, 1400 + Math.random() * 2600); }
-    else if (s === 'wait') { clearTimeout(timer); s = 'idle'; b.classList.remove('wait'); words.textContent = 'Too early! Dee is laughing. Go again?'; }
-    else { const ms = Math.round(performance.now() - t0); s = 'idle'; b.classList.remove('go'); bars(ms); best.push(ms); words.textContent = ms < 340 ? `${ms} ms. You win. All you had to do was click. Dee had to read first. Again?` : `${ms} ms. Dee wins. Again?`; } };
+  const b = $('race'), DEE = 573, tap = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'; let s = 'idle', t0 = 0, timer, quiet = 0;
+  const say = (big, small, go = '') => { $('racetxt').textContent = big; $('racesub').textContent = small; if (go) $('racego').textContent = go; };
+  const put = (who, share, ms = 0) => { const i = $(who); i.style.transition = calmed || !ms ? 'none' : `left ${ms}ms linear`; i.getBoundingClientRect(); i.style.left = share * 100 + '%'; };
+  const to = next => { s = next; b.classList.toggle('wait', s === 'wait'); b.classList.toggle('go', s === 'go'); };
+  const line = () => { put('l1', 0); put('l2', 0); $('r1').textContent = $('r2').textContent = ''; };
+  racing = () => { if (s === 'idle') return; clearTimeout(timer); to('idle'); line(); say('Stopped', 'Press Start to race again.', 'Start'); };
+  const green = () => { to('go'); say(`${tap} now!`, 'Go, go, go!'); t0 = performance.now(); put('l1', 1, DEE); };
+  const press = () => {
+    const now = performance.now();
+    if (now < quiet) return;                      // a double click is one click
+    if (s === 'idle') { line(); to('wait'); quiet = now + 350; say('Wait for green...', `Don't ${tap.toLowerCase()} yet.`); timer = setTimeout(green, 1600 + Math.random() * 2400); return; }
+    quiet = now + 600;
+    if (s === 'wait') { clearTimeout(timer); to('idle'); say('Too early!', 'The lights were still red. Wait until they turn green.', 'Try again'); return; }
+    const ms = Math.max(1, Math.round(now - t0)); to('idle');
+    put('l1', Math.min(1, ms / DEE)); put('l2', 1, 140); $('r1').textContent = `${DEE} ms`; $('r2').textContent = `${ms} ms`;
+    if (ms < DEE) say('You win!', `You beat Dee by ${DEE - ms} milliseconds. To be fair, Dee had to read first.`, 'Race again');
+    else if (ms === DEE) say("It's a tie!", 'Same time, to the millisecond. Nobody will believe you.', 'Race again');
+    else say('Dee wins!', `Dee was ${ms - DEE} milliseconds faster, and had to read first.`, 'Race again');
+  };
   b.onpointerdown = e => { e.preventDefault(); b.focus({ preventScroll: true }); press(); }; b.onkeydown = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); } }; b.onclick = e => { if (!e.detail && e.pointerType === '') press(); };
 }
 new Dee($('lander'), 'done'); $('again').onclick = () => { scrollTo({ top: 0, behavior: calmed ? 'auto' : 'smooth' }); $('pull').focus({ preventScroll: true }); };
