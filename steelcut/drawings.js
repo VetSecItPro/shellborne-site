@@ -22,9 +22,9 @@ window.SteelCutArt = (() => {
 
   const screw = (g, x, y, r, turn = .6) => { dot(g, x + r * .15, y + r * .25, r * 1.12, '#0007'); dot(g, x, y, r, '#8b9c98'); dot(g, x - r * .15, y - r * .15, r * .72, '#a9b9b5'); line(g, [[x - Math.cos(turn) * r * .75, y - Math.sin(turn) * r * .75], [x + Math.cos(turn) * r * .75, y + Math.sin(turn) * r * .75]], '#2b3835', r * .34); };
 
-  // Odo keeps books. Tilda hangs curtains and foam, because rooms are her job.
+  // Caleb keeps books. Nora hangs curtains and foam, because rooms are her job.
   const ROOM = {
-    OC: (g, w, h) => {
+    CR: (g, w, h) => {
       g.fillStyle = slant(g, 0, 0, w, h, '#575034', '#3b3626', '#26231a'); g.fillRect(0, 0, w, h);
       g.fillStyle = '#ffffff07'; for (let x = 0; x < w; x += 24) g.fillRect(x, 0, 12, h);
       box(g, 18, 34, 92, 68, 2, '#1d1a12'); box(g, 23, 39, 82, 58, 1, '#8b7446'); poly(g, [[23, 97], [48, 62], [66, 82], [82, 70], [105, 97]], '#4c4a2f'); dot(g, 84, 54, 7, '#d9b566'); // a picture of a hill
@@ -32,7 +32,7 @@ window.SteelCutArt = (() => {
       line(g, [[62, 270], [62, 148]], '#17130d', 4); poly(g, [[42, 116], [82, 116], [94, 152], [30, 152]], '#d8b06a'); poly(g, [[42, 116], [54, 116], [46, 152], [30, 152]], '#f0d195'); // floor lamp
       g.fillStyle = '#120f0a'; g.fillRect(0, 246, w, 24); g.fillStyle = '#6b5434'; g.fillRect(0, 244, w, 4);
     },
-    TW: (g, w, h) => {
+    NE: (g, w, h) => {
       g.fillStyle = slant(g, 0, 0, w, h, '#7b4f3b', '#523527', '#30201a'); g.fillRect(0, 0, w, h);
       for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) { const X = 338 + x * 46, Y = 22 + y * 46; box(g, X + 2, Y + 3, 42, 42, 2, '#0004'); for (let k = 0; k < 6; k++) { const v = (x + y) % 2; g.fillStyle = k % 2 ? '#2e4a4c' : '#203536'; if (v) g.fillRect(X + k * 7, Y, 7, 42); else g.fillRect(X, Y + k * 7, 42, 7); } } // foam
       g.fillStyle = '#1d120d'; g.fillRect(0, 10, 128, 5); dot(g, 130, 12, 6, '#c69a55'); for (let i = 0; i < 9; i++) { const x = i * 13; g.fillStyle = slant(g, x, 0, 13, 0, '#a2604a', '#7c4434', '#4e2a21'); g.beginPath(); g.moveTo(x, 14); g.lineTo(x + 13, 14); g.quadraticCurveTo(x + 15 + R(i) * 4, 140, x + 13 + R(i + 3) * 5, 270); g.lineTo(x, 270); g.fill(); } // a thick curtain
@@ -43,7 +43,7 @@ window.SteelCutArt = (() => {
   const room = (g, who, x, y, w, h, r = 0) => { const z = Math.max(w / 480, h / 270); g.save(); g.beginPath(); g.roundRect(x, y, w, h, r); g.clip(); g.translate(x + w / 2 - 240 * z, y + h / 2 - 135 * z); g.scale(z, z); once(g, `room${who}`, 0, 0, 480, 270, ROOM[who], 3); g.restore(); };
 
   const face = (g, x, y, r, who) => {
-    if (r <= 0) return; const f = g.createRadialGradient(x - r * .4, y - r * .5, r * .1, x, y, r * 1.05), [a, b, c] = who === 'OC' ? ['#dcbb83', '#cba96f', '#b7935a'] : ['#e2bbab', '#d6aa98', '#c09280'];
+    if (r <= 0) return; const f = g.createRadialGradient(x - r * .4, y - r * .5, r * .1, x, y, r * 1.05), [a, b, c] = who === 'CR' ? ['#dcbb83', '#cba96f', '#b7935a'] : ['#e2bbab', '#d6aa98', '#c09280'];
     dot(g, x + r * .05, y + r * .09, r * 1.03, '#0005'); f.addColorStop(0, a); f.addColorStop(.6, b); f.addColorStop(1, c); dot(g, x, y, r, f);
     g.strokeStyle = '#fff5'; g.lineWidth = Math.max(.6, r * .025); g.beginPath(); g.arc(x, y, r * .97, Math.PI * .95, Math.PI * 1.7); g.stroke(); say(g, who, x, y + r * .04, r * .72, '#4a2f1d', 'center');
   };
