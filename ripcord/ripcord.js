@@ -77,14 +77,27 @@ const mini = new Dee($('mini'), 'working');
     if (!calmed) await sweep([{ opacity: 1, transform: `translateY(${mid}px)` }, { opacity: 0, transform: `translateY(${end}px)` }], 900); say.textContent = 'So: cool, dry, dark, repacked every 180 days, and have a friend check your pins. No pineapples.'; mini.set('done'); busy = false; };
 }
 
-// ---- The race
+// ---- The race. Dee rolls the whole road in 573 ms; the click sends you over it, and Dee stops where Dee was.
 {
-  const b = $('race'), words = $('racetxt'); let s = 'idle', t0, timer; const best = [];
-  const bars = ms => { const top = Math.max(ms, 573); $('l1').style.width = 573 / top * 100 + '%'; $('l2').style.width = Math.min(1, ms / top) * 100 + '%'; $('r2').textContent = `${ms} ms`; };
-  racing = () => { if (s === 'idle') return; clearTimeout(timer); s = 'idle'; b.classList.remove('wait'); b.classList.remove('go'); words.textContent = 'Stopped. Race again?'; };
-  const press = () => { if (s === 'idle') { s = 'wait'; b.classList.add('wait'); words.textContent = 'Wait for green...'; timer = setTimeout(() => { s = 'go'; b.classList.replace('wait', 'go'); words.textContent = 'NOW!'; t0 = performance.now(); }, 1400 + Math.random() * 2600); }
-    else if (s === 'wait') { clearTimeout(timer); s = 'idle'; b.classList.remove('wait'); words.textContent = 'Too early! Dee is laughing. Go again?'; }
-    else { const ms = Math.round(performance.now() - t0); s = 'idle'; b.classList.remove('go'); bars(ms); best.push(ms); words.textContent = ms < 573 ? `${ms} ms. You win. All you had to do was click. Dee had to read first. Again?` : `${ms} ms. Dee wins. Again?`; } };
+  const b = $('race'), DEE = 573, tap = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click'; let s = 'idle', t0 = 0, timer, quiet = 0;
+  const say = (big, small, go = '') => { $('racetxt').textContent = big; $('racesub').textContent = small; if (go) $('racego').textContent = go; };
+  const put = (who, share, ms = 0) => { const i = $(who); i.style.transition = calmed || !ms ? 'none' : `left ${ms}ms linear`; i.getBoundingClientRect(); i.style.left = share * 100 + '%'; };
+  const to = next => { s = next; b.classList.toggle('wait', s === 'wait'); b.classList.toggle('go', s === 'go'); };
+  const line = () => { put('l1', 0); put('l2', 0); $('r1').textContent = $('r2').textContent = ''; };
+  racing = () => { if (s === 'idle') return; clearTimeout(timer); to('idle'); line(); say('Stopped', 'Press Start to race again.', 'Start'); };
+  const green = () => { to('go'); say(`${tap} now!`, 'Go, go, go!'); t0 = performance.now(); put('l1', 1, DEE); };
+  const press = () => {
+    const now = performance.now();
+    if (now < quiet) return;                      // a double click is one click
+    if (s === 'idle') { line(); to('wait'); quiet = now + 350; say('Wait for green...', `Don't ${tap.toLowerCase()} yet.`); timer = setTimeout(green, 1600 + Math.random() * 2400); return; }
+    quiet = now + 600;
+    if (s === 'wait') { clearTimeout(timer); to('idle'); say('Too early!', 'The lights were still red. Wait until they turn green.', 'Try again'); return; }
+    const ms = Math.max(1, Math.round(now - t0)); to('idle');
+    put('l1', Math.min(1, ms / DEE)); put('l2', 1, 140); $('r1').textContent = `${DEE} ms`; $('r2').textContent = `${ms} ms`;
+    if (ms < DEE) say('You win!', `You beat Dee by ${DEE - ms} milliseconds. To be fair, Dee had to read first.`, 'Race again');
+    else if (ms === DEE) say("It's a tie!", 'Same time, to the millisecond. Nobody will believe you.', 'Race again');
+    else say('Dee wins!', `Dee was ${ms - DEE} milliseconds faster, and had to read first.`, 'Race again');
+  };
   b.onpointerdown = e => { e.preventDefault(); b.focus({ preventScroll: true }); press(); }; b.onkeydown = e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); } }; b.onclick = e => { if (!e.detail && e.pointerType === '') press(); };
 }
 new Dee($('lander'), 'done'); $('again').onclick = () => { scrollTo({ top: 0, behavior: calmed ? 'auto' : 'smooth' }); $('pull').focus({ preventScroll: true }); };
