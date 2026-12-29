@@ -9,10 +9,11 @@ import re
 
 import signup
 import book_pages
+import course_pages
 import music_pages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# The menu is Home, Apps, Music, Books. A new app goes in this list and nowhere else.
+# The menu is Home, Apps, Courses, Books, Music. A new app goes in this list and nowhere else.
 APPS = [("ripcord", "Ripcord", "Clicks, types, finds, answers"), ("ferry", "Ferry", "Every inbox, minus the fakes"), ("porchlight", "Porchlight", "Finds, reads up, asks nicely"),
         ("steelcut", "SteelCut", "Podcasts and video lessons"), ("quillby", "Quillby", "Plan, write, check, listen"), ("vocalina", "Vocalina", "Edit lyrics, play albums, make the videos")]
 # What each app is for, beside its name on its own page and on the home page. Two words, three at most.
@@ -52,7 +53,7 @@ def bar(path):
     apps = "".join(f'<li><a href="/{p}/"{" aria-current=\"page\"" if p == here else ""}><img src="/{p}/{p}-icon.webp?v=2" alt="" width="104" height="104"><span><b>{n}</b><small>{d}</small></span></a></li>' for p, n, d in APPS)
     on = ' class="on"' if here in [p for p, _n, _d in APPS] else ""
     return f"""<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
-<nav aria-label="Site">{link("/", "Home")}<details class="apps-menu"><summary{on}>Apps</summary><ul>{apps}</ul></details>{link("/music/", "Music")}{link("/books/", "Books")}</nav></header>"""
+<nav aria-label="Site">{link("/", "Home")}<details class="apps-menu"><summary{on}>Apps</summary><ul>{apps}</ul></details>{link("/courses/", "Courses")}{link("/books/", "Books")}{link("/music/", "Music")}</nav></header>"""
 
 
 FOOT = """<footer class="foot"><span>shellborne.dev, built and used by Anouar Bencheqroun, founder of <a href="https://steelmotionllc.com">Steel Motion LLC</a>. Personal tools, not a commercial service.</span>
@@ -173,7 +174,7 @@ def main():
         "privacy/index.html": legal("/privacy/", "Privacy policy"),
         "terms/index.html": legal("/terms/", "Terms of service"),
     }
-    pages |= music_pages.pages(head, bar, FOOT) | book_pages.pages(head, bar, FOOT)
+    pages |= music_pages.pages(head, bar, FOOT) | book_pages.pages(head, bar, FOOT) | course_pages.pages(head, bar, FOOT)
     (ROOT / "music/songs.json").write_text(music_pages.songs_index())
     addresses = "".join(f"<url><loc>https://shellborne.dev/{rel.removesuffix('index.html')}</loc></url>\n" for rel in pages)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{addresses}</urlset>\n')

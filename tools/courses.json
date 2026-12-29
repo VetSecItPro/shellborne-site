@@ -1,0 +1,17 @@
+{
+ "read": "2026-12-28",
+ "catalog": "https://steelmotionllc.com/learn/courses",
+ "preview": "https://steelmotionllc.com/learn/courses/sec-plus-801/preview",
+ "courses": [
+  {"id": "sec-plus-801", "name": "Security+", "code": "SY0-801", "by": "CompTIA", "lessons": 44, "price": 29, "exam": 90, "bank": "3,100", "color": "#F08A70", "for": "The place to start in security, on the newest version of the exam.", "art": "lock",
+   "q": "An email says your account closes in one hour unless you sign in. What is it counting on?", "a": ["Your password being short", "You being in a hurry", "Your computer being old"], "right": 1, "why": "People in a hurry don't check the link."},
+  {"id": "sec-plus-701", "name": "Security+", "code": "SY0-701", "by": "CompTIA", "lessons": 44, "price": 15, "exam": 90, "bank": "2,300", "color": "#D8B26A", "for": "The same start in security, for anyone already studying the 701 version.", "art": "gate",
+   "q": "You compare a file's hash today with the one from last week. What does that tell you?", "a": ["Whether the file changed", "Who wrote the file", "Where the file is stored"], "right": 0, "why": "Change one letter and the hash comes out different."},
+  {"id": "cysa-plus", "name": "CySA+", "code": "CS0-004", "by": "CompTIA", "lessons": 43, "price": 39, "exam": 85, "bank": "1,300", "color": "#7FD3DD", "for": "For the person watching the screens: reading what the tools say, and deciding what matters.", "art": "scope",
+   "q": "A laptop contacts the same unknown address every 60 seconds, all night long. What does that look like?", "a": ["Somebody working late", "A slow printer", "Malware calling home"], "right": 2, "why": "People aren't that regular. Software checking in for orders is."},
+  {"id": "aws-saa", "name": "AWS Solutions Architect", "code": "SAA-C03", "by": "AWS", "lessons": 414, "price": 49, "exam": 65, "bank": "1,100", "color": "#FFA43A", "for": "You build one system, piece by piece, until the whole thing makes sense.", "art": "cloud",
+   "q": "A whole data center goes dark. What keeps your app running?", "a": ["A bigger server", "Copies in another Availability Zone", "A longer password"], "right": 1, "why": "One zone fails, another one answers."},
+  {"id": "cissp", "name": "CISSP", "code": "ISC2", "by": "ISC2", "lessons": 71, "price": 69, "exam": 125, "bank": "4,500", "color": "#C5DC7A", "for": "For people who know the technology and now have to make the decisions.", "art": "wheel",
+   "q": "There's a fire in the server room. What do you save first?", "a": ["The people", "The backups", "The servers"], "right": 0, "why": "Always the people. Everything else can be bought again."}
+ ]
+}
