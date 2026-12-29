@@ -10,6 +10,8 @@
     const show = i => { if (i === at) return; at = i; const w = words[i].slice(0, N).padEnd(N); board.style.setProperty('--c', colors[i]); tiles.forEach((t, k) => t.classList.toggle('on', k === i)); cells.forEach((x, k) => { if (calm.matches) { x.run++; for (const e of [x.u, x.d, x.f, x.g]) e.textContent = w[k]; x.now = w[k]; } else flip(x, w[k], k * 34); }); };
     const stop = () => { clearInterval(timer); timer = 0; };
     tiles.forEach((t, i) => { t.addEventListener('pointerenter', () => { stop(); show(i); }); t.addEventListener('focusin', () => { stop(); show(i); }); });
+    // Move along the row and the view behind each window shifts a little, the way it does from a seat.
+    const row = tiles[0]?.parentElement; if (row && !calm.matches) row.addEventListener('pointermove', e => { const r = row.getBoundingClientRect(); row.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); row.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
     board.addEventListener('click', () => { stop(); show((at + 1) % words.length); });
     if (!calm.matches) setTimeout(() => { let n = 0; const next = () => { if (document.documentElement.classList.contains('hold') || n >= words.length) return stop(); show(n++); }; if (at < 0) { next(); timer = setInterval(next, 2600); } }, 1300);
   }

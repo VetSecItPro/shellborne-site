@@ -140,6 +140,14 @@ def whole(name, path):
         html = html.replace("<!-- lamp -->", lamp).replace("<!-- machine -->", art("steelcut", 'id="machine"'))
         for mark in ("boat.svg", "houses.html"):  # drawn by the app pages' own scripts, kept here as plain markup
             html = html.replace(f"<!-- {mark} -->", (ROOT / "tools/art" / mark).read_text().strip())
+        # The night scene uses the same boat, machine and house again. Their ids get a new name, so no id is on the page twice.
+        def twin(svg):
+            return re.sub(r'(\bid="|url\(#|href="#)', r'\1n-', svg)
+        houses = (ROOT / "tools/art/houses.html").read_text()
+        house = houses[houses.rindex('<svg class="house"'):]
+        html = html.replace("<!-- boat2 -->", twin((ROOT / "tools/art/boat.svg").read_text().strip())).replace("<!-- machine2 -->", twin(art("steelcut", 'id="machine"')))
+        html = html.replace("<!-- house2 -->", house[:house.index("</svg>") + 6])
+        assert "2 -->" not in html
         assert "<!-- lamp" not in html and "<!-- machine" not in html
         assert html.count('class="for"') == len(APPS)
     html = html.replace('<link rel="stylesheet" href="/assets/site.css">', '<link rel="stylesheet" href="/assets/site.css">\n<script src="/assets/travel.js"></script>')
