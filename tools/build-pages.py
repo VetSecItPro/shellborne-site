@@ -49,7 +49,7 @@ def bar(path):
         now = ' aria-current="page"' if h == path else ' aria-current="true"' if h != "/" and path.startswith(h) else ""
         return f'<a href="{h}"{now}>{t}</a>'
     here = path.strip("/")
-    apps = "".join(f'<li><a href="/{p}/"{" aria-current=\"page\"" if p == here else ""}><img src="/{p}/{p}-icon.webp" alt="" width="104" height="104"><span><b>{n}</b><small>{d}</small></span></a></li>' for p, n, d in APPS)
+    apps = "".join(f'<li><a href="/{p}/"{" aria-current=\"page\"" if p == here else ""}><img src="/{p}/{p}-icon.webp?v=2" alt="" width="104" height="104"><span><b>{n}</b><small>{d}</small></span></a></li>' for p, n, d in APPS)
     on = ' class="on"' if here in [p for p, _n, _d in APPS] else ""
     return f"""<header class="bar"><a class="home" href="/"><img src="/mark/shellborne-mark.svg" alt="" width="30" height="30">shellborne</a>
 <nav aria-label="Site">{link("/", "Home")}<details class="apps-menu"><summary{on}>Apps</summary><ul>{apps}</ul></details>{link("/music/", "Music")}{link("/books/", "Books")}</nav></header>"""

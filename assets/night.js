@@ -35,7 +35,7 @@
     const add = (...b) => { bits.push(...b); raf ||= requestAnimationFrame(loop); };
 
     const say = (i, s) => { if (i === 3 && !calm.matches) { talk.classList.remove('up'); later(5000, () => speak(i, s)); } else speak(i, s); }; // Dee is busy flying, and talks after landing
-    const speak = (i, s) => { talk.textContent = s; const [x] = at(bs[i], .5, 0), m = talk.offsetWidth / 2 + 14; talk.style.left = Math.max(m, Math.min(W - m, x)) + 'px'; again(talk, 'up'); clearTimeout(say.t); say.t = setTimeout(() => talk.classList.remove('up'), 2900); };
+    const speak = (i, s) => { talk.textContent = s; const [x] = at(bs[i], .5, 0), m = talk.offsetWidth / 2 + 14; const L = night.scrollLeft, at2 = Math.max(L + m, Math.min(L + night.clientWidth - m, x)); talk.style.left = at2 + 'px'; talk.style.setProperty('--tail', Math.max(-m + 40, Math.min(m - 40, x - at2)) + 'px'); again(talk, 'up'); clearTimeout(say.t); say.t = setTimeout(() => talk.classList.remove('up'), 2900); };
     const ACT = [
       () => { const [x, y] = at(who[0], .95, .18); for (let i = 0; i < 9; i++) add({ kind: 'note', x, y, k: i * 2 % 5, wx: x + 60 + i * 9, v: rnd(210, 260), c: HUE[i % 5], two: i % 3 === 2, wait: i * .27 }); who.forEach((w, i) => i && later(700 + i * 260, () => { if (!w.classList.contains('jump')) again(w, 'sway'); })); },
       () => { const [x, y] = at(who[1], .88, .2), [tx, ty] = at($('.booth'), .5, .04); ['um', 'uh', 'like', 'you know', 'so, um'].forEach((s, i) => add({ kind: 'word', s, x, y, tx, ty: ty - 8, wait: i * .5 })); later(600, () => again($('.booth'), 'run')); },
