@@ -13,8 +13,8 @@ import music_pages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The menu is Home, Apps, Music, Books. A new app goes in this list and nowhere else.
-APPS = [("vocalina", "Vocalina", "Edit lyrics, play albums, make the videos"), ("quillby", "Quillby", "Plan, write, check, listen"), ("steelcut", "SteelCut", "One call in, a whole show out"),
-        ("ferry", "Ferry", "Every inbox, minus the fakes"), ("ripcord", "Ripcord", "Clicks, types, finds, answers"), ("porchlight", "Porchlight", "Finds, reads up, asks nicely")]
+APPS = [("ripcord", "Ripcord", "Clicks, types, finds, answers"), ("ferry", "Ferry", "Every inbox, minus the fakes"), ("porchlight", "Porchlight", "Finds, reads up, asks nicely"),
+        ("steelcut", "SteelCut", "One call in, a whole show out"), ("quillby", "Quillby", "Plan, write, check, listen"), ("vocalina", "Vocalina", "Edit lyrics, play albums, make the videos")]
 # What each app is for, beside its name on its own page and on the home page. Two words, three at most.
 FOR = {"vocalina": "lyric studio", "quillby": "novel studio", "steelcut": "podcast studio", "ferry": "private email", "ripcord": "voice assistant", "porchlight": "customer scout"}
 # Pages drawn as one file each in tools/pages/; only the menu is shared with them.
