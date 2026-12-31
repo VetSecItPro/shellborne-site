@@ -12,7 +12,6 @@
    "price": 29,
    "exam": 90,
    "bank": "3,100",
-   "ink": "#19d3ee",
    "minutes": 90,
    "exam_parts": [
     [
@@ -37,17 +36,17 @@
     ]
    ],
    "short": "Security+ 801",
-   "tag": "start here",
-   "pitch": "New to security? This is your first day. I take you from what a password really does to how a company survives a bad night, on the newest version of the exam.",
-   "why": "The first three trusted whoever got past the door before. The database checked for itself.",
-   "q": "Three doors let the wrong person through. Why did the fourth one hold?",
-   "a": [
-    "It had a longer password",
-    "It asked its own question",
-    "It was the newest one"
+   "place": "The town office",
+   "call": "“Somebody clicked the link. Then everybody clicked the link.”",
+   "then": "I'll teach you what to shut off first, who to call, and how it got in. You don't need any background. We start at zero.",
+   "you": "I'm new to all this",
+   "hook": "This is your first day in security, and I'm walking in with you.",
+   "able": [
+    "Spot the trick before anybody clicks",
+    "Shut the right thing off when it goes wrong",
+    "Talk security like you've been here a while"
    ],
-   "right": 1,
-   "alt": "Three red doors marked Failed and a green one marked Held, between an intruder's laptop and the data"
+   "ink": "#19d3ee"
   },
   {
    "id": "aws-saa",
@@ -58,7 +57,6 @@
    "price": 49,
    "exam": 65,
    "bank": "1,100",
-   "ink": "#5a9dff",
    "minutes": 130,
    "exam_parts": [
     [
@@ -79,17 +77,17 @@
     ]
    ],
    "short": "AWS Architect",
-   "tag": "build it with me",
-   "pitch": "We build one system together, piece by piece, until it makes sense. There are 36 labs in your own AWS account, and early on I show you how to avoid a surprise bill.",
-   "why": "Lose one zone and the other two take over its share. That empty third is what saves you.",
-   "q": "Your app runs in three zones and any one of them could go down. How full can each one be?",
-   "a": [
-    "One third",
-    "Two thirds",
-    "All the way"
+   "place": "The data center",
+   "call": "“We're down. And the sale started at midnight.”",
+   "then": "I'll teach you to build it so one part can break and nobody notices. We put it together piece by piece, in your own AWS account.",
+   "you": "I want to build in the cloud",
+   "hook": "We build one real system together, a piece at a time, until it stands up by itself.",
+   "able": [
+    "Build it so one thing can break and nobody notices",
+    "Get your hands dirty in 36 labs",
+    "Keep the bill from surprising you"
    ],
-   "right": 1,
-   "alt": "Three zones, each two thirds full with the rest kept in reserve, and one of them lost"
+   "ink": "#5a9dff"
   },
   {
    "id": "cysa-plus",
@@ -100,7 +98,6 @@
    "price": 39,
    "exam": 85,
    "bank": "1,300",
-   "ink": "#ff7a72",
    "minutes": 165,
    "exam_parts": [
     [
@@ -121,17 +118,17 @@
     ]
    ],
    "short": "CySA+",
-   "tag": "the night shift",
-   "pitch": "An alert goes off. Is it nothing, or the start of something? You learn to read the tools, decide, and write it up.",
-   "why": "B shakes up its timing, so it looks messy, like a person. That's why the clock can't be your only clue.",
-   "q": "A and B are malware calling home. Which one gets past an alarm that looks for perfect timing?",
-   "a": [
-    "Line A",
-    "Line B",
-    "Neither one"
+   "place": "The night watch",
+   "call": "“One laptop keeps calling the same address. Every minute. All night.”",
+   "then": "I'll teach you to tell noise from trouble, and to say it so people do something about it.",
+   "you": "I want to catch them",
+   "hook": "The alarm goes off at 3 in the morning, and this time it's yours.",
+   "able": [
+    "Tell noise from the start of something",
+    "Follow the trail through real tool output",
+    "Write a report people actually act on"
    ],
-   "right": 1,
-   "alt": "Three timelines: A with even ticks, B with uneven ticks, and C, a person browsing"
+   "ink": "#ff7a72"
   },
   {
    "id": "cissp",
@@ -142,7 +139,6 @@
    "price": 69,
    "exam": 125,
    "bank": "4,500",
-   "ink": "#1fe08f",
    "minutes": 180,
    "exam_parts": [
     [
@@ -179,17 +175,17 @@
     ]
    ],
    "short": "CISSP",
-   "tag": "make the call",
-   "pitch": "Two answers look right, and you have to pick the better one. That's the job, and that's the exam. I hold this one myself.",
-   "why": "A wrong number looks just like a right one. So you need a way to notice.",
-   "q": "Somebody changes the amounts on your invoices. Nothing leaked and nothing is missing. Which one is it?",
-   "a": [
-    "Disclosure",
-    "Alteration",
-    "Destruction"
+   "place": "Headquarters",
+   "call": "“They want money by nine. Do we pay?”",
+   "then": "Everybody in the room has an opinion. I'll teach you to weigh it, make the call, and say why.",
+   "you": "I want to run the place",
+   "hook": "You already know the tech. This is where you learn to decide.",
+   "able": [
+    "Pick the best answer when two of them look right",
+    "Say no to the boss, and say why",
+    "Think like the person who has to answer for it"
    ],
-   "right": 1,
-   "alt": "Three attacks side by side: disclosure, alteration and destruction"
+   "ink": "#1fe08f"
   },
   {
    "id": "sec-plus-701",
@@ -200,7 +196,6 @@
    "price": 15,
    "exam": 90,
    "bank": "2,300",
-   "ink": "#ff6aa9",
    "minutes": 90,
    "exam_parts": [
     [
@@ -225,17 +220,17 @@
     ]
    ],
    "short": "Security+ 701",
-   "tag": "finish what you started",
-   "pitch": "Halfway through the 701 already? Finish it. That exam retires on June 11, 2027, so don't wait around.",
-   "why": "One small change and the hash comes out different. It can't tell you who did it, or why.",
-   "q": "Today's hash doesn't match last week's. What do you know for sure?",
-   "a": [
-    "Somebody broke in",
-    "The file changed",
-    "The file was copied"
+   "place": "The front gate",
+   "call": "“He says he's here for the printer. We don't have a printer guy.”",
+   "then": "I'll teach you who gets in, who doesn't, and how to prove it. Already studying for the 701? Let's finish it.",
+   "you": "I already started the 701",
+   "hook": "You've done the hard part. Let's get you over the line before June 11, 2027.",
+   "able": [
+    "Finish the exam you already started",
+    "Know who gets in and who doesn't",
+    "Take a full practice exam before the real one"
    ],
-   "right": 1,
-   "alt": "The same message gives the same hash; changing 10 AM to 11 AM gives a different one"
+   "ink": "#ff6aa9"
   }
  ],
  "made": {

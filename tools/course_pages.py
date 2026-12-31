@@ -24,67 +24,72 @@ def full(c):
     return c["name"] if c["code"] == "ISC2" else f'{c["name"]} {c["code"]}'
 
 
-def ask():
-    """The opening object: one question from each course, and Anouar answers back."""
-    tabs = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}" style="--c:{c["ink"]}">{e(c["short"])}</button>' for n, c in enumerate(COURSES))
-    def one(n, c):
-        answers = "".join(f'<button type="button"{" data-right" if i == c["right"] else ""}>{e(a)}</button>' for i, a in enumerate(c["a"]))
-        return f"""<div class="one{"" if n else " on"}" style="--c:{c["ink"]}"><div class="art"><img src="/courses/art/q-{c["id"]}.webp" width="1170" height="532" alt="{e(c["alt"])}"{"" if n == 0 else " loading=\"lazy\""}></div>
-<div class="talk" role="group" aria-label="A question from {e(full(c))}"><p class="q">{e(c["q"])}</p><div class="answers">{answers}</div><p class="reply" role="status" data-right="{e(c["why"])}" data-wrong="Not that one. {e(c["why"])}">That's one of my drawings. Pick an answer and I'll tell you why.</p></div></div>"""
-    return f"""<div class="desk"><div class="picks needs-js" role="group" aria-label="Pick a course to get a question from">{tabs}</div>{"".join(one(n, c) for n, c in enumerate(COURSES))}</div>"""
-
-
 def hero():
-    return f"""<section class="hero"><div class="v two"><div class="words"><h1>Pull up a chair.</h1>
-<div class="me"><img src="/courses/art/anouar.webp" width="240" height="240" alt="Anouar Bencheqroun"><p>I'm Anouar. I did IT in the Army for 20 years, then moved into cloud security. Now I teach it.</p></div>
-<p>I made five courses, and I wrote them the way I'd explain it to you across a table. Something goes wrong, I draw it, and we work out why. Try one.</p>
-<p class="go"><a class="btn main" href="#five">See the five courses</a>{out(DATA["preview"], "Read a free lesson", "btn")}</p></div>{ask()}</div></section>"""
+    doors = "".join(f'<li><button type="button" class="door" data-id="{c["id"]}" aria-pressed="false" style="--c:{c["ink"]}"><b>{e(c["place"])}</b><span>{e(c["short"])}</span></button></li>' for c in COURSES)
+    told = "".join(f"""<div class="told{"" if n else " on"}" style="--c:{c["ink"]}"><p class="call">{e(c["call"])}</p><p class="then">{e(c["then"])} <a href="#{c["id"]}">That's {e(c["short"])}</a></p></div>""" for n, c in enumerate(COURSES))
+    return f"""<section class="nightfall"><div class="v two say"><h1>Be the one they call.</h1><div><p>It's the middle of the night, something's wrong, and somebody has to know what to do. I'm Anouar. I teach people to be that somebody.</p><p>Five places need help right now. Go on, pick up. The first four lessons of every course are free.</p></div></div>
+<div class="night"><canvas aria-hidden="true"></canvas><ul class="doors" aria-label="Five calls to answer">{doors}</ul></div>
+<div class="v line"><div class="calls" role="status">{told}</div><div class="pick needs-js"><button type="button" class="btn gold" id="answer">Answer the next call</button><span id="left">5 calls waiting</span></div></div></section>"""
+
+
+def story():
+    return """<section class="band moment"><div class="v"><p>You know how it goes. You buy the course. It's sixty hours of video. You watch it at double speed and it feels like learning.</p><p>Then somebody at work asks you a real question, and you've got nothing.</p><p class="end">So I don't start with a slide. I start with something going wrong.</p></div></section>"""
 
 
 def five():
+    asks = "".join(f'<button type="button" aria-pressed="false" data-id="{c["id"]}" style="--c:{c["ink"]}">{e(c["you"])}</button>' for c in COURSES)
     def card(c):
-        return f"""<li><a class="card" id="{c["id"]}" style="--c:{c["ink"]}" href="{DATA["catalog"]}/{c["id"]}" target="_blank" rel="noopener" aria-label="{e(full(c))}, ${c["price"]}, on the Steel Motion site (new tab)"><span class="pic"><img src="/courses/art/{c["id"]}.webp" width="1200" height="500" alt="" loading="lazy"></span>
-<h3>{e(c["short"])} <small>{e(c["tag"])}</small></h3><p>{e(c["pitch"])}</p>
-<dl><div><dt>Inside</dt><dd>{c["lessons"]} lessons, {c["bank"]}+ practice questions</dd></div><div><dt>Practice exam</dt><dd>{c["exam"]} questions in {c["minutes"]} minutes</dd></div></dl><span class="buy"><b>${c["price"]}</b><span>See the course</span></span></a></li>"""
-    return f"""<section class="band" id="five"><div class="v"><h2>Here are all five</h2><p>New to this? Start with Security+ 801. Already working in it? Pick the exam you need next.</p><ul class="cards">{"".join(card(c) for c in COURSES)}</ul></div></section>"""
+        able = "".join(f"<li>{e(a)}</li>" for a in c["able"])
+        return f"""<li class="card" id="{c["id"]}" style="--c:{c["ink"]}"><div class="pic"><img src="/courses/art/{c["id"]}.webp" width="1200" height="500" alt="" loading="lazy"></div>
+<h3>{e(c["short"])}</h3><p class="hook">{e(c["hook"])}</p><ul class="able">{able}</ul><p class="small">{c["lessons"]} lessons, {c["bank"]}+ practice questions, and a full practice exam.</p>
+<div class="buy"><a href="{DATA["catalog"]}/{c["id"]}" target="_blank" rel="noopener" aria-label="{e(full(c))}, ${c["price"]}, on the Steel Motion site (new tab)"><b>${c["price"]}</b>first four lessons free</a><a class="free" href="{DATA["catalog"]}/{c["id"]}/preview" target="_blank" rel="noopener" aria-label="Try {e(full(c))} free, on the Steel Motion site (new tab)">Try it free</a></div></li>"""
+    return f"""<section class="band" id="five"><div class="v"><h2>So, where are you right now?</h2><p>Tell me, and I'll point you to the right one.</p><div class="asks needs-js" role="group" aria-label="Where are you right now?">{asks}</div><ul class="cards">{"".join(card(c) for c in COURSES)}</ul></div></section>"""
 
 
-INSIDE = [("read", "It starts with a bad morning", "It's Monday, 06:50, and somebody who left on Friday is still signed in. You figure it out with me first, and the rule comes after.", "A lesson page that opens with a story about a contractor account still connected on a Monday morning", 1170, 1170),
-          ("draw", "Then I draw it", "4,154 drawings across the five courses. If I can't draw it, I haven't explained it yet.", "A drawing in the lesson: the same night as a timeline, from Friday to 06:58", 1170, 824),
-          ("answer", "Then I ask you", "Every lesson ends with questions, and every answer comes with the reason. More than 12,500 of them.", "Practice questions at the end of a lesson", 1170, 1170),
-          ("exam", "Then you sit the exam", "Full length, on the clock, like the real one. After that it takes you back to what you missed.", "The practice exam artwork: a person at a desk with an answer sheet and a large stopwatch", 1200, 500)]
+BEATS = [("phone", "First, it breaks", "We open with trouble. An alert, a bad email, a server that won't come back. You're in it before you've had time to get bored."),
+         ("desk", "Then we sit down", "I explain it the way I'd explain it to you across a table. Plain words. I draw it if you need to see it. Then I ask you, because that's how it sticks."),
+         ("clock", "Then you're on your own", "A full practice exam, on the clock, with nobody helping. You'll hate me for an hour or two. Then the real one won't be your first time against the clock.")]
 
 
-def inside():
-    rows = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}"><b>{e(t)}</b><span>{e(p)}</span></button>' for n, (_i, t, p, _a, _w, _h) in enumerate(INSIDE))
-    shots = "".join(f'<img class="{i}{"" if n else " on"}" src="/courses/art/{i}.webp" width="{w}" height="{h}" alt="{e(a)}" loading="lazy">' for n, (i, _t, _p, a, w, h) in enumerate(INSIDE))
-    return f"""<section class="band dark" id="inside"><div class="v"><h2>What a lesson with me is like</h2><p>These are pictures of the real thing, from a lesson you can read for free.</p><div class="look"><div class="rows">{rows}</div><div class="window"><div class="top" aria-hidden="true"><i></i><i></i><i></i></div><div class="shots">{shots}</div></div></div></div></section>"""
+def how():
+    beats = "".join(f'<li class="beat {i}"><div class="thing"><img src="/courses/art/{i}.webp" width="900" height="600" alt="" loading="lazy"></div><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, t, p in BEATS)
+    return f"""<section class="band dusk" id="how"><div class="v"><h2>Here's how it goes with me</h2><ul class="beats">{beats}</ul></div></section>"""
+
+
+def paper():
+    c0 = COURSES[0]
+    which = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}" data-name="{e(full(c))}" style="--c:{c["ink"]}">{e(c["short"])}</button>' for n, c in enumerate(COURSES))
+    return f"""<section class="band" id="paper"><div class="v two"><div><h2>Go on, put your name on it</h2><p>Finish the lessons, get 75% on the practice exam, and you get a certificate with your name and a number on it. Anybody who doubts you can look it up.</p>
+<div class="needs-js"><label for="yourname">Your name</label><input id="yourname" type="text" maxlength="34" autocomplete="off" placeholder="Type it, see how it looks"><div class="which" role="group" aria-label="Which course">{which}</div></div><p class="small">This one is just for looks, and your name stays on this page. The real one is a certificate of completion from Steel Motion. The CompTIA, ISC2 or AWS certification comes from their own exam.</p></div>
+<div class="paper" style="--c:{c0["ink"]}"><p class="k">Steel Motion Learn</p><p class="ti">Certificate of Completion</p><p>This certifies that</p><p class="who" id="onpaper">Your name here</p><p>has completed</p><p class="which-one" id="paperfor">{e(full(c0))}</p><p class="k">Sample</p><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 4l9 9 12-5 6 11 13-1 2 13 12 5-3 12 9 9-8 10 5 12-11 7 1 13-13 2-5 12-12-3-9 9-10-8-12 5-7-11-13 1-2-13-12-5 3-12-9-9 8-10-5-12 11-7-1-13 13-2 5-12 12 3z"/><circle cx="60" cy="60" r="35"/><path class="tick" d="M44 61l11 11 21-24"/></svg></div></div></section>"""
 
 
 def why():
     m = DATA["made"]
     low, high = min(c["price"] for c in COURSES), max(c["price"] for c in COURSES)
-    return f"""<section class="band" id="why"><div class="v two even"><div><h2>Why learn it from me</h2>
-<p>I did this for a living before I taught it. Networks on four continents, then the cloud, then a CISSP of my own. So when something breaks in one of my lessons, it breaks the way it does at work.</p>
-<p>I built all of it: {m["lessons"]} lessons, the drawings, the exams, the site they run on. I use AI to help. I decide what goes in and how it's explained.</p>
-<p>Exams and tools change, so I keep track of {m["facts"]:,} facts that could go out of date, each with its source. When one changes, I fix your copy too.</p></div>
-<div><h2>The deal</h2><dl class="deal"><div><dt>Free first</dt><dd>The first four lessons of every course are open. See if you like how I explain things.</dd></div><div><dt>${low} to ${high}</dt><dd>You pay once per course and keep it, updates included. No subscription.</dd></div><div><dt>14 days</dt><dd>Changed your mind? You get your money back.</dd></div><div><dt>A certificate</dt><dd>Finish the lessons, get 75% on the practice exam, and it's yours. Anybody can check it's real.</dd></div></dl>
-<p class="go">{out(DATA["catalog"], "Go to the courses", "btn main")}</p></div></div>
-<p class="v small">The courses belong to my company, Steel Motion, and that's where you buy them. They're independent: CompTIA, ISC2 and AWS didn't make or endorse them. The official exam is booked and paid for separately, and nobody can promise you'll pass it.</p></section>"""
+    return f"""<section class="band dusk" id="why"><div class="v"><div class="two me"><div class="face"><img src="/courses/art/anouar.webp" width="240" height="240" alt="Anouar Bencheqroun"></div><div><h2>And who am I to teach you this?</h2>
+<p>I did IT in the Army for 20 years, on four continents. Phones, networks, the help desk, all of it. Then I moved into cloud security and earned my CISSP. So I'm not reading this to you out of somebody else's book.</p>
+<p>I wrote these courses, I built the site they run on, and I keep them up to date. AI helps me. I decide what's true and how you hear it.</p></div></div>
+<ul class="count"><li><b data-n="{m["lessons"]}">{m["lessons"]}</b><span>lessons, written so you can read them, not sit through them</span></li><li><b data-n="{m["diagrams"]}">{m["diagrams"]:,}</b><span>drawings, because some things you have to see</span></li><li><b data-n="{m["questions"].replace(",", "")}">{m["questions"]}+</b><span>practice questions, each with the reason why</span></li></ul></div></section>
+<section class="band last" id="deal"><div class="v"><h2>That phone's going to ring. Be ready.</h2><p class="big">The first four lessons of every course are free. If you like how I explain things, it's ${low} to ${high} for a course, once. No subscription. You keep it, updates included, and you have 14 days to change your mind.</p>
+<p class="go">{out(DATA["preview"], "Start with a free lesson", "btn gold")}{out(DATA["catalog"], "See the courses at Steel Motion", "btn")}</p>
+<p class="small">The courses belong to my company, Steel Motion, and that's where you buy them. They're independent: CompTIA, ISC2 and AWS didn't make or endorse them. You book and pay for the official exam separately, and nobody can promise you'll pass it.</p></div></section>"""
 
 
 def body():
     return f"""<main>
 {hero()}
+{story()}
 {five()}
-{inside()}
+{how()}
+{paper()}
 {why()}
 </main>"""
 
 
 def pages(head, bar, foot):
     title, desc, path = "Courses", "I'm Anouar, and I teach security and cloud. Five courses with a full practice exam each: Security+ 801 and 701, CySA+, CISSP and AWS Solutions Architect.", "/courses/"
-    return {"courses/index.html": head(title, desc, path, '<link rel="stylesheet" href="/courses/courses.css">\n') + "\n<body>\n" + bar(path) + "\n" + body() + '\n<script src="/courses/courses.js"></script>\n' + foot.replace("Personal tools, not a commercial service.", "The courses are sold by Steel Motion LLC.")}
+    return {"courses/index.html": head(title, desc, path, '<link rel="stylesheet" href="/courses/courses.css">\n') + "\n<body>\n" + bar(path) + "\n" + body() + '\n<script src="/courses/night.js"></script>\n<script src="/courses/courses.js"></script>\n' + foot.replace("Personal tools, not a commercial service.", "The courses are sold by Steel Motion LLC.")}
 
 
 def check():
