@@ -12,17 +12,7 @@
    "price": 29,
    "exam": 90,
    "bank": "3,100",
-   "for": "The place to start in security, on the newest version of the exam.",
-   "q": "An email says your account closes in one hour unless you sign in. What is it counting on?",
-   "a": [
-    "Your password being short",
-    "You being in a hurry",
-    "Your computer being old"
-   ],
-   "right": 1,
-   "why": "People in a hurry don't check the link.",
-   "wall": "#0d6f78",
-   "ink": "#aef5ea",
+   "ink": "#4fd8c8",
    "minutes": 90,
    "exam_parts": [
     [
@@ -45,7 +35,9 @@
      "Security Program Management and Oversight",
      14
     ]
-   ]
+   ],
+   "who": "I'm new to this.",
+   "say": "Start here. I take you from what a password really does to how a company stays standing on a bad day, on the newest version of the exam. No experience needed. If you can use a computer, you can start tonight."
   },
   {
    "id": "sec-plus-701",
@@ -56,17 +48,7 @@
    "price": 15,
    "exam": 90,
    "bank": "2,300",
-   "for": "The same start in security, for anyone already studying the 701 version. CompTIA retires that exam on June 11, 2027, so don't wait around.",
-   "q": "You compare a file's hash today with the one from last week. What does that tell you?",
-   "a": [
-    "Whether the file changed",
-    "Who wrote the file",
-    "Where the file is stored"
-   ],
-   "right": 0,
-   "why": "Change one letter and the hash comes out different.",
-   "wall": "#7d2350",
-   "ink": "#ffd0e4",
+   "ink": "#ff8fba",
    "minutes": 90,
    "exam_parts": [
     [
@@ -89,7 +71,9 @@
      "Security Program Management and Oversight",
      20
     ]
-   ]
+   ],
+   "who": "I already started the 701.",
+   "say": "Then finish it, and don't wait around. CompTIA retires that exam on June 11, 2027. Same ground, same way of teaching, priced for somebody who's halfway there."
   },
   {
    "id": "cysa-plus",
@@ -100,17 +84,7 @@
    "price": 39,
    "exam": 85,
    "bank": "1,300",
-   "for": "For the person watching the screens: reading what the tools say, and deciding what matters.",
-   "q": "A laptop contacts the same unknown address every 60 seconds, all night long. What does that look like?",
-   "a": [
-    "Somebody working late",
-    "A slow printer",
-    "Malware calling home"
-   ],
-   "right": 2,
-   "why": "People aren't that regular. Software checking in for orders is.",
-   "wall": "#a83c17",
-   "ink": "#ffd9a8",
+   "ink": "#ffa257",
    "minutes": 165,
    "exam_parts": [
     [
@@ -129,7 +103,9 @@
      "Reporting and Communication",
      16
     ]
-   ]
+   ],
+   "who": "I want to be the one who catches them.",
+   "say": "This is the night shift. You learn to read what the tools are telling you, decide what matters, and write it up so somebody does something about it."
   },
   {
    "id": "aws-saa",
@@ -140,17 +116,7 @@
    "price": 49,
    "exam": 65,
    "bank": "1,100",
-   "for": "You build one system, piece by piece, until the whole thing makes sense. It comes with 36 labs in your own AWS account.",
-   "q": "A whole data center goes dark. What keeps your app running?",
-   "a": [
-    "A bigger server",
-    "Copies in another Availability Zone",
-    "A longer password"
-   ],
-   "right": 1,
-   "why": "One zone fails, another one answers.",
-   "wall": "#2d5b93",
-   "ink": "#cfe6ff",
+   "ink": "#86b6ff",
    "minutes": 130,
    "exam_parts": [
     [
@@ -169,7 +135,9 @@
      "Design Cost-Optimized Architectures",
      20
     ]
-   ]
+   ],
+   "who": "I want to build in the cloud.",
+   "say": "We build one system together, piece by piece, until the whole thing makes sense. There are 36 labs you do in your own AWS account, and one of the first things I show you is how to not get a surprise bill."
   },
   {
    "id": "cissp",
@@ -180,17 +148,7 @@
    "price": 69,
    "exam": 125,
    "bank": "4,500",
-   "for": "For people who know the technology and now have to make the decisions.",
-   "q": "There's a fire in the server room. What do you save first?",
-   "a": [
-    "The people",
-    "The backups",
-    "The servers"
-   ],
-   "right": 0,
-   "why": "Always the people. Everything else can be bought again.",
-   "wall": "#1f6448",
-   "ink": "#ffd37a",
+   "ink": "#ffd05a",
    "minutes": 180,
    "exam_parts": [
     [
@@ -225,7 +183,9 @@
      "Software Development Security",
      10
     ]
-   ]
+   ],
+   "who": "I'm ready to make the decisions.",
+   "say": "You know the technology already. Now two answers are both right, and you have to pick the one a security leader would sign. I hold this one myself, and that shift is what I teach."
   }
  ],
  "made": {
