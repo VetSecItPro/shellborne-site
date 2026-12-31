@@ -4,6 +4,7 @@ Every fact is in tools/courses.json, read from the live catalog. Before a publis
 It compares lessons, prices, exam length and question counts with the live pages and says what changed.
 """
 import html
+import hashlib
 import json
 import pathlib
 import re
@@ -87,9 +88,14 @@ def body():
 </main>"""
 
 
+def own(name):
+    """The file's address with a mark that changes when the file does, so a browser never mixes an old one with a new page."""
+    return f"/courses/{name}?v={hashlib.sha256((ROOT / 'courses' / name).read_bytes()).hexdigest()[:8]}"
+
+
 def pages(head, bar, foot):
     title, desc, path = "Courses", "I'm Anouar, and I teach security and cloud. Five courses with a full practice exam each: Security+ 801 and 701, CySA+, CISSP and AWS Solutions Architect.", "/courses/"
-    return {"courses/index.html": head(title, desc, path, '<link rel="stylesheet" href="/courses/courses.css">\n') + "\n<body>\n" + bar(path) + "\n" + body() + '\n<script src="/courses/night.js"></script>\n<script src="/courses/courses.js"></script>\n' + foot.replace("Personal tools, not a commercial service.", "The courses are sold by Steel Motion LLC.")}
+    return {"courses/index.html": head(title, desc, path, '<link rel="stylesheet" href="' + own('courses.css') + '">\n') + "\n<body>\n" + bar(path) + "\n" + body() + '\n<script src="' + own('night.js') + '"></script>\n<script src="' + own('courses.js') + '"></script>\n' + foot.replace("Personal tools, not a commercial service.", "The courses are sold by Steel Motion LLC.")}
 
 
 def check():
