@@ -35,18 +35,19 @@
      14
     ]
    ],
-   "short": "Security+ 801",
+   "short": "Security+",
    "place": "The town office",
    "call": "“Somebody clicked the link. Then everybody clicked the link.”",
-   "then": "I'll teach you what to shut off first, who to call, and how it got in. You don't need any background. We start at zero.",
+   "then": "I'll teach you what to shut off first, who to call, and how it got in. This is your first day in security, and I'm walking in with you.",
    "you": "I'm new to all this",
-   "hook": "This is your first day in security, and I'm walking in with you.",
+   "hook": "New to security? Good. Know a little networking and some command line and you're ready. If you don't, the first lesson tells you where to start.",
    "able": [
     "Spot the trick before anybody clicks",
     "Shut the right thing off when it goes wrong",
     "Talk security like you've been here a while"
    ],
-   "ink": "#19d3ee"
+   "ink": "#19d3ee",
+   "official": "CompTIA Security+ (SY0-801)"
   },
   {
    "id": "aws-saa",
@@ -76,7 +77,7 @@
      20
     ]
    ],
-   "short": "AWS Architect",
+   "short": "AWS Solutions Architect",
    "place": "The data center",
    "call": "“We're down. And the sale started at midnight.”",
    "then": "I'll teach you to build it so one part can break and nobody notices. We put it together piece by piece, in your own AWS account.",
@@ -87,7 +88,8 @@
     "Get your hands dirty in 36 labs",
     "Keep the bill from surprising you"
    ],
-   "ink": "#5a9dff"
+   "ink": "#5a9dff",
+   "official": "AWS Certified Solutions Architect - Associate (SAA‑C03)"
   },
   {
    "id": "cysa-plus",
@@ -128,7 +130,8 @@
     "Follow the trail through real tool output",
     "Write a report people actually act on"
    ],
-   "ink": "#ff7a72"
+   "ink": "#ff7a72",
+   "official": "CompTIA CySA+ (CS0-004)"
   },
   {
    "id": "cissp",
@@ -185,8 +188,18 @@
     "Say no to the boss, and say why",
     "Think like the person who has to answer for it"
    ],
-   "ink": "#1fe08f"
-  },
+   "ink": "#1fe08f",
+   "official": "ISC2 CISSP"
+  }
+ ],
+ "made": {
+  "lessons": 572,
+  "diagrams": 3903,
+  "questions": "10,200",
+  "labs": 36,
+  "counted": "2026-12-31, from the Academy's own files. Security+ 701 is left out, so Security+ counts once"
+ },
+ "older": [
   {
    "id": "sec-plus-701",
    "name": "Security+",
@@ -219,27 +232,8 @@
      20
     ]
    ],
-   "short": "Security+ 701",
-   "place": "The front gate",
-   "call": "“He says he's here for the printer. We don't have a printer guy.”",
-   "then": "I'll teach you who gets in, who doesn't, and how to prove it. Already studying for the 701? Let's finish it.",
-   "you": "I already started the 701",
-   "hook": "You've done the hard part. Let's get you over the line before June 11, 2027.",
-   "able": [
-    "Finish the exam you already started",
-    "Know who gets in and who doesn't",
-    "Take a full practice exam before the real one"
-   ],
-   "ink": "#ff6aa9"
+   "under": "sec-plus-801",
+   "until": "June 11, 2027"
   }
- ],
- "made": {
-  "lessons": 616,
-  "diagrams": 4154,
-  "questions": "12,500",
-  "facts": 17891,
-  "sites": 718,
-  "labs": 36,
-  "counted": "2026-12-31, from the Academy's own files"
- }
+ ]
 }

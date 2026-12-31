@@ -14,6 +14,8 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "tools/courses.json").read_text())
 COURSES = DATA["courses"]
+OLDER = {c["under"]: c for c in DATA["older"]}  # an exam on its way out: one line on the card of the exam that replaces it
+WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven"]
 e = html.escape
 
 
@@ -21,16 +23,12 @@ def out(href, words, cls="btn"):
     return f'<a class="{cls}" href="{href}" target="_blank" rel="noopener" aria-label="{e(words)}, on the Steel Motion site (new tab)">{e(words)}</a>'
 
 
-def full(c):
-    return c["name"] if c["code"] == "ISC2" else f'{c["name"]} {c["code"]}'
-
-
 def hero():
     doors = "".join(f'<li><button type="button" class="door" data-id="{c["id"]}" aria-pressed="false" style="--c:{c["ink"]}"><b>{e(c["place"])}</b><span>{e(c["short"])}</span></button></li>' for c in COURSES)
     told = "".join(f"""<div class="told{"" if n else " on"}" style="--c:{c["ink"]}"><p class="call">{e(c["call"])}</p><p class="then">{e(c["then"])} <a href="#{c["id"]}">That's {e(c["short"])}</a></p></div>""" for n, c in enumerate(COURSES))
-    return f"""<section class="nightfall"><div class="v two say"><h1>Be the one they call.</h1><div><p>It's the middle of the night, something's wrong, and somebody has to know what to do. I'm Anouar. I teach people to be that somebody.</p><p>Five places need help right now. Go on, pick up. The first four lessons of every course are free.</p></div></div>
-<div class="night"><canvas aria-hidden="true"></canvas><ul class="doors" aria-label="Five calls to answer">{doors}</ul></div>
-<div class="v line"><div class="calls" role="status">{told}</div><div class="pick needs-js"><button type="button" class="btn gold" id="answer">Answer the next call</button><span id="left">5 calls waiting</span></div></div></section>"""
+    return f"""<section class="nightfall"><div class="v two say"><h1>Be the one they call.</h1><div><p>It's the middle of the night, something's wrong, and somebody has to know what to do. I'm Anouar. I teach people to be that somebody.</p><p>{WORDS[len(COURSES)]} places need help right now. Go on, pick up. The first four lessons of every course are free.</p></div></div>
+<div class="night"><canvas aria-hidden="true"></canvas><ul class="doors" aria-label="{WORDS[len(COURSES)]} calls to answer">{doors}</ul></div>
+<div class="v line"><div class="calls" role="status">{told}</div><div class="pick needs-js"><button type="button" class="btn gold" id="answer">Answer the next call</button><span id="left">{len(COURSES)} calls waiting</span></div></div></section>"""
 
 
 def story():
@@ -41,9 +39,11 @@ def five():
     asks = "".join(f'<button type="button" aria-pressed="false" data-id="{c["id"]}" style="--c:{c["ink"]}">{e(c["you"])}</button>' for c in COURSES)
     def card(c):
         able = "".join(f"<li>{e(a)}</li>" for a in c["able"])
+        was = OLDER.get(c["id"])
+        note = f'<p class="was">Already studying for the {was["code"][-3:]}? <a href="{DATA["catalog"]}/{was["id"]}" target="_blank" rel="noopener" aria-label="{e(was["name"])} {was["code"]}, ${was["price"]}, on the Steel Motion site (new tab)">That course is ${was["price"]}</a>, until the exam retires on {was["until"]}.</p>' if was else ""
         return f"""<li class="card" id="{c["id"]}" style="--c:{c["ink"]}"><div class="pic"><img src="/courses/art/{c["id"]}.webp" width="1200" height="500" alt="" loading="lazy"></div>
-<h3>{e(c["short"])}</h3><p class="hook">{e(c["hook"])}</p><ul class="able">{able}</ul><p class="small">{c["lessons"]} lessons, {c["bank"]}+ practice questions, and a full practice exam.</p>
-<div class="buy"><a href="{DATA["catalog"]}/{c["id"]}" target="_blank" rel="noopener" aria-label="{e(full(c))}, ${c["price"]}, on the Steel Motion site (new tab)"><b>${c["price"]}</b>first four lessons free</a><a class="free" href="{DATA["catalog"]}/{c["id"]}/preview" target="_blank" rel="noopener" aria-label="Try {e(full(c))} free, on the Steel Motion site (new tab)">Try it free</a></div></li>"""
+<h3>{e(c["short"])}</h3><p class="official">{e(c["official"])}</p><p class="hook">{e(c["hook"])}</p><ul class="able">{able}</ul><p class="small">{c["lessons"]} lessons, {c["bank"]}+ practice questions, and a full practice exam.</p>{note}
+<div class="buy"><a href="{DATA["catalog"]}/{c["id"]}" target="_blank" rel="noopener" aria-label="{e(c["official"])}, ${c["price"]}, on the Steel Motion site (new tab)"><b>${c["price"]}</b>first four lessons free</a><a class="free" href="{DATA["catalog"]}/{c["id"]}/preview" target="_blank" rel="noopener" aria-label="Try {e(c["official"])} free, on the Steel Motion site (new tab)">Try it free</a></div></li>"""
     return f"""<section class="band" id="five"><div class="v"><h2>So, where are you right now?</h2><p>Tell me, and I'll point you to the right one.</p><div class="asks needs-js" role="group" aria-label="Where are you right now?">{asks}</div><ul class="cards">{"".join(card(c) for c in COURSES)}</ul></div></section>"""
 
 
@@ -59,10 +59,10 @@ def how():
 
 def paper():
     c0 = COURSES[0]
-    which = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}" data-name="{e(full(c))}" style="--c:{c["ink"]}">{e(c["short"])}</button>' for n, c in enumerate(COURSES))
+    which = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}" data-name="{e(c["official"])}" style="--c:{c["ink"]}">{e(c["short"])}</button>' for n, c in enumerate(COURSES))
     return f"""<section class="band" id="paper"><div class="v two"><div><h2>Go on, put your name on it</h2><p>Finish the lessons, get 75% on the practice exam, and you get a certificate with your name and a number on it. Anybody who doubts you can look it up.</p>
 <div class="needs-js"><label for="yourname">Your name</label><input id="yourname" type="text" maxlength="34" autocomplete="off" placeholder="Type it, see how it looks"><div class="which" role="group" aria-label="Which course">{which}</div></div><p class="small">This one is just for looks, and your name stays on this page. The real one is a certificate of completion from Steel Motion. The CompTIA, ISC2 or AWS certification comes from their own exam.</p></div>
-<div class="paper" style="--c:{c0["ink"]}"><p class="k">Steel Motion Learn</p><p class="ti">Certificate of Completion</p><p>This certifies that</p><p class="who" id="onpaper">Your name here</p><p>has completed</p><p class="which-one" id="paperfor">{e(full(c0))}</p><p class="k">Sample</p><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 4l9 9 12-5 6 11 13-1 2 13 12 5-3 12 9 9-8 10 5 12-11 7 1 13-13 2-5 12-12-3-9 9-10-8-12 5-7-11-13 1-2-13-12-5 3-12-9-9 8-10-5-12 11-7-1-13 13-2 5-12 12 3z"/><circle cx="60" cy="60" r="35"/><path class="tick" d="M44 61l11 11 21-24"/></svg></div></div></section>"""
+<div class="paper" style="--c:{c0["ink"]}"><p class="k">Steel Motion Learn</p><p class="ti">Certificate of Completion</p><p>This certifies that</p><p class="who" id="onpaper">Your name here</p><p>has completed</p><p class="which-one" id="paperfor">{e(c0["official"])}</p><p class="k">Sample</p><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 4l9 9 12-5 6 11 13-1 2 13 12 5-3 12 9 9-8 10 5 12-11 7 1 13-13 2-5 12-12-3-9 9-10-8-12 5-7-11-13 1-2-13-12-5 3-12-9-9 8-10-5-12 11-7-1-13 13-2 5-12 12 3z"/><circle cx="60" cy="60" r="35"/><path class="tick" d="M44 61l11 11 21-24"/></svg></div></div></section>"""
 
 
 def why():
@@ -94,7 +94,7 @@ def own(name):
 
 
 def pages(head, bar, foot):
-    title, desc, path = "Courses", "I'm Anouar, and I teach security and cloud. Five courses with a full practice exam each: Security+ 801 and 701, CySA+, CISSP and AWS Solutions Architect.", "/courses/"
+    title, desc, path = "Courses", "I'm Anouar, and I teach security and cloud. Courses with a full practice exam for CompTIA Security+ and CySA+, ISC2 CISSP and AWS Certified Solutions Architect - Associate.", "/courses/"
     return {"courses/index.html": head(title, desc, path, '<link rel="stylesheet" href="' + own('courses.css') + '">\n') + "\n<body>\n" + bar(path) + "\n" + body() + '\n<script src="' + own('night.js') + '"></script>\n<script src="' + own('courses.js') + '"></script>\n' + foot.replace("Personal tools, not a commercial service.", "The courses are sold by Steel Motion LLC.")}
 
 
@@ -103,9 +103,12 @@ def check():
     get = lambda u: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style)[\s\S]*?</\1>", " ", urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read().decode()))))
     text, bad = get(DATA["catalog"]), []
     cards = re.findall(r"Practice exam ([\d,]+) lessons (?:up to \d+ C[EP][UE]s )?\$(\d+) one payment", text)
-    if len(cards) != len(COURSES):
-        bad.append(f"the catalog shows {len(cards)} courses, this page {len(COURSES)}")
-    for c in COURSES:
+    known = COURSES + DATA["older"]
+    if len(cards) != len(known):
+        bad.append(f"the catalog shows {len(cards)} courses, this page {len(known)}")
+    if DATA["made"]["lessons"] != sum(c["lessons"] for c in COURSES):
+        bad.append("the lesson total is not the sum of the courses shown")
+    for c in known:
         if (str(c["lessons"]), str(c["price"])) not in cards:
             bad.append(f'{c["id"]}: {c["lessons"]} lessons at ${c["price"]} is not in the catalog')
         mark = "CISSP practice exam" if c["id"] == "cissp" else f'({c["code"]}) practice exam'
@@ -118,5 +121,5 @@ def check():
 
 if __name__ == "__main__":
     wrong = check()
-    print("\n".join(wrong) or f"all {len(COURSES)} courses match the live catalog")
+    print("\n".join(wrong) or f"all {len(COURSES) + len(DATA["older"])} courses match the live catalog")
     sys.exit(bool(wrong))

@@ -1,10 +1,10 @@
-/* The night street at the top of Courses. Five places are in trouble. Pick a call and somebody walks there with a
-   lantern; the place comes back to life. Answer all five and the rain stops and the sun comes up. */
+/* The night street at the top of Courses. Every course is a place in trouble. Pick a call and somebody walks there with a
+   lantern; the place comes back to life. Answer them all and the rain stops and the sun comes up. */
 (() => {
   const box = document.querySelector('.night'), cv = box?.querySelector('canvas'); if (!cv) return;
   const g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const doors = [...box.querySelectorAll('.door')], cards = [...document.querySelectorAll('.told')], next = document.querySelector('#answer'), left = document.querySelector('#left');
-  const FIT = { 'sec-plus-801': .96, 'aws-saa': .98, 'cysa-plus': 1.12, cissp: .72, 'sec-plus-701': .76 }, N = doors.length, GROUND = .8, places = doors.map(d => ({ d, c: getComputedStyle(d).getPropertyValue('--c').trim(), on: 0, lit: false, wake: 0 }));
+  const FIT = { 'sec-plus-801': .96, 'aws-saa': .98, 'cysa-plus': 1.12, cissp: .72 }, N = doors.length, GROUND = .8, places = doors.map(d => ({ d, c: getComputedStyle(d).getPropertyValue('--c').trim(), on: 0, lit: false, wake: 0 }));
   let W = 0, H = 0, S = 1, step = 0, cam = 0, going = -1, man = { x: 0, to: 0, dir: 1, go: 0, sp: 0 }, rain = [], bits = [], dawn = 0, who, seen = true, last = 0, touched = false, sky;
   const X = n => step * (n + .5), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
 
@@ -14,7 +14,7 @@
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight; S = H / 500; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const was = step; step = Math.max(330 * S, Math.min(W / N, 520 * S)); if (was) { man.x *= step / was; man.to *= step / was; } else { man.x = man.to = -.35 * step; }
+    const was = step; step = Math.max(330 * S, Math.min(W / N, 600 * S)); if (was) { man.x *= step / was; man.to *= step / was; } else { man.x = man.to = -.35 * step; }
     rain = Array.from({ length: Math.round(W / 11) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: 9 + Math.random() * 15, v: 620 + Math.random() * 420, a: .05 + Math.random() * .13 }));
   }
   const camera = () => { const all = step * N; return all <= W ? -(W - all) / 2 : Math.max(0, Math.min(all - W, man.x - W / 2)); };
