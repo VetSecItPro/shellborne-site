@@ -5,12 +5,12 @@
   const g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const doors = [...box.querySelectorAll('.door')], cards = [...document.querySelectorAll('.told')], next = document.querySelector('#answer'), left = document.querySelector('#left');
   const FIT = { 'sec-plus-801': .96, 'aws-saa': .98, 'cysa-plus': 1.12, cissp: .72 }, N = doors.length, GROUND = .8, places = doors.map(d => ({ d, c: getComputedStyle(d).getPropertyValue('--c').trim(), on: 0, lit: false, wake: 0 }));
-  let W = 0, H = 0, S = 1, step = 0, cam = 0, going = -1, man = { x: 0, to: 0, dir: 1, go: 0, sp: 0 }, rain = [], bits = [], dawn = 0, who, seen = true, last = 0, touched = false, sky;
+  let W = 0, H = 0, S = 1, step = 0, cam = 0, going = -1, man = { x: 0, to: 0, dir: 1, go: 0, sp: 0 }, rain = [], bits = [], dawn = 0, who, seen = true, last = 0, touched = false, set = false, sky;
   const X = n => step * (n + .5), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
 
   // A dark twin of each picture, for the places nobody has helped yet.
   const twin = im => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); const p = x.getImageData(0, 0, c.width, c.height), a = p.data; for (let i = 0; i < a.length; i += 4) { const l = (a[i] * .3 + a[i + 1] * .5 + a[i + 2] * .2) * .5; a[i] = l * .84; a[i + 1] = l * .94; a[i + 2] = l * 1.25; } x.putImageData(p, 0, 0); return c; };
-  const load = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  const load = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight; S = H / 500; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -54,7 +54,7 @@
     const more = places.filter(p => !p.lit).length; box.classList.toggle('quiet', !more);
     left.textContent = more ? `${more} ${more > 1 ? 'calls' : 'call'} waiting` : 'Quiet night. That was you.'; next.textContent = more ? 'Answer the next call' : 'Do the whole night again';
   }
-  function visit(n) { going = n; man.to = X(n) - 74 * S; if (man.to < man.x) man.to = X(n) + 74 * S; if (places[n].lit) tell(n, true); else tell(n, false); if (calm) { man.x = man.to; arrive(n); dawn = places.every(p => p.lit) ? 1 : 0; cam = camera(); draw(0); } }
+  function visit(n) { going = n; man.to = X(n) - 74 * S; if (man.to < man.x) man.to = X(n) + 74 * S; if (places[n].lit) tell(n, true); else tell(n, false); if (calm) { man.x = man.to; arrive(n); dawn = places.every(p => p.lit) ? 1 : 0; cam = camera(); lay(); draw(0); } }
   function again() { places.forEach(p => { p.lit = false; p.on = 0; }); doors.forEach(d => d.classList.remove('ok')); cards.forEach(c => c.classList.remove('done')); }
   doors.forEach((d, n) => d.addEventListener('click', () => { touched = true; visit(n); }));
   next.addEventListener('click', () => { touched = true; let n = places.findIndex((p, k) => !p.lit && k !== going); if (n < 0) { if (going >= 0) return; again(); n = 0; } visit(n); });
@@ -70,10 +70,10 @@
 
   size(); cam = camera(); lay();
   Promise.all([load('/courses/art/sky.webp'), load('/courses/art/walker.webp'), ...doors.map(d => load(`/courses/art/place-${d.dataset.id}.webp`))]).then(([s, w, ...ims]) => {
-    sky = s; who = w; ims.forEach((im, n) => { places[n].im = im; places[n].off = twin(im); }); box.classList.add('ready');
-    if (calm) { man.x = man.to = X(0) - 62 * S; draw(0); tell(0, false); return; }
+    sky = s; who = w; ims.forEach((im, n) => { if (im) { places[n].off = twin(im); places[n].im = im; } }); set = true; box.classList.add('ready');
+    if (calm) { man.x = man.to = X(0) - 62 * S; cam = camera(); lay(); draw(0); tell(0, false); return; }
     new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) requestAnimationFrame(tick); }).observe(box); requestAnimationFrame(tick);
     setTimeout(() => { if (!touched) visit(0); }, 900);
-  }).catch(() => box.classList.add('ready'));
-  new ResizeObserver(() => { if (box.clientWidth === W && box.clientHeight === H) return; size(); cam = camera(); lay(); if (calm && who) draw(0); }).observe(box);
+  });
+  new ResizeObserver(() => { if (box.clientWidth === W && box.clientHeight === H) return; size(); cam = camera(); lay(); if (calm && set) draw(0); }).observe(box);
 })();
