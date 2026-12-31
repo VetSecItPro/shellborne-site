@@ -12,7 +12,7 @@
    "price": 29,
    "exam": 90,
    "bank": "3,100",
-   "ink": "#4fd8c8",
+   "ink": "#19d3ee",
    "minutes": 90,
    "exam_parts": [
     [
@@ -36,76 +36,18 @@
      14
     ]
    ],
-   "who": "I'm new to this.",
-   "say": "Start here. I take you from what a password really does to how a company stays standing on a bad day, on the newest version of the exam. No experience needed. If you can use a computer, you can start tonight."
-  },
-  {
-   "id": "sec-plus-701",
-   "name": "Security+",
-   "code": "SY0-701",
-   "by": "CompTIA",
-   "lessons": 44,
-   "price": 15,
-   "exam": 90,
-   "bank": "2,300",
-   "ink": "#ff8fba",
-   "minutes": 90,
-   "exam_parts": [
-    [
-     "General Security Concepts",
-     12
-    ],
-    [
-     "Threats, Vulnerabilities, and Mitigations",
-     22
-    ],
-    [
-     "Security Architecture",
-     18
-    ],
-    [
-     "Security Operations",
-     28
-    ],
-    [
-     "Security Program Management and Oversight",
-     20
-    ]
+   "short": "Security+ 801",
+   "tag": "start here",
+   "pitch": "New to security? This is your first day. I take you from what a password really does to how a company survives a bad night, on the newest version of the exam.",
+   "why": "The first three trusted whoever got past the door before. The database checked for itself.",
+   "q": "Three doors let the wrong person through. Why did the fourth one hold?",
+   "a": [
+    "It had a longer password",
+    "It asked its own question",
+    "It was the newest one"
    ],
-   "who": "I already started the 701.",
-   "say": "Then finish it, and don't wait around. CompTIA retires that exam on June 11, 2027. Same ground, same way of teaching, priced for somebody who's halfway there."
-  },
-  {
-   "id": "cysa-plus",
-   "name": "CySA+",
-   "code": "CS0-004",
-   "by": "CompTIA",
-   "lessons": 43,
-   "price": 39,
-   "exam": 85,
-   "bank": "1,300",
-   "ink": "#ffa257",
-   "minutes": 165,
-   "exam_parts": [
-    [
-     "Security Operations",
-     34
-    ],
-    [
-     "Vulnerability Management",
-     26
-    ],
-    [
-     "Incident Response and Management",
-     24
-    ],
-    [
-     "Reporting and Communication",
-     16
-    ]
-   ],
-   "who": "I want to be the one who catches them.",
-   "say": "This is the night shift. You learn to read what the tools are telling you, decide what matters, and write it up so somebody does something about it."
+   "right": 1,
+   "alt": "Three red doors marked Failed and a green one marked Held, between an intruder's laptop and the data"
   },
   {
    "id": "aws-saa",
@@ -116,7 +58,7 @@
    "price": 49,
    "exam": 65,
    "bank": "1,100",
-   "ink": "#86b6ff",
+   "ink": "#5a9dff",
    "minutes": 130,
    "exam_parts": [
     [
@@ -136,8 +78,60 @@
      20
     ]
    ],
-   "who": "I want to build in the cloud.",
-   "say": "We build one system together, piece by piece, until the whole thing makes sense. There are 36 labs you do in your own AWS account, and one of the first things I show you is how to not get a surprise bill."
+   "short": "AWS Architect",
+   "tag": "build it with me",
+   "pitch": "We build one system together, piece by piece, until it makes sense. There are 36 labs in your own AWS account, and early on I show you how to avoid a surprise bill.",
+   "why": "Lose one zone and the other two take over its share. That empty third is what saves you.",
+   "q": "Your app runs in three zones and any one of them could go down. How full can each one be?",
+   "a": [
+    "One third",
+    "Two thirds",
+    "All the way"
+   ],
+   "right": 1,
+   "alt": "Three zones, each two thirds full with the rest kept in reserve, and one of them lost"
+  },
+  {
+   "id": "cysa-plus",
+   "name": "CySA+",
+   "code": "CS0-004",
+   "by": "CompTIA",
+   "lessons": 43,
+   "price": 39,
+   "exam": 85,
+   "bank": "1,300",
+   "ink": "#ff7a72",
+   "minutes": 165,
+   "exam_parts": [
+    [
+     "Security Operations",
+     34
+    ],
+    [
+     "Vulnerability Management",
+     26
+    ],
+    [
+     "Incident Response and Management",
+     24
+    ],
+    [
+     "Reporting and Communication",
+     16
+    ]
+   ],
+   "short": "CySA+",
+   "tag": "the night shift",
+   "pitch": "An alert goes off. Is it nothing, or the start of something? You learn to read the tools, decide, and write it up.",
+   "why": "B shakes up its timing, so it looks messy, like a person. That's why the clock can't be your only clue.",
+   "q": "A and B are malware calling home. Which one gets past an alarm that looks for perfect timing?",
+   "a": [
+    "Line A",
+    "Line B",
+    "Neither one"
+   ],
+   "right": 1,
+   "alt": "Three timelines: A with even ticks, B with uneven ticks, and C, a person browsing"
   },
   {
    "id": "cissp",
@@ -148,7 +142,7 @@
    "price": 69,
    "exam": 125,
    "bank": "4,500",
-   "ink": "#ffd05a",
+   "ink": "#1fe08f",
    "minutes": 180,
    "exam_parts": [
     [
@@ -184,8 +178,64 @@
      10
     ]
    ],
-   "who": "I'm ready to make the decisions.",
-   "say": "You know the technology already. Now two answers are both right, and you have to pick the one a security leader would sign. I hold this one myself, and that shift is what I teach."
+   "short": "CISSP",
+   "tag": "make the call",
+   "pitch": "Two answers look right, and you have to pick the better one. That's the job, and that's the exam. I hold this one myself.",
+   "why": "A wrong number looks just like a right one. So you need a way to notice.",
+   "q": "Somebody changes the amounts on your invoices. Nothing leaked and nothing is missing. Which one is it?",
+   "a": [
+    "Disclosure",
+    "Alteration",
+    "Destruction"
+   ],
+   "right": 1,
+   "alt": "Three attacks side by side: disclosure, alteration and destruction"
+  },
+  {
+   "id": "sec-plus-701",
+   "name": "Security+",
+   "code": "SY0-701",
+   "by": "CompTIA",
+   "lessons": 44,
+   "price": 15,
+   "exam": 90,
+   "bank": "2,300",
+   "ink": "#ff6aa9",
+   "minutes": 90,
+   "exam_parts": [
+    [
+     "General Security Concepts",
+     12
+    ],
+    [
+     "Threats, Vulnerabilities, and Mitigations",
+     22
+    ],
+    [
+     "Security Architecture",
+     18
+    ],
+    [
+     "Security Operations",
+     28
+    ],
+    [
+     "Security Program Management and Oversight",
+     20
+    ]
+   ],
+   "short": "Security+ 701",
+   "tag": "finish what you started",
+   "pitch": "Halfway through the 701 already? Finish it. That exam retires on June 11, 2027, so don't wait around.",
+   "why": "One small change and the hash comes out different. It can't tell you who did it, or why.",
+   "q": "Today's hash doesn't match last week's. What do you know for sure?",
+   "a": [
+    "Somebody broke in",
+    "The file changed",
+    "The file was copied"
+   ],
+   "right": 1,
+   "alt": "The same message gives the same hash; changing 10 AM to 11 AM gives a different one"
   }
  ],
  "made": {
