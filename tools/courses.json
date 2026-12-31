@@ -47,7 +47,8 @@
     "Talk security like you've been here a while"
    ],
    "ink": "#19d3ee",
-   "official": "CompTIA Security+ (SY0-801)"
+   "official": "CompTIA Security+ (SY0-801)",
+   "hours": 51
   },
   {
    "id": "aws-saa",
@@ -89,7 +90,9 @@
     "Keep the bill from surprising you"
    ],
    "ink": "#5a9dff",
-   "official": "AWS Certified Solutions Architect - Associate (SAA‑C03)"
+   "official": "AWS Certified Solutions Architect - Associate (SAA‑C03)",
+   "hours": 204,
+   "title": "Exam Prep for AWS Certified Solutions Architect - Associate (SAA‑C03)"
   },
   {
    "id": "cysa-plus",
@@ -131,7 +134,8 @@
     "Write a report people actually act on"
    ],
    "ink": "#ff7a72",
-   "official": "CompTIA CySA+ (CS0-004)"
+   "official": "CompTIA CySA+ (CS0-004)",
+   "hours": 46
   },
   {
    "id": "cissp",
@@ -189,7 +193,8 @@
     "Think like the person who has to answer for it"
    ],
    "ink": "#1fe08f",
-   "official": "ISC2 CISSP"
+   "official": "ISC2 CISSP",
+   "hours": 101
   }
  ],
  "made": {

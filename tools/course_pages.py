@@ -59,10 +59,12 @@ def how():
 
 def paper():
     c0 = COURSES[0]
-    which = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}" data-name="{e(c["official"])}" style="--c:{c["ink"]}">{e(c["short"])}</button>' for n, c in enumerate(COURSES))
-    return f"""<section class="band" id="paper"><div class="v two"><div><h2>Go on, put your name on it</h2><p>Finish the lessons, get 75% on the practice exam, and you get a certificate with your name and a number on it. Anybody who doubts you can look it up.</p>
-<div class="needs-js"><label for="yourname">Your name</label><input id="yourname" type="text" maxlength="34" autocomplete="off" placeholder="Type it, see how it looks"><div class="which" role="group" aria-label="Which course">{which}</div></div><p class="small">This one is just for looks, and your name stays on this page. The real one is a certificate of completion from Steel Motion. The CompTIA, ISC2 or AWS certification comes from their own exam.</p></div>
-<div class="paper" style="--c:{c0["ink"]}"><p class="k">Steel Motion Learn</p><p class="ti">Certificate of Completion</p><p>This certifies that</p><p class="who" id="onpaper">Your name here</p><p>has completed</p><p class="which-one" id="paperfor">{e(c0["official"])}</p><p class="k">Sample</p><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 4l9 9 12-5 6 11 13-1 2 13 12 5-3 12 9 9-8 10 5 12-11 7 1 13-13 2-5 12-12-3-9 9-10-8-12 5-7-11-13 1-2-13-12-5 3-12-9-9 8-10-5-12 11-7-1-13 13-2 5-12 12 3z"/><circle cx="60" cy="60" r="35"/><path class="tick" d="M44 61l11 11 21-24"/></svg></div></div></section>"""
+    which = "".join(f'<button type="button" aria-pressed="{"false" if n else "true"}" data-name="{e(c.get("title", c["official"]))}" data-hours="{c["hours"]}" style="--c:{c["ink"]}">{e(c["short"])}</button>' for n, c in enumerate(COURSES))
+    return f"""<section class="band" id="paper"><div class="v two"><div><h2>Go on, put your name on it</h2><p>Finish the lessons, get 75% on a full practice exam, and this is what you get. It has your name, the course hours, and a code on it. Anybody who doubts you can scan it.</p>
+<div class="needs-js"><label for="yourname">Your name</label><input id="yourname" type="text" maxlength="34" autocomplete="off" placeholder="Type it, see how it looks"><div class="which" role="group" aria-label="Which course">{which}</div></div><p class="small">This one's a sample, and your name stays on this page. The code on it just opens the course list. The real one is a PDF from Steel Motion, ready to print. The CompTIA, ISC2 or AWS certification comes from their own exam.</p></div>
+<div class="paper" style="--c:{c0["ink"]}"><div class="leaf"><p class="brand">Steel Motion Learn</p><p class="ti">Certificate of Completion</p><i class="goldline"></i><p class="lead">This certifies that</p><p class="who" id="onpaper">Your name here</p><p class="lead">has completed</p><p class="which-one" id="paperfor">{e(c0["official"])}</p>
+<dl><div><dt>Issued</dt><dd>The day you finish</dd></div><div><dt>Hours</dt><dd id="paperhours">{c0["hours"]}</dd></div><div><dt>Certificate ID</dt><dd>Yours alone</dd></div></dl>
+<div class="proof"><img src="/courses/art/sample-qr.svg" width="62" height="62" alt=""><span>Scan to verify</span><span>Issued by Steel Motion LLC</span></div></div><b class="sample">Sample</b></div></div></section>"""
 
 
 def why():
@@ -115,7 +117,9 @@ def check():
         part = text[text.find(mark):][:260]
         if f'{c["exam"]} -question' not in part or f'{c["bank"]}+' not in part:
             bad.append(f'{c["id"]}: exam of {c["exam"]} or bank of {c["bank"]} is not what the catalog says')
-        urllib.request.urlopen(urllib.request.Request(DATA["catalog"] + "/" + c["id"], headers={"User-Agent": "Mozilla/5.0"}), timeout=20)
+        page = get(DATA["catalog"] + "/" + c["id"])
+        if "hours" in c and f'Reading time {c["hours"]} hours' not in page:
+            bad.append(f'{c["id"]}: {c["hours"]} hours on the certificate is not the reading time on its page')
     return bad
 
 
