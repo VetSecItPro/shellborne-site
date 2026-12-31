@@ -64,7 +64,7 @@
     }
   }
   let last = 0;
-  const tick = ms => { busy = 0; if (gl?.isContextLost()) return all.forEach(p => p.rest()); if (document.hidden || calm.matches) { if (calm.matches) all.forEach(p => p.rest()); return; } const on = all.filter(p => p.seen); if (!on.length) return; if (ms - last > 30 && !document.documentElement.classList.contains('hold')) { last = ms; on.forEach(p => p.draw(ms / 1000)); } busy = requestAnimationFrame(tick); };
+  const tick = ms => { busy = 0; if (gl?.isContextLost()) return all.forEach(p => p.rest()); if (document.hidden || calm.matches) { if (calm.matches) all.forEach(p => p.rest()); return; } const on = all.filter(p => p.seen); if (!on.length) return; if (ms - last > 30 && !document.documentElement.classList.contains('hold')) { last = ms; on.forEach(p => p.img.closest('.rest') || p.draw(ms / 1000)); } busy = requestAnimationFrame(tick); };
   const run = () => { if (!busy) busy = requestAnimationFrame(tick); };
   addEventListener('pointermove', e => { look.x = e.clientX; look.y = e.clientY; look.at = performance.now() / 1000; }, { passive: true }); document.addEventListener('visibilitychange', run); calm.addEventListener('change', run);
   const add = async img => { try { if (!img.complete || !img.naturalWidth) await new Promise((ok, no) => { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', no, { once: true }); }); if (!gl && start() === false) { gl = null; return; } const p = new Puppet(img); all.push(p); run(); } catch { /* the still picture stays */ } };

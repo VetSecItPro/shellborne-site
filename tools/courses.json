@@ -1,0 +1,244 @@
+{
+ "read": "2026-12-31",
+ "catalog": "https://steelmotionllc.com/learn/courses",
+ "preview": "https://steelmotionllc.com/learn/courses/sec-plus-801/preview",
+ "courses": [
+  {
+   "id": "sec-plus-801",
+   "name": "Security+",
+   "code": "SY0-801",
+   "by": "CompTIA",
+   "lessons": 44,
+   "price": 29,
+   "exam": 90,
+   "bank": "3,100",
+   "minutes": 90,
+   "exam_parts": [
+    [
+     "General Security Concepts",
+     16
+    ],
+    [
+     "Threats, Vulnerabilities, and Attacks",
+     24
+    ],
+    [
+     "Security Architecture",
+     19
+    ],
+    [
+     "Security Operations",
+     27
+    ],
+    [
+     "Security Program Management and Oversight",
+     14
+    ]
+   ],
+   "short": "Security+",
+   "place": "The town office",
+   "call": "“Somebody clicked the link. Then everybody clicked the link.”",
+   "then": "I'll teach you what to shut off first, who to call, and how it got in. This is your first day in security, and I'm walking in with you.",
+   "you": "I'm new to all this",
+   "hook": "New to security? Good. Know a little networking and some command line and you're ready. If you don't, the first lesson tells you where to start.",
+   "able": [
+    "Spot the trick before anybody clicks",
+    "Shut the right thing off when it goes wrong",
+    "Talk security like you've been here a while"
+   ],
+   "ink": "#19d3ee",
+   "official": "CompTIA Security+ (SY0-801)",
+   "hours": 51
+  },
+  {
+   "id": "aws-saa",
+   "name": "AWS Solutions Architect",
+   "code": "SAA-C03",
+   "by": "AWS",
+   "lessons": 414,
+   "price": 49,
+   "exam": 65,
+   "bank": "1,100",
+   "minutes": 130,
+   "exam_parts": [
+    [
+     "Design Secure Architectures",
+     30
+    ],
+    [
+     "Design Resilient Architectures",
+     26
+    ],
+    [
+     "Design High-Performing Architectures",
+     24
+    ],
+    [
+     "Design Cost-Optimized Architectures",
+     20
+    ]
+   ],
+   "short": "AWS Solutions Architect",
+   "place": "The data center",
+   "call": "“We're down. And the sale started at midnight.”",
+   "then": "I'll teach you to build it so one part can break and nobody notices. We put it together piece by piece, in your own AWS account.",
+   "you": "I want to build in the cloud",
+   "hook": "We build one real system together, a piece at a time, until it stands up by itself.",
+   "able": [
+    "Build it so one thing can break and nobody notices",
+    "Get your hands dirty in 36 labs",
+    "Keep the bill from surprising you"
+   ],
+   "ink": "#5a9dff",
+   "official": "AWS Certified Solutions Architect - Associate (SAA‑C03)",
+   "hours": 204,
+   "title": "Exam Prep for AWS Certified Solutions Architect - Associate (SAA‑C03)"
+  },
+  {
+   "id": "cysa-plus",
+   "name": "CySA+",
+   "code": "CS0-004",
+   "by": "CompTIA",
+   "lessons": 43,
+   "price": 39,
+   "exam": 85,
+   "bank": "1,300",
+   "minutes": 165,
+   "exam_parts": [
+    [
+     "Security Operations",
+     34
+    ],
+    [
+     "Vulnerability Management",
+     26
+    ],
+    [
+     "Incident Response and Management",
+     24
+    ],
+    [
+     "Reporting and Communication",
+     16
+    ]
+   ],
+   "short": "CySA+",
+   "place": "The night watch",
+   "call": "“One laptop keeps calling the same address. Every minute. All night.”",
+   "then": "I'll teach you to tell noise from trouble, and to say it so people do something about it.",
+   "you": "I want to catch them",
+   "hook": "The alarm goes off at 3 in the morning, and this time it's yours.",
+   "able": [
+    "Tell noise from the start of something",
+    "Follow the trail through real tool output",
+    "Write a report people actually act on"
+   ],
+   "ink": "#ff7a72",
+   "official": "CompTIA CySA+ (CS0-004)",
+   "hours": 46
+  },
+  {
+   "id": "cissp",
+   "name": "CISSP",
+   "code": "ISC2",
+   "by": "ISC2",
+   "lessons": 71,
+   "price": 69,
+   "exam": 125,
+   "bank": "4,500",
+   "minutes": 180,
+   "exam_parts": [
+    [
+     "Security and Risk Management",
+     16
+    ],
+    [
+     "Asset Security",
+     10
+    ],
+    [
+     "Security Architecture and Engineering",
+     13
+    ],
+    [
+     "Communication and Network Security",
+     13
+    ],
+    [
+     "Identity and Access Management",
+     13
+    ],
+    [
+     "Security Assessment and Testing",
+     12
+    ],
+    [
+     "Security Operations",
+     13
+    ],
+    [
+     "Software Development Security",
+     10
+    ]
+   ],
+   "short": "CISSP",
+   "place": "Headquarters",
+   "call": "“They want money by nine. Do we pay?”",
+   "then": "Everybody in the room has an opinion. I'll teach you to weigh it, make the call, and say why.",
+   "you": "I want to run the place",
+   "hook": "You already know the tech. This is where you learn to decide.",
+   "able": [
+    "Pick the best answer when two of them look right",
+    "Say no to the boss, and say why",
+    "Think like the person who has to answer for it"
+   ],
+   "ink": "#1fe08f",
+   "official": "ISC2 CISSP",
+   "hours": 101
+  }
+ ],
+ "made": {
+  "lessons": 572,
+  "diagrams": 3903,
+  "questions": "10,200",
+  "labs": 36,
+  "counted": "2026-12-31, from the Academy's own files. Security+ 701 is left out, so Security+ counts once"
+ },
+ "older": [
+  {
+   "id": "sec-plus-701",
+   "name": "Security+",
+   "code": "SY0-701",
+   "by": "CompTIA",
+   "lessons": 44,
+   "price": 15,
+   "exam": 90,
+   "bank": "2,300",
+   "minutes": 90,
+   "exam_parts": [
+    [
+     "General Security Concepts",
+     12
+    ],
+    [
+     "Threats, Vulnerabilities, and Mitigations",
+     22
+    ],
+    [
+     "Security Architecture",
+     18
+    ],
+    [
+     "Security Operations",
+     28
+    ],
+    [
+     "Security Program Management and Oversight",
+     20
+    ]
+   ],
+   "under": "sec-plus-801",
+   "until": "June 11, 2027"
+  }
+ ]
+}
