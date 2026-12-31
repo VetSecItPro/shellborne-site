@@ -1,4 +1,4 @@
-"""The open book on the Courses page: five spreads made of the Academy's own free lessons, word for word.
+"""The open book on the Courses page: five spreads made from the Academy's own free lessons, shortened to fit.
 
 Only free lessons are quoted here (Security+ SY0-801 lesson 1, CISSP lesson 1, AWS lesson 4). Never put a paid lesson on this page.
 """

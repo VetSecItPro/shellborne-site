@@ -92,7 +92,7 @@ def body():
     return f"""<main>
 {study()}
 {volumes()}
-<section class="band t lessonband" id="inside"><div class="v"><h2>Open one anywhere.</h2><p>These are real pages from the free lessons. Turn them, press things, see how it teaches.</p>{lesson.book()}</div></section>
+<section class="band t lessonband" id="inside"><div class="v"><h2>Open one anywhere.</h2><p>The stories, the questions and the drawings come from the free lessons, shortened to fit. Turn the pages, press things, see how it teaches.</p>{lesson.book()}</div></section>
 {exam()}
 {made()}
 {certificate()}
